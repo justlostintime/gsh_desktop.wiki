@@ -77,20 +77,30 @@ elsewhere closes the box.
 ### Lock, log out, shut down
 
 The menu ends with the session's items, each only when this system allows it (logind's `CanSuspend`, `CanReboot`,
-`CanPowerOff`):
+`CanPowerOff`). They name what they act on, your login name or the computer's (here `brian` and `brian-GT-R-PRO`):
 
 | Item | Does |
 |---|---|
-| **Lock Screen** | `mate-screensaver-command -l` (else `xdg-screensaver lock`) |
-| **Switch User** | `dm-tool switch-to-greeter`: the login screen, your session kept |
-| **Log Out…** | asks, then MATE's session manager logs out (programs are asked to close first) |
-| **Suspend** | `systemctl suspend` |
-| **Restart…**, **Shut Down…** | ask, then through the session manager (`RequestReboot`, `RequestShutdown`) |
+| **Lock the Screen** | `mate-screensaver-command -l` (else `xdg-screensaver lock`) |
+| **Switch to Another User** | `dm-tool switch-to-greeter`: the login screen, your session kept |
+| **Log Out brian…** | asks, then MATE's session manager logs out (programs are asked to close first) |
+| **Suspend brian-GT-R-PRO…** | asks, locks the screen (unless turned off, below), then `systemctl suspend` |
+| **Restart brian-GT-R-PRO…**, **Shut Down brian-GT-R-PRO…** | ask, then through the session manager (`RequestReboot`, `RequestShutdown`) |
 
 Without MATE's session manager, log out, restart and shut down go to `loginctl terminate-session` and `systemctl`.
 
-A right click on the logo lists the six with a tick each: untick one and the menu no longer shows it, e.g. Restart
-and Shut Down on a computer used through remote access. Saved as `Session/Hidden` (below).
+The question is the panel's own box, dark: its title and question name the user and the computer ("Log out brian
+now?", "Restart brian-GT-R-PRO now?" – on a computer reached remotely you see which one), the go-ahead button
+(mild green-grey, Enter) names the action again, Cancel is Esc. Every button there sets its own text colour: gb.gtk3
+draws a button's default text in the theme's selected colour while the pointer is over it, dark on a dark button,
+which made the go-ahead button of Gambas's `Message.Question` unreadable.
+
+A right click on the logo:
+
+- lists the six with a tick each: untick one and the menu no longer shows it, e.g. Restart and Shut Down on a
+  computer used through remote access (`Session/Hidden`, below);
+- **Lock the screen on suspend**, on at first: off, Suspend only sleeps, and wakes without a password
+  (`Session/LockOnSuspend`).
 
 ## The system tray
 
@@ -154,6 +164,7 @@ In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optiona
 | `Panel/Background` | `-1` | `-1` the colour mode's background, `-2` the system theme's, or a colour (an integer, `&HRRGGBB`) |
 | `Clock/Format` | `"ddd d mmm  hh:nn"` | the clock along the top or bottom, as Gambas `Format()` writes dates |
 | `Session/Hidden` | `""` | the session items the menu leaves out, with commas: `lock`, `switch`, `logout`, `suspend`, `reboot`, `shutdown` |
+| `Session/LockOnSuspend` | `true` | lock the screen before Suspend |
 
 For example, the panel on the second screen with a 24-hour clock with seconds:
 
