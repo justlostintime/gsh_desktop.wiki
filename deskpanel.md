@@ -175,11 +175,11 @@ In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optiona
 | `Session/Hidden` | `""` | the session items the menu leaves out, with commas: `lock`, `switch`, `logout`, `suspend`, `reboot`, `shutdown` |
 | `Session/LockOnSuspend` | `true` | lock the screen before Suspend |
 
-For example, the panel on the second screen with a 24-hour clock with seconds:
+For example, the panel on the screen at DisplayPort-0 (made the primary one) with a 24-hour clock with seconds:
 
 ```
 [Panel]
-Screen=1
+Screen="DisplayPort-0"
 
 [Clock]
 Format="hh:nn:ss"
