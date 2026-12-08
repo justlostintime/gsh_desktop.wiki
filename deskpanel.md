@@ -1,6 +1,7 @@
 # deskpanel, the panel
 
-A dark bar along the top of a screen, with everything to start and switch programs, from left to right:
+A dark bar along a side of a screen (the top unless you move it), with everything to start and switch programs, from
+left to right:
 
 | Part | Click | Right click |
 |---|---|---|
@@ -10,7 +11,8 @@ A dark bar along the top of a screen, with everything to start and switch progra
 | **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Close |
 | **Workspaces** 1, 2, … | switches to that workspace | |
 | **System tray**: the status icons of programs (network, sound, Bluetooth, updates, the input language…) | goes to the program, which shows its own menu; the wheel too | the program's own menu |
-| **Clock** | (hover: the full date) | |
+| **Clock** | (hover: the full date) | the panel's menu |
+| **An empty part** of the panel | | the panel's menu: screen, position, size, background (below) |
 
 Together with the [launcher](desklaunch) it does everything MATE's bottom panel does.
 
@@ -24,7 +26,7 @@ It starts at login, 4 seconds after (see [Installation](Installation)). Only one
 ## A dock
 
 The panel tells the window manager it is a dock: it stays above the other windows, on every workspace, out of
-the window list, and it reserves its height at the top of its screen, so maximized windows stop below it. Stopped,
+the window list, and it reserves its size along its side of the screen, so maximized windows stay clear of it. Stopped,
 it gives the space back. MATE's own panel keeps running beside it, except its notification area: the panel takes the
 X11 tray over (see below).
 
@@ -73,15 +75,41 @@ again, so it shows the language and not a plain keyboard.
 If IBus's icon is gone anyway (its tray program ended), start it again: `/usr/libexec/ibus-ui-gtk3 &`, then
 `ibus engine xkb:us::eng` (your engine, as `ibus engine` prints it) to show the language.
 
+## The panel's menu
+
+Right click an empty part of the panel (between the window buttons, a gap, or the clock):
+
+| Item | Choices |
+|---|---|
+| **Screen** | the other screens, with their size |
+| **Position** | Top, Bottom, Left, Right: only the sides of that screen at the edge of the whole desktop |
+| **Size** | 24, 28, 32, 40 or 48 pixels across |
+| **Background** | *Desktop colour mode* (dark, light or system, as the [colour mode](Colour-Mode) is), *System theme* (always your own GTK theme), *Colour…* (any colour you pick) |
+
+Each list leaves out what is set already. A choice is saved in the settings below and the panel starts again with
+it, in the same process (its tray icons wait for it and come back).
+
+- **Position.** The space a panel keeps free is measured from the edge of the whole desktop, all screens together.
+  On a side where another screen joins, it would take that screen's space too, so the menu does not offer it:
+  with screens side by side, Left is there only on the leftmost screen and Right only on the rightmost; Top and
+  Bottom on all of them. Move the panel to another screen first for another side.
+- **At the left or right** the panel is narrow: every button is an icon only (the window title is its tooltip),
+  one under the other, both trays down the bar, the clock in two lines.
+- **A colour of your own**: the text and the symbolic icons become light on a dark colour and dark on a light one.
+  Pressed buttons (the active window, the current workspace) keep the theme's look. Some X11 tray icons draw their
+  own colours (mate-settings-daemon's display icon stays light).
+
 ## Settings
 
-In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optional:
+In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optional; the menu writes the first four:
 
 | Key | Default | |
 |---|---|---|
 | `Panel/Screen` | `0` | the screen it is on, from 0 |
-| `Panel/Height` | `32` | its height in pixels |
-| `Clock/Format` | `"ddd d mmm  hh:nn"` | the clock, as Gambas `Format()` writes dates |
+| `Panel/Position` | `"top"` | `top`, `bottom`, `left` or `right` |
+| `Panel/Height` | `32` | its size across in pixels: the height at the top or bottom, the width at a side |
+| `Panel/Background` | `-1` | `-1` the colour mode's background, `-2` the system theme's, or a colour (an integer, `&HRRGGBB`) |
+| `Clock/Format` | `"ddd d mmm  hh:nn"` | the clock along the top or bottom, as Gambas `Format()` writes dates |
 
 For example, the panel on the second screen with a 24-hour clock with seconds:
 

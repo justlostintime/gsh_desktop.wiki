@@ -7,7 +7,7 @@ Every part of the gsh desktop keeps its settings in its own file in `~/.gshdeskt
 |---|---|
 | `desktop.conf` | the desktop's: `Desktop/Mode`, the [colour mode](Colour-Mode) |
 | `desklaunch.conf` | the [launcher](desklaunch)'s: where it opens, pinned programs, use counts |
-| `deskpanel.conf` | the [panel](deskpanel)'s: screen, height, clock format |
+| `deskpanel.conf` | the [panel](deskpanel)'s: screen, position, size, background, clock format |
 
 The files are plain text and can be edited by hand while the program does not run:
 
