@@ -23,6 +23,8 @@ deskd keeps the desktop's files in `~/.gshdesktop`:
 | `<user>desk.image` | the saved [desktop segment](Desktop-Segment) |
 | `handlers/` | your [event handlers](Event-Handlers) |
 | `deskd.log` | the log |
+| `config/desktop.conf` | the [colour mode](Colour-Mode): deskd puts it into the segment at start and saves each change |
+| `config/` | the [settings](Settings): deskd keeps the colour mode in `config/desktop.conf` |
 
 The log keeps when deskd started and stopped, every failure and every handler error; with `-v` the events too.
 Started at login, without a terminal, all of deskd's output goes there, Gambas's own error messages included, so a

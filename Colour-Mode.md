@@ -14,8 +14,11 @@ Choose it from the [window list](desklist)'s right-click menu, *Colours*, or fro
 desklist -m light
 ```
 
-The mode is the variable `deskmode` in [the desktop segment](Desktop-Segment). deskd saves it in the segment's image,
-so it lasts across logins.
+The mode is the variable `deskmode` in [the desktop segment](Desktop-Segment), so every part of the desktop sees it
+and is told when it changes. [deskd](deskd) saves each change in `~/.gshdesktop/config/desktop.conf` and puts it back
+into the segment when it starts, so it lasts across logins (see [Settings](Settings)).
+
+The window list and the [launcher](desklaunch) follow it.
 
 The colours come from GTK: desklist runs with `GTK_THEME=Adwaita:dark` (or `Adwaita` for light), so its menus and
 scroll bars follow too. GTK reads the theme only when a program starts, so desklist starts itself again when the mode changes.

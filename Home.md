@@ -15,6 +15,7 @@ default everywhere.
 |---|---|
 | [deskd](deskd) | The desktop daemon. It watches windows, workspaces and the theme, publishes them as variables, and runs your [handler scripts](Event-Handlers) when something happens. |
 | [desklist](desklist) | The window list, dark by default. Click to bring a window to the front, right click for its actions. |
+| [desklaunch](desklaunch) | The launcher: type part of a name, Enter starts it. Waits in the background for your shortcut. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
 
 They share their state through [the desktop segment](Desktop-Segment), a shared memory segment that any Gambas
@@ -25,7 +26,9 @@ script can read.
 - [Installation](Installation)
 - [deskd](deskd), [Event handlers](Event-Handlers)
 - [desklist](desklist), [Colour mode](Colour-Mode)
+- [desklaunch](desklaunch)
 - [deskwin](deskwin)
+- [Settings](Settings)
 - [The desktop segment](Desktop-Segment): writing your own desktop programs
 - [Status and plans](Status-and-Plans)
 

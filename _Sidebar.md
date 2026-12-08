@@ -5,7 +5,9 @@
   - [Event handlers](Event-Handlers)
 - [desklist](desklist)
   - [Colour mode](Colour-Mode)
+- [desklaunch](desklaunch)
 - [deskwin](deskwin)
+- [Settings](Settings)
 - [The desktop segment](Desktop-Segment)
 - [Status and plans](Status-and-Plans)
 

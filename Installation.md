@@ -19,15 +19,22 @@ cd gsh_desktop
 `install.sh` installs for your user only, nothing needs root:
 
 - the programs `deskd`, `desklist` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
-- two autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the window list 4 seconds
-  after login. MATE's *Startup Applications* lists them and can turn either off.
+- three autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the window list 4 seconds
+  after login, the [launcher](desklaunch) hidden 5 seconds after login. MATE's *Startup Applications* lists them and can turn either off.
 
 To start them now without logging out:
 
 ```
 deskd > /dev/null &
 desklist &
+desklaunch --hidden &
 ```
+
+## A keyboard shortcut
+
+The launcher opens with any key you choose: in MATE, *Control Center → Keyboard Shortcuts → Add*, name it
+"gsh desktop launcher", command `desklaunch`, then click its shortcut and press the keys (for example
+Ctrl+Alt+Space). install.sh does not change your settings.
 
 The installed programs are copies. After changing anything in the clone, run `./install.sh` again.
 

@@ -52,3 +52,9 @@ Things to know:
 
 - Writing is as simple: `Shm["myvalue"] = 42`. Pick names that do not start with `desk`; those are deskd's and
   desklist's.
+- **Arrays come back as `ShmArray`.** An array stored in the segment (such as `desklaunchpinned`) reads back as a
+  `ShmArray`: count and items as stored, but not the methods of `String[]` such as `Join`. Loop over it.
+- In a script with a `Class ... End Class` block, write `ClassRef Shm` and `ClassRef ShmMem`, with no comment on
+  those lines.
+- **Settings** a program keeps go in its own file, see [Settings](Settings); what other programs may use goes into
+  the segment as well.
