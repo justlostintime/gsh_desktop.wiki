@@ -11,13 +11,14 @@
 - [Colour mode](Colour-Mode): dark, light or system, kept across logins.
 - [desklaunch](desklaunch): search, start, pin, move; waits in the background for its shortcut.
 - [Settings](Settings) in `~/.gshdesktop/config`, shared values in the segment.
-- [deskpanel](deskpanel): launcher button, show desktop, pinned programs, window buttons, workspaces, system tray
-  (D-Bus status icons and the X11 tray), clock; a dock at the top of the first screen. It covers everything MATE's
-  bottom panel does.
+- [deskpanel](deskpanel): applications menu by category with a regular expression search, launcher button, show
+  desktop, pinned programs, window buttons, workspaces, system tray (D-Bus status icons and the X11 tray), clock; a
+  dock on any outer side of any screen, its size and background chosen from its right-click menu. It covers
+  everything MATE's bottom panel does.
 
 ## Plans
 
 - More in the [panel](deskpanel): a panel on every screen.
-- Then, step by step, less of MATE: next, the session without MATE's panel.
+- Then, step by step, less of MATE: the session runs without MATE's panel from the next login (2026-12-08).
 
 Dark colours stay the default for every part.

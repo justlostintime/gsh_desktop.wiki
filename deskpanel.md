@@ -53,7 +53,7 @@ The show desktop button asks the window manager to show the desktop (`_NET_SHOWI
 
 ## The applications menu
 
-A click on the gsh logo opens a menu of the installed programs by category, as MATE's: Accessories, Education,
+A click on the gsh logo (on its release) opens a menu of the installed programs by category, as MATE's: Accessories, Education,
 Games, Graphics, Internet, Office, Programming, Science, Sound & Video, System Tools, Universal Access, Preferences,
 Other. A category shows only when it has programs; each is sorted by name, with the program's icon.
 
@@ -120,7 +120,8 @@ it, in the same process (its tray icons wait for it and come back).
 - **At the left or right** the panel is narrow: every button is an icon only (the window title is its tooltip),
   one under the other, both trays down the bar, the clock in two lines.
 - **A colour of your own**: the text and the symbolic icons become light on a dark colour and dark on a light one.
-  Pressed buttons (the active window, the current workspace) keep the theme's look. Some X11 tray icons draw their
+  Pressed buttons (the active window, the current workspace) keep the theme's dark pressed look, with the theme's
+  light text on it. Some X11 tray icons draw their
   own colours (mate-settings-daemon's display icon stays light).
 
 ## Settings
@@ -149,6 +150,6 @@ Restart the panel after a change: `deskpanel -q; deskpanel &`.
 
 ## The icon
 
-The launcher button shows the gsh logo. `install.sh` installs it as the icon `gsh-desktop`
+The applications menu's button shows the gsh logo. `install.sh` installs it as the icon `gsh-desktop`
 (`~/.local/share/icons/hicolor/scalable/apps/gsh-desktop.svg`), so other programs and `.desktop` files can use it
 too.
