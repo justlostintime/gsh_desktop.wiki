@@ -5,7 +5,7 @@ left to right:
 
 | Part | Click | Right click |
 |---|---|---|
-| **The gsh logo** | the applications menu, by category, with a search (below) | |
+| **The gsh logo** | the applications menu, by category, with a search and the session items (below) | which session items the menu shows |
 | **Launcher button** (a magnifier) | opens the [launcher](desklaunch) | |
 | **Show desktop** | hides every window to show the desktop; a second click brings them back | |
 | **Pinned programs** | starts the program | |
@@ -74,6 +74,24 @@ match it, sorted by name, each with its icon and description. For example `^g` (
 Up and Down (PageUp, PageDown) move in the list, Enter or a click starts the selected program, Esc or a click
 elsewhere closes the box.
 
+### Lock, log out, shut down
+
+The menu ends with the session's items, each only when this system allows it (logind's `CanSuspend`, `CanReboot`,
+`CanPowerOff`):
+
+| Item | Does |
+|---|---|
+| **Lock Screen** | `mate-screensaver-command -l` (else `xdg-screensaver lock`) |
+| **Switch User** | `dm-tool switch-to-greeter`: the login screen, your session kept |
+| **Log Out…** | asks, then MATE's session manager logs out (programs are asked to close first) |
+| **Suspend** | `systemctl suspend` |
+| **Restart…**, **Shut Down…** | ask, then through the session manager (`RequestReboot`, `RequestShutdown`) |
+
+Without MATE's session manager, log out, restart and shut down go to `loginctl terminate-session` and `systemctl`.
+
+A right click on the logo lists the six with a tick each: untick one and the menu no longer shows it, e.g. Restart
+and Shut Down on a computer used through remote access. Saved as `Session/Hidden` (below).
+
 ## The system tray
 
 Programs put their status icons in a tray in two ways, and the panel shows both, side by side before the clock:
@@ -135,6 +153,7 @@ In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optiona
 | `Panel/Height` | `32` | its size across in pixels: the height at the top or bottom, the width at a side |
 | `Panel/Background` | `-1` | `-1` the colour mode's background, `-2` the system theme's, or a colour (an integer, `&HRRGGBB`) |
 | `Clock/Format` | `"ddd d mmm  hh:nn"` | the clock along the top or bottom, as Gambas `Format()` writes dates |
+| `Session/Hidden` | `""` | the session items the menu leaves out, with commas: `lock`, `switch`, `logout`, `suspend`, `reboot`, `shutdown` |
 
 For example, the panel on the second screen with a 24-hour clock with seconds:
 
