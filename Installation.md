@@ -40,5 +40,5 @@ The installed programs are copies. After changing anything in the clone, run `./
 stops deskd and the window list and removes the programs and the autostart entries. Your MATE desktop is not
 changed by installing or removing: log in as usual and it is as it was.
 
-The image file `~/vars/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your
-[colour mode](Colour-Mode)) stays; delete it to start afresh.
+The image file `~/.gshdesktop/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your
+[colour mode](Colour-Mode)) stays, with the rest of `~/.gshdesktop` (your handlers and the log); delete the folder to start afresh.

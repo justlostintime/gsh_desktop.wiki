@@ -2,7 +2,7 @@
 
 The parts of the gsh desktop share their state through a shared memory segment of their own, `<user>desk`, made
 with the shmmem library (`westwood.shmmem`). It is separate from gsh's own variables, and has its own image file,
-`~/vars/<user>desk.image`:
+`~/.gshdesktop/<user>desk.image`:
 
 - [deskd](deskd) makes the segment when it starts (8 MB, 2000 variables) and loads the image into it.
 - When deskd ends, it frees its own variables and saves the image. What other programs keep in the segment, such as

@@ -8,10 +8,31 @@ light. It publishes what it sees as variables in [the desktop segment](Desktop-S
 deskd [-v] [segment]    run it; -v prints each event
 deskd -q [segment]      stop the deskd running for that segment
 deskd -p [segment]      print the variables it publishes
+deskd -l [segment]      print the path of its log file
 ```
 
 Only one deskd runs for a segment. The segment is `<user>desk` unless you name another, for example a test
 segment: `deskd -v zqtest`.
+
+## Files and log
+
+deskd keeps the desktop's files in `~/.gshdesktop`:
+
+| File | |
+|---|---|
+| `<user>desk.image` | the saved [desktop segment](Desktop-Segment) |
+| `handlers/` | your [event handlers](Event-Handlers) |
+| `deskd.log` | the log |
+
+The log keeps when deskd started and stopped, every failure and every handler error; with `-v` the events too.
+Started at login, without a terminal, all of deskd's output goes there, Gambas's own error messages included, so a
+problem leaves a trace. When deskd starts, a log over 1 MB is moved to `deskd.log.1`. Another segment has its own
+log, `deskd-<segment>.log`. `deskd -l` prints the path:
+
+```
+$ tail ~/.gshdesktop/deskd.log
+2026-12-08 08:07:32 deskd: started, segment <user>desk, 2 windows, handlers in /home/<user>/.gshdesktop/handlers
+```
 
 ## Variables
 

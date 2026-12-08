@@ -1,6 +1,6 @@
 # Event handlers
 
-When something happens on the desktop, [deskd](deskd) runs `~/vars/desk/<event>` and then `~/vars/desk/any`, when
+When something happens on the desktop, [deskd](deskd) runs `~/.gshdesktop/handlers/<event>` and then `~/.gshdesktop/handlers/any`, when
 they exist and are executable. It does not wait for them: a slow handler does not hold up the desktop.
 
 | Event | Arguments |
@@ -16,13 +16,13 @@ A handler can be any program. Two examples:
 
 ```
 #!/bin/sh
-# ~/vars/desk/window_opened: log every new window
+# ~/.gshdesktop/handlers/window_opened: log every new window
 echo "$(date +%T) opened $1 $2" >> ~/desk-windows.log
 ```
 
 ```
 #!/usr/bin/env -S gsh -u --
-' ~/vars/desk/workspace_changed: show the title of the active window on the new workspace
+' ~/.gshdesktop/handlers/workspace_changed: show the title of the active window on the new workspace
 Class Shm
 Class ShmMem
 Use "westwood.shmmem:2.4"
@@ -35,4 +35,4 @@ Public Sub Main()
 End
 ```
 
-Make them executable: `chmod +x ~/vars/desk/window_opened`.
+Make them executable: `chmod +x ~/.gshdesktop/handlers/window_opened`.
