@@ -4,7 +4,8 @@
 
 - [gsh](https://github.com/justlostintime/gsh) 1.8.5, package revision 15 or later. Its packages bring the shmmem
   library the desktop uses (`westwood-sharedmem` 3.25 or later).
-- Gambas 3 with `gb.gtk3`, `gb.desktop` and `gb.desktop.x11`.
+- Gambas 3 with `gb.gtk3`, `gb.desktop`, `gb.desktop.x11` and `gb.dbus` (the panel's tray), and libxcb (it is part
+  of every X11 desktop).
 - An X11 session. Wayland does not let a program watch other programs' windows, and deskd refuses to start there.
 - Tested in MATE on Ubuntu.
 
