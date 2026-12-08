@@ -7,6 +7,7 @@
   - [Colour mode](Colour-Mode)
 - [deskpanel](deskpanel)
 - [desklaunch](desklaunch)
+- [desknotify](desknotify)
 - [deskwin](deskwin)
 - [Settings](Settings)
 - [The desktop segment](Desktop-Segment)

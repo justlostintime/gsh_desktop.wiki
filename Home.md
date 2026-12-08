@@ -17,6 +17,7 @@ default everywhere.
 | [desklist](desklist) | The window list, dark by default. Click to bring a window to the front, right click for its actions. |
 | [deskpanel](deskpanel) | The panel along a side of a screen: applications menu by category with a search, launcher button, show desktop, pinned programs, windows, workspaces, system tray, clock. |
 | [desklaunch](desklaunch) | The launcher: type part of a name, Enter starts it. Waits in the background for your shortcut. |
+| [desknotify](desknotify) | The notification pop-ups, dark, in a corner of the primary screen. D-Bus starts it with the first notification. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
 
 They share their state through [the desktop segment](Desktop-Segment), a shared memory segment that any Gambas
@@ -29,6 +30,7 @@ script can read.
 - [desklist](desklist), [Colour mode](Colour-Mode)
 - [deskpanel](deskpanel)
 - [desklaunch](desklaunch)
+- [desknotify](desknotify)
 - [deskwin](deskwin)
 - [Settings](Settings)
 - [The desktop segment](Desktop-Segment): writing your own desktop programs

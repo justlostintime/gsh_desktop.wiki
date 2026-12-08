@@ -19,10 +19,12 @@ cd gsh_desktop
 
 `install.sh` installs for your user only, nothing needs root:
 
-- the programs `deskd`, `deskpanel`, `desklaunch`, `desklist` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- the programs `deskd`, `deskpanel`, `desklaunch`, `desklist`, `desknotify` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
 - three autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the [panel](deskpanel)
   4 seconds after login, the [launcher](desklaunch) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it.
+- the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
+  starts [desknotify](desknotify) with the first notification, instead of MATE's notification daemon.
 - the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`. MATE's *Startup Applications* lists them and can turn either off.
 
 To start them now without logging out:
@@ -47,8 +49,8 @@ The installed programs are copies. After changing anything in the clone, run `./
 ./install.sh --uninstall
 ```
 
-stops deskd, the window list, the panel and the launcher and removes the programs, the autostart entries and
-the icon. Your MATE desktop is not changed by installing or removing: log in as usual and it is as it was.
+stops deskd, the window list, the panel, the launcher and the notification pop-ups and removes the programs, the
+autostart entries, the D-Bus service file and the icon (MATE's notification daemon then shows notifications again). Your MATE desktop is not changed by installing or removing: log in as usual and it is as it was.
 
 The image file `~/.gshdesktop/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your
 [colour mode](Colour-Mode)) stays, with the rest of `~/.gshdesktop`: your [settings](Settings), handlers and the log. Delete the folder to
