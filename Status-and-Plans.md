@@ -18,7 +18,6 @@
 
 ## Plans
 
-- More in the [panel](deskpanel): a panel on every screen.
-- Then, step by step, less of MATE: the session runs without MATE's panel from the next login (2026-12-08).
+- Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
 
 Dark colours stay the default for every part.
