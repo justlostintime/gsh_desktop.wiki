@@ -5,7 +5,8 @@ left to right:
 
 | Part | Click | Right click |
 |---|---|---|
-| **Launcher button** (the gsh logo) | opens the [launcher](desklaunch) | |
+| **The gsh logo** | the applications menu, by category, with a search (below) | |
+| **Launcher button** (a magnifier) | opens the [launcher](desklaunch) | |
 | **Show desktop** | hides every window to show the desktop; a second click brings them back | |
 | **Pinned programs** | starts the program | |
 | **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Close |
@@ -44,11 +45,34 @@ A window button shows the window's own icon, or, when it has none, the icon of i
 (by its window class). Long titles end in "…"; the whole title is the button's tooltip. Minimized windows are
 dimmed, the active one is pressed.
 
-Pinned programs are started with `gtk-launch`, the launcher button runs `desklaunch`; both get the environment the
+Pinned programs and the menu's programs are started with `gtk-launch`, the launcher button runs `desklaunch`; all get the environment the
 panel was started with, not its colours.
 
 The show desktop button asks the window manager to show the desktop (`_NET_SHOWING_DESKTOP`), as
 `deskwin showdesktop` does.
+
+## The applications menu
+
+A click on the gsh logo opens a menu of the installed programs by category, as MATE's: Accessories, Education,
+Games, Graphics, Internet, Office, Programming, Science, Sound & Video, System Tools, Universal Access, Preferences,
+Other. A category shows only when it has programs; each is sorted by name, with the program's icon.
+
+The programs are those MATE's menu shows: the `.desktop` files in `~/.local/share/applications` and the
+`applications` folder of every `$XDG_DATA_DIRS` folder (your own file of a program wins), less the hidden ones
+(`NoDisplay`, `Hidden`, not for MATE by `OnlyShowIn`/`NotShowIn`, a missing `TryExec`, screensavers). A program is in
+every category it names (`Categories`), as in MATE: Accessories leaves system, settings and accessibility programs to
+their own menus, Preferences leaves system ones to System Tools, Other has what no menu took. The menu is made again
+only when an applications folder changes.
+
+### Search
+
+**Search…**, the first item, opens a box under the logo with every program listed. Type a regular expression (PCRE,
+case ignored): the list keeps the programs whose name, generic name, description, keywords, command or desktop id
+match it, sorted by name, each with its icon and description. For example `^g` (names starting with g), `vnc|remote`,
+`edit.*text`. While an expression is not complete yet (`(abc`, `[a-`) the line under the list says so.
+
+Up and Down (PageUp, PageDown) move in the list, Enter or a click starts the selected program, Esc or a click
+elsewhere closes the box.
 
 ## The system tray
 
