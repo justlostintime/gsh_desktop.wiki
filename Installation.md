@@ -1,0 +1,44 @@
+# Installation
+
+## What it needs
+
+- [gsh](https://github.com/justlostintime/gsh) 1.8.5, package revision 15 or later. Its packages bring the shmmem
+  library the desktop uses (`westwood-sharedmem` 3.25 or later).
+- Gambas 3 with `gb.gtk3`, `gb.desktop` and `gb.desktop.x11`.
+- An X11 session. Wayland does not let a program watch other programs' windows, and deskd refuses to start there.
+- Tested in MATE on Ubuntu.
+
+## Install
+
+```
+git clone https://github.com/justlostintime/gsh_desktop.git
+cd gsh_desktop
+./install.sh
+```
+
+`install.sh` installs for your user only, nothing needs root:
+
+- the programs `deskd`, `desklist` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- two autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the window list 4 seconds
+  after login. MATE's *Startup Applications* lists them and can turn either off.
+
+To start them now without logging out:
+
+```
+deskd > /dev/null &
+desklist &
+```
+
+The installed programs are copies. After changing anything in the clone, run `./install.sh` again.
+
+## Remove
+
+```
+./install.sh --uninstall
+```
+
+stops deskd and the window list and removes the programs and the autostart entries. Your MATE desktop is not
+changed by installing or removing: log in as usual and it is as it was.
+
+The image file `~/vars/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your
+[colour mode](Colour-Mode)) stays; delete it to start afresh.

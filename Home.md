@@ -1,1 +1,30 @@
-Welcome to the gsh_desktop wiki!
+# gsh_desktop
+
+> **In development.** An early iteration: the programs run as helpers inside a normal MATE session and do not
+> replace your desktop. Programs, options and variables may still change.
+
+gsh_desktop is a Linux desktop scripted with [gsh](https://github.com/justlostintime/gsh), the Gambas shell. Every
+part is a small Gambas script that you can read, change and run again without building anything.
+
+The first step is X11 inside MATE: the parts work next to MATE's own panel and window manager. Dark colours are the
+default everywhere.
+
+## The parts
+
+| Program | What it does |
+|---|---|
+| [deskd](deskd) | The desktop daemon. It watches windows, workspaces and the theme, publishes them as variables, and runs your [handler scripts](Event-Handlers) when something happens. |
+| [desklist](desklist) | The window list, dark by default. Click to bring a window to the front, right click for its actions. |
+| [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
+
+They share their state through [the desktop segment](Desktop-Segment), a shared memory segment that any Gambas
+script can read.
+
+## Pages
+
+- [Installation](Installation)
+- [deskd](deskd), [Event handlers](Event-Handlers)
+- [desklist](desklist), [Colour mode](Colour-Mode)
+- [deskwin](deskwin)
+- [The desktop segment](Desktop-Segment): writing your own desktop programs
+- [Status and plans](Status-and-Plans)

@@ -1,0 +1,21 @@
+# Colour mode
+
+The gsh desktop is dark unless you choose otherwise, even when your MATE theme is light.
+
+| Mode | Colours |
+|---|---|
+| `dark` | always dark (the default) |
+| `light` | always light |
+| `system` | whatever your desktop theme is; [deskd](deskd)'s `desktheme` says whether that is dark or light |
+
+Choose it from the [window list](desklist)'s right-click menu, *Colours*, or from a terminal:
+
+```
+desklist -m light
+```
+
+The mode is the variable `deskmode` in [the desktop segment](Desktop-Segment). deskd saves it in the segment's image,
+so it lasts across logins.
+
+The colours come from GTK: desklist runs with `GTK_THEME=Adwaita:dark` (or `Adwaita` for light), so its menus and
+scroll bars follow too. GTK reads the theme only when a program starts, so desklist starts itself again when the mode changes.
