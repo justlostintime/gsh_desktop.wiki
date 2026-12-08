@@ -5,6 +5,7 @@
   - [Event handlers](Event-Handlers)
 - [desklist](desklist)
   - [Colour mode](Colour-Mode)
+- [deskpanel](deskpanel)
 - [desklaunch](desklaunch)
 - [deskwin](deskwin)
 - [Settings](Settings)

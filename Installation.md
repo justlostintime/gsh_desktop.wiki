@@ -19,14 +19,16 @@ cd gsh_desktop
 `install.sh` installs for your user only, nothing needs root:
 
 - the programs `deskd`, `desklist` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
-- three autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the window list 4 seconds
-  after login, the [launcher](desklaunch) hidden 5 seconds after login. MATE's *Startup Applications* lists them and can turn either off.
+- four autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the window list and the
+  [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) hidden 5 seconds after login.
+- the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`. MATE's *Startup Applications* lists them and can turn either off.
 
 To start them now without logging out:
 
 ```
 deskd > /dev/null &
 desklist &
+deskpanel &
 desklaunch --hidden &
 ```
 
@@ -44,7 +46,8 @@ The installed programs are copies. After changing anything in the clone, run `./
 ./install.sh --uninstall
 ```
 
-stops deskd and the window list and removes the programs and the autostart entries. Your MATE desktop is not
+stops deskd, the window list, the panel and the launcher and removes the programs, the autostart entries and
+the icon. Your MATE desktop is not
 changed by installing or removing: log in as usual and it is as it was.
 
 The image file `~/.gshdesktop/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your

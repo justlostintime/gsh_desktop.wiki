@@ -10,10 +10,12 @@
 - [Colour mode](Colour-Mode): dark, light or system, kept across logins.
 - [desklaunch](desklaunch): search, start, pin, move; waits in the background for its shortcut.
 - [Settings](Settings) in `~/.gshdesktop/config`, shared values in the segment.
+- [deskpanel](deskpanel): launcher button, pinned programs, window buttons, workspaces, clock; a dock at the top of
+  the first screen.
 
 ## Plans
 
-- A panel: pinned programs, open windows, workspaces, a clock.
+- More in the [panel](deskpanel): a system tray, sound and network, a panel on every screen.
 - Then, step by step, less of MATE.
 
 Dark colours stay the default for every part.

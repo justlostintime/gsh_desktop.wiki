@@ -15,6 +15,7 @@ default everywhere.
 |---|---|
 | [deskd](deskd) | The desktop daemon. It watches windows, workspaces and the theme, publishes them as variables, and runs your [handler scripts](Event-Handlers) when something happens. |
 | [desklist](desklist) | The window list, dark by default. Click to bring a window to the front, right click for its actions. |
+| [deskpanel](deskpanel) | The panel along the top of a screen: launcher button, pinned programs, windows, workspaces, clock. |
 | [desklaunch](desklaunch) | The launcher: type part of a name, Enter starts it. Waits in the background for your shortcut. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
 
@@ -26,6 +27,7 @@ script can read.
 - [Installation](Installation)
 - [deskd](deskd), [Event handlers](Event-Handlers)
 - [desklist](desklist), [Colour mode](Colour-Mode)
+- [deskpanel](deskpanel)
 - [desklaunch](desklaunch)
 - [deskwin](deskwin)
 - [Settings](Settings)
