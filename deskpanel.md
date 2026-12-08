@@ -134,7 +134,7 @@ Right click an empty part of the panel (between the window buttons, a gap, or th
 
 | Item | Choices |
 |---|---|
-| **Screen** | the other screens, with their size |
+| **Screen** | the other screens, by connector and size, the primary one marked ("Screen 2: DisplayPort-0, 1920×1080"); the one chosen becomes the system's primary screen |
 | **Position** | Top, Bottom, Left, Right: only the sides of that screen at the edge of the whole desktop |
 | **Size** | 24, 28, 32, 40 or 48 pixels across |
 | **Background** | *Desktop colour mode* (dark, light or system, as the [colour mode](Colour-Mode) is), *System theme* (always your own GTK theme), *Colour…* (any colour you pick) |
@@ -145,6 +145,11 @@ below and the panel starts again with it, in the same process (its tray icons wa
 mode is the desktop's: every gsh desktop program follows it, the panel too unless its background is the system theme
 or a colour of its own.
 
+- **Screen.** The panel is on one screen only. The one you choose also becomes the system's primary screen
+  (`xrandr --output <connector> --primary`), where new windows, dialogs and programs that ask for the primary
+  screen go; the panel sets it again each time it starts, after MATE has applied its own display settings (MATE's
+  `~/.config/monitors.xml` is not changed). Without a choice, or when that screen is unplugged, the panel is on
+  whichever screen is primary.
 - **Position.** The space a panel keeps free is measured from the edge of the whole desktop, all screens together.
   On a side where another screen joins, it would take that screen's space too, so the menu does not offer it:
   with screens side by side, Left is there only on the leftmost screen and Right only on the rightmost; Top and
@@ -162,7 +167,7 @@ In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optiona
 
 | Key | Default | |
 |---|---|---|
-| `Panel/Screen` | `0` | the screen it is on, from 0 |
+| `Panel/Screen` | the primary screen | the screen it is on, by its connector (`HDMI-A-1`, `DisplayPort-0`, as `xrandr --listmonitors` names them) |
 | `Panel/Position` | `"top"` | `top`, `bottom`, `left` or `right` |
 | `Panel/Height` | `32` | its size across in pixels: the height at the top or bottom, the width at a side |
 | `Panel/Background` | `-1` | `-1` the colour mode's background, `-2` the system theme's, or a colour (an integer, `&HRRGGBB`) |
