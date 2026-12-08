@@ -28,3 +28,7 @@ script can read.
 - [deskwin](deskwin)
 - [The desktop segment](Desktop-Segment): writing your own desktop programs
 - [Status and plans](Status-and-Plans)
+
+## License
+
+gsh_desktop is free software under the [GNU General Public License version 3](https://github.com/justlostintime/gsh_desktop/blob/master/LICENSE) or (at your option) any later version.
