@@ -8,8 +8,9 @@ left to right:
 | **The gsh logo** | the applications menu, by category, with a search and the session items (below) | which session items the menu shows |
 | **Launcher button** (a magnifier) | opens the [launcher](desklaunch) | |
 | **Show desktop** | hides every window to show the desktop; a second click brings them back | |
+| **Window list** | opens the [window list](desklist), or brings it to the front | |
 | **Pinned programs** | starts the program | |
-| **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Close |
+| **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Move to Workspace (the others), Close |
 | **Workspaces** 1, 2, … | switches to that workspace | |
 | **System tray**: the status icons of programs (network, sound, Bluetooth, updates, the input language…) | goes to the program, which shows its own menu; the wheel too | the program's own menu |
 | **Clock** | (hover: the full date) | the panel's menu |
@@ -137,9 +138,12 @@ Right click an empty part of the panel (between the window buttons, a gap, or th
 | **Position** | Top, Bottom, Left, Right: only the sides of that screen at the edge of the whole desktop |
 | **Size** | 24, 28, 32, 40 or 48 pixels across |
 | **Background** | *Desktop colour mode* (dark, light or system, as the [colour mode](Colour-Mode) is), *System theme* (always your own GTK theme), *Colour…* (any colour you pick) |
+| **Desktop Colour Mode** | Dark, Light, System: the [colour mode](Colour-Mode) of the whole desktop, as `desklist -m` sets it |
 
-Each list leaves out what is set already. A choice is saved in the settings below and the panel starts again with
-it, in the same process (its tray icons wait for it and come back).
+Each list leaves out what is set already. A choice of screen, position, size or background is saved in the settings
+below and the panel starts again with it, in the same process (its tray icons wait for it and come back). The colour
+mode is the desktop's: every gsh desktop program follows it, the panel too unless its background is the system theme
+or a colour of its own.
 
 - **Position.** The space a panel keeps free is measured from the edge of the whole desktop, all screens together.
   On a side where another screen joins, it would take that screen's space too, so the menu does not offer it:

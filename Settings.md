@@ -34,7 +34,7 @@ changes:
 | use counts | `desklaunch.conf` | `desklaunchcounts` |
 | where the launcher opens | `desklaunch.conf` | (only the launcher uses it) |
 
-The colour mode is changed in the segment (desklist does it), and [deskd](deskd) saves each change to
+The colour mode is changed in the segment (the panel's menu or desklist does it), and [deskd](deskd) saves each change to
 `desktop.conf`; when deskd starts it puts the saved mode into the segment.
 
 ## Writing settings in a script

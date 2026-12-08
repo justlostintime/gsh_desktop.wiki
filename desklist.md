@@ -1,8 +1,9 @@
 # desklist, the window list
 
 The window list shows your windows grouped by workspace, with the active window highlighted and minimized ones
-dimmed. It is dark by default, whatever your MATE theme is (see [Colour mode](Colour-Mode)). It starts at login;
-starting `desklist` again brings the running list to the front instead of opening a second one.
+dimmed. It is dark by default, whatever your MATE theme is (see [Colour mode](Colour-Mode)). It does not start at login:
+the [panel](deskpanel) has its actions, and its window list button opens it. Starting `desklist` again (or the
+button) brings the running list to the front instead of opening a second one.
 
 ```
 desklist [segment]                          open the window list

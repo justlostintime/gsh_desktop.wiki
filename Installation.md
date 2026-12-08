@@ -20,15 +20,15 @@ cd gsh_desktop
 `install.sh` installs for your user only, nothing needs root:
 
 - the programs `deskd`, `desklist` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
-- four autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the window list and the
-  [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) hidden 5 seconds after login.
+- three autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the [panel](deskpanel)
+  4 seconds after login, the [launcher](desklaunch) hidden 5 seconds after login. The [window list](desklist) is
+  installed but not started: the panel's window list button opens it.
 - the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`. MATE's *Startup Applications* lists them and can turn either off.
 
 To start them now without logging out:
 
 ```
 deskd > /dev/null &
-desklist &
 deskpanel &
 desklaunch --hidden &
 ```
