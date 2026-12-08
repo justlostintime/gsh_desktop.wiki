@@ -31,4 +31,4 @@ script can read.
 
 ## License
 
-gsh_desktop is free software under the [GNU General Public License version 3](https://github.com/justlostintime/gsh_desktop/blob/master/LICENSE) or (at your option) any later version.
+gsh_desktop is free software under the [GNU General Public License version 2](https://github.com/justlostintime/gsh_desktop/blob/master/LICENSE) or (at your option) any later version.
