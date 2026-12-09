@@ -35,6 +35,8 @@ Gradients (`color-shading-type`) are not drawn yet: the first colour fills the b
   files show the icon of their type from your icon theme.
 - Names longer than the space under an icon take two lines and end with `…`.
 - The folder is watched: a file added, removed or renamed by any program shows up at once.
+- To put a program on the desktop: right click it in the [applications menu](deskmenu), the [launcher](desklaunch)
+  or a pinned button on the [panel](deskpanel), *Add to Desktop*; or drag a launcher from a file manager onto it.
 
 ### Where icons go
 
@@ -57,6 +59,7 @@ caja had, where they are on a screen and free.
 | drag icons | moves them to where they are dropped, snapped to the grid; an icon already there stays, the dropped one takes the nearest free place |
 | drag onto **Trash** | moves them to the trash |
 | drag onto a folder or **Home** | moves the files into it |
+| drop files from another program (a file manager, a browser's link…) | puts them into the Desktop folder, their icons where dropped: moved, or copied (the *Drop Files Action* setting); Ctrl copies, Ctrl+Shift links. Dropped onto Trash or a folder, they go there |
 | Delete | moves the selected icons to the trash |
 | F2 | renames the selected icon |
 | Ctrl + A | selects all |
@@ -84,6 +87,7 @@ caja had, where they are on a screen and free.
 - **Arrange Icons by Name**: every icon again, column by column, sorted by name
 - **Icon Size**: Small (32), Normal (48), Large (64), Extra Large (96). Each icon keeps its column and row, the
   grid grows or shrinks with the icons
+- **Drop Files Action**: *Move Them Here* (default) or *Copy Them Here*, for files dropped from other programs
 - **Change the Background…**: MATE's appearance settings, at the background page
 
 Menus and dialogs follow the desktop's [colour mode](Colour-Mode): dark by default. The icon names are light with a
@@ -98,6 +102,7 @@ shadow, so they read on any background.
 | `Icons/Size` | the icon size: 32, 48 (default), 64 or 96 |
 | `Icons/Names`, `Icons/Places` | each icon's place on the desktop, `x,y` |
 | `Icons/Imported` | caja's places were taken over (only once) |
+| `Drop/Action` | files dropped from other programs: `move` (default) or `copy` |
 
 ## Not yet
 

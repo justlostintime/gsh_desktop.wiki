@@ -5,11 +5,11 @@ left to right:
 
 | Part | Click | Right click |
 |---|---|---|
-| **The gsh logo** | the applications menu, by category, with a search and the session items (below) | which session items the menu shows |
+| **The gsh logo** | the [applications menu](deskmenu): categories, search, session buttons | Menu Settings: the menu's sizes, its session buttons |
 | **Launcher button** (a magnifier) | opens the [launcher](desklaunch) | |
 | **Show desktop** | hides every window to show the desktop; a second click brings them back | |
 | **Window list** | opens the [window list](desklist), or brings it to the front | |
-| **Pinned programs** | starts the program | |
+| **Pinned programs** | starts the program | Start, Add to Desktop |
 | **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Move to Workspace (the others), Close |
 | **Workspaces** 1, 2, … | switches to that workspace | |
 | **System tray**: the status icons of programs (network, sound, Bluetooth, updates, the input language…) | goes to the program, which shows its own menu; the wheel too | the program's own menu |
@@ -46,7 +46,7 @@ A window button shows the window's own icon, or, when it has none, the icon of i
 (by its window class). Long titles end in "…"; the whole title is the button's tooltip. Minimized windows are
 dimmed, the active one is pressed.
 
-Pinned programs and the menu's programs are started with `gtk-launch`, the launcher button runs `desklaunch`; all get the environment the
+Pinned programs are started with `gtk-launch`, the launcher button runs `desklaunch`; all get the environment the
 panel was started with, not its colours.
 
 The show desktop button asks the window manager to show the desktop (`_NET_SHOWING_DESKTOP`), as
@@ -54,54 +54,9 @@ The show desktop button asks the window manager to show the desktop (`_NET_SHOWI
 
 ## The applications menu
 
-A click on the gsh logo (on its release) opens a menu of the installed programs by category, as MATE's: Accessories, Education,
-Games, Graphics, Internet, Office, Programming, Science, Sound & Video, System Tools, Universal Access, Preferences,
-Other. A category shows only when it has programs; each is sorted by name, with the program's icon.
-
-The programs are those MATE's menu shows: the `.desktop` files in `~/.local/share/applications` and the
-`applications` folder of every `$XDG_DATA_DIRS` folder (your own file of a program wins), less the hidden ones
-(`NoDisplay`, `Hidden`, not for MATE by `OnlyShowIn`/`NotShowIn`, a missing `TryExec`, screensavers). A program is in
-every category it names (`Categories`), as in MATE: Accessories leaves system, settings and accessibility programs to
-their own menus, Preferences leaves system ones to System Tools, Other has what no menu took. The menu is made again
-only when an applications folder changes.
-
-### Search
-
-**Search…**, the first item, opens a box under the logo with every program listed. Type a regular expression (PCRE,
-case ignored): the list keeps the programs whose name, generic name, description, keywords, command or desktop id
-match it, sorted by name, each with its icon and description. For example `^g` (names starting with g), `vnc|remote`,
-`edit.*text`. While an expression is not complete yet (`(abc`, `[a-`) the line under the list says so.
-
-Up and Down (PageUp, PageDown) move in the list, Enter or a click starts the selected program, Esc or a click
-elsewhere closes the box.
-
-### Lock, log out, shut down
-
-The menu ends with the session's items, each only when this system allows it (logind's `CanSuspend`, `CanReboot`,
-`CanPowerOff`). They name what they act on, your login name or the computer's (here `brian` and `brian-GT-R-PRO`):
-
-| Item | Does |
-|---|---|
-| **Lock the Screen** | `mate-screensaver-command -l` (else `xdg-screensaver lock`) |
-| **Switch to Another User** | `dm-tool switch-to-greeter`: the login screen, your session kept |
-| **Log Out brian…** | asks, then MATE's session manager logs out (programs are asked to close first) |
-| **Suspend brian-GT-R-PRO…** | asks, locks the screen (unless turned off, below), then `systemctl suspend` |
-| **Restart brian-GT-R-PRO…**, **Shut Down brian-GT-R-PRO…** | ask, then through the session manager (`RequestReboot`, `RequestShutdown`) |
-
-Without MATE's session manager, log out, restart and shut down go to `loginctl terminate-session` and `systemctl`.
-
-The question is the panel's own box, dark: its title and question name the user and the computer ("Log out brian
-now?", "Restart brian-GT-R-PRO now?" – on a computer reached remotely you see which one), the go-ahead button
-(mild green-grey, Enter) names the action again, Cancel is Esc. Every button there sets its own text colour: gb.gtk3
-draws a button's default text in the theme's selected colour while the pointer is over it, dark on a dark button,
-which made the go-ahead button of Gambas's `Message.Question` unreadable.
-
-A right click on the logo:
-
-- lists the six with a tick each: untick one and the menu no longer shows it, e.g. Restart and Shut Down on a
-  computer used through remote access (`Session/Hidden`, below);
-- **Lock the screen on suspend**, on at first: off, Suspend only sleeps, and wakes without a password
-  (`Session/LockOnSuspend`).
+The gsh logo opens [deskmenu](deskmenu), the applications menu, a program of its own that waits in the background:
+the panel tells it where the logo is and on which side the panel lies, and it opens beside it. A right click on the
+logo opens its Menu Settings window. When deskmenu does not run, the panel starts it.
 
 ## The system tray
 
@@ -175,8 +130,6 @@ In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optiona
 | `Panel/Height` | `32` | its size across in pixels: the height at the top or bottom, the width at a side |
 | `Panel/Background` | `-1` | `-1` the colour mode's background, `-2` the system theme's, or a colour (an integer, `&HRRGGBB`) |
 | `Clock/Format` | `"ddd d mmm  hh:nn"` | the clock along the top or bottom, as Gambas `Format()` writes dates |
-| `Session/Hidden` | `""` | the session items the menu leaves out, with commas: `lock`, `switch`, `logout`, `suspend`, `reboot`, `shutdown` |
-| `Session/LockOnSuspend` | `true` | lock the screen before Suspend |
 
 For example, the panel on the screen at DisplayPort-0 (made the primary one) with a 24-hour clock with seconds:
 

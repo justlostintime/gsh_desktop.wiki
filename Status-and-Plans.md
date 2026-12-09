@@ -11,12 +11,15 @@
 - [Colour mode](Colour-Mode): dark, light or system, kept across logins.
 - [desklaunch](desklaunch): search, start, pin, move; waits in the background for its shortcut.
 - [Settings](Settings) in `~/.gshdesktop/config`, shared values in the segment.
-- [deskpanel](deskpanel): applications menu by category with a regular expression search, launcher button, show
+- [deskmenu](deskmenu): the applications menu in its own windows: categories opened by hovering, a regular
+  expression search, session buttons; a right click on a program: start, add to desktop, pin to the panel, edit its
+  entry; Menu Settings for its sizes.
+- [deskpanel](deskpanel): the gsh logo for the applications menu, launcher button, show
   desktop, pinned programs, window buttons, workspaces, system tray (D-Bus status icons and the X11 tray), clock; a
   dock on any outer side of any screen, its size and background chosen from its right-click menu. It covers
   everything MATE's bottom panel does.
 - [deskicons](deskicons): the desktop in place of caja's: background, icons kept clear of the panel, select, open,
-  move, trash, rename, new folder or document, icon size.
+  move, trash, rename, new folder or document, icon size, edit and new launchers, files dropped from other programs.
 - [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started by D-Bus; tested with
   notify-send and direct D-Bus calls (markup, actions, critical, replace, close, expiry, focus kept).
 

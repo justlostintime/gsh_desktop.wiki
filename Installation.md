@@ -19,9 +19,9 @@ cd gsh_desktop
 
 `install.sh` installs for your user only, nothing needs root:
 
-- the programs `deskd`, `deskicons`, `deskpanel`, `desklaunch`, `desklist`, `desknotify` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
-- four autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the
-  [desktop](deskicons) 3 seconds after login (it turns caja's desktop off), the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) hidden 5 seconds after login. The [window list](desklist) is
+- the programs `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- five autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the
+  [desktop](deskicons) 3 seconds after login (it turns caja's desktop off), the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it.
 - the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
   starts [desknotify](desknotify) with the first notification, instead of MATE's notification daemon.
@@ -34,6 +34,7 @@ deskd > /dev/null &
 deskicons &
 deskpanel &
 desklaunch --hidden &
+deskmenu --hidden &
 ```
 
 ## A keyboard shortcut

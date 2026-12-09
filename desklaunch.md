@@ -6,6 +6,8 @@ Type part of a program's name, press Enter, and it starts. A line that is no pro
 desklaunch [segment]            show the launcher (start it when it does not run yet)
 desklaunch --hidden [segment]   start it without showing it, as at login
 desklaunch -q                   stop the running launcher
+desklaunch --pin <id>           pin a program (its desktop id, e.g. firefox.desktop)
+desklaunch --unpin <id>         unpin it
 ```
 
 The launcher starts hidden at login and waits in the background, so it appears at once when you call it. A second
@@ -18,7 +20,8 @@ The launcher starts hidden at login and waits in the background, so it appears a
   most. "text ed" finds Text Editor first, then the other editors.
 - **Up** and **Down** choose, **Page Up** and **Page Down** jump, **Enter** or a click starts.
 - **Escape**, or a click anywhere else, closes it.
-- **Right click** a program: *Start*, and *Pin to the top* or *Unpin*, whichever applies.
+- **Right click** a program: *Start*, *Pin to the top* or *Unpin*, whichever applies, and *Add to Desktop* (a copy
+  of its launcher in your Desktop folder).
 - The last line, **Run**, runs what you typed as a command (`sh -c`, without a terminal); when no program
   matches, it is the only line.
 - With nothing typed, the list shows the pinned programs, then the 8 you use most, then all of them.
@@ -49,3 +52,7 @@ Its [settings](Settings), in `~/.gshdesktop/config/desklaunch.conf`:
 
 The pinned programs and the counts are also published in [the desktop segment](Desktop-Segment) for other
 programs: `desklaunchpinned` (desktop ids) and `desklaunchcounts` (desktop id → times started).
+
+Other programs pin through it, so the pins stay the launcher's own: `desklaunch --pin <id>` and `--unpin <id>`
+write the request to `$XDG_RUNTIME_DIR/desklaunch-<segment>.request` and send `SIGUSR2` to the running launcher;
+when none runs, they change `desklaunch.conf` themselves. The [applications menu](deskmenu)'s *Pin to Panel* uses it.

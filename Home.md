@@ -16,7 +16,8 @@ default everywhere.
 | [deskd](deskd) | The desktop daemon. It watches windows, workspaces and the theme, publishes them as variables, and runs your [handler scripts](Event-Handlers) when something happens. |
 | [deskicons](deskicons) | The desktop: the background and the icons of your Desktop folder, never under a panel. Replaces caja's desktop. |
 | [desklist](desklist) | The window list, dark by default. Click to bring a window to the front, right click for its actions. |
-| [deskpanel](deskpanel) | The panel along a side of a screen: applications menu by category with a search, launcher button, show desktop, pinned programs, windows, workspaces, system tray, clock. |
+| [deskpanel](deskpanel) | The panel along a side of a screen: the gsh logo for the applications menu, launcher button, show desktop, pinned programs, windows, workspaces, system tray, clock. |
+| [deskmenu](deskmenu) | The applications menu: categories, a regular expression search, the session buttons; a right click on a program pins it, adds it to the desktop or edits its entry. |
 | [desklaunch](desklaunch) | The launcher: type part of a name, Enter starts it. Waits in the background for your shortcut. |
 | [desknotify](desknotify) | The notification pop-ups, dark, in a corner of the primary screen. D-Bus starts it with the first notification. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |

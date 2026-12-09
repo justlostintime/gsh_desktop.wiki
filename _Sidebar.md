@@ -7,6 +7,7 @@
 - [desklist](desklist)
   - [Colour mode](Colour-Mode)
 - [deskpanel](deskpanel)
+  - [deskmenu](deskmenu)
 - [desklaunch](desklaunch)
 - [desknotify](desknotify)
 - [deskwin](deskwin)
