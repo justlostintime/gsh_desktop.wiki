@@ -21,6 +21,8 @@
 - [deskd](deskd) keeps the desktop running: a crashed or killed deskicons, deskpanel, deskmenu or desklaunch is
   started again (three times a minute at most, then a notification), the panel does the same for deskd; tested by
   killing them.
+- deskpanel's network button: every device by kind, Wi-Fi networks and passwords, the Networking switch and
+  Reset Network; follows every change. nm-applet still runs for now.
 - deskpanel's sound button: volume, mute, the output; follows every change. Replaces MATE's volume icon (turned off in Startup Applications).
 - [deskicons](deskicons): the desktop in place of caja's: background, icons kept clear of the panel, select, open,
   move, trash, rename, new folder or document, icon size, edit and new launchers, files dropped from other programs.
@@ -30,7 +32,7 @@
 ## Plans
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
-- Next: a network menu in the panel (`nmcli`) in place of nm-applet; then the screensaver, the power manager and
-  the settings daemon; last the window manager and the session manager.
+- Next: nm-applet off once the network button is tried; then the screensaver, the power manager and the settings
+  daemon; last the window manager and the session manager.
 
 Dark colours stay the default for every part.

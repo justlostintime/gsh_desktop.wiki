@@ -12,6 +12,7 @@ left to right:
 | **Pinned programs** | starts the program | Start, Add to Desktop |
 | **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Move to Workspace (the others), Close |
 | **Workspaces** 1, 2, … | switches to that workspace | |
+| **Network** (wired, Wi-Fi signal, limited, offline) | a pop-up: every device by kind with Connect or Disconnect, Wi-Fi networks, the Networking switch, Reset Network (below) | Wi-Fi on or off, Networking on or off, Reset Network…, Network Settings… |
 | **Sound** (a speaker: low, medium, high, muted) | a pop-up: mute, a volume slider, the outputs to choose from, Sound Settings… (below) | Mute or Unmute, Sound Settings… |
 | **System tray**: the status icons of programs (network, sound, Bluetooth, updates, the input language…) | goes to the program, which shows its own menu; the wheel too | the program's own menu |
 | **Clock** | (hover: the full date) | the panel's menu |
@@ -58,6 +59,34 @@ The show desktop button asks the window manager to show the desktop (`_NET_SHOWI
 The gsh logo opens [deskmenu](deskmenu), the applications menu, a program of its own that waits in the background:
 the panel tells it where the logo is and on which side the panel lies, and it opens beside it. A right click on the
 logo opens its Menu Settings window. When deskmenu does not run, the panel starts it.
+
+## Network
+
+The network button shows the connection your traffic goes out through (the default route): wired, Wi-Fi with its
+signal, a warning when the internet cannot be reached (only the local network, or a login page), offline when
+nothing is connected. Hover for the connections, your address and whether the internet answers. It uses
+NetworkManager through `nmcli` and follows every change as it happens (`nmcli monitor`).
+
+A click opens a dark pop-up, each section only when there is something in it:
+
+| Section | Shows | Does |
+|---|---|---|
+| **Wired** | Ethernet, bridges, bonds, VLANs: the connection, its device, its address; a bridge's members with it ("br0 via enp4s0"); "no cable" | **Disconnect** (asks first: over this link a remote session ends and cannot connect it again), **Connect** |
+| **Wi-Fi** | the on/off switch, then the networks by signal, 🔒 when secured, the one in use in bold | a click connects: a saved network with its settings, an open one at once, a new secured one after its password (below); a click on the one in use disconnects, after a question. Enterprise (802.1X) and WEP networks: Network Settings |
+| **Mobile Broadband** | modems, with their on/off switch | Connect, Disconnect |
+| **Bluetooth** | Bluetooth network devices | Connect, Disconnect |
+| **VPN** | NetworkManager's VPN and WireGuard connections | Connect, Disconnect |
+| **Other** | devices other programs run (Tailscale, Docker, libvirt…), tunnels | shown only: NetworkManager does not run them |
+| **Networking** | the switch for every connection at once | off asks first: from afar it cannot be turned on again |
+| **Reset Network…** | | networking off, then on again by itself 3 seconds later; it runs apart from the panel, so it comes back on even if the panel ends meanwhile. A remote session pauses and should come back |
+| **Network Settings…** | | MATE's connection editor (`nm-connection-editor`) |
+
+The loopback, Wi-Fi Direct's helper device and containers' virtual cables (`veth…`) are left out.
+
+A new secured Wi-Fi network asks for its password in a dark box ("Show the password" shows it). The password goes
+to NetworkManager in a file only you can read (`passwd-file`), removed at once, not on nmcli's command line, where
+every user could see it. When the connection fails, the new connection is deleted again, so a wrong password is not
+kept. Failures come as notifications.
 
 ## Sound
 
