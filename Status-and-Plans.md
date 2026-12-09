@@ -15,6 +15,8 @@
   desktop, pinned programs, window buttons, workspaces, system tray (D-Bus status icons and the X11 tray), clock; a
   dock on any outer side of any screen, its size and background chosen from its right-click menu. It covers
   everything MATE's bottom panel does.
+- [deskicons](deskicons): the desktop in place of caja's: background, icons kept clear of the panel, select, open,
+  move, trash, rename, new folder or document, icon size.
 - [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started by D-Bus; tested with
   notify-send and direct D-Bus calls (markup, actions, critical, replace, close, expiry, focus kept).
 

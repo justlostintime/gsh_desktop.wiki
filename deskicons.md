@@ -1,0 +1,99 @@
+# deskicons
+
+The desktop of the gsh desktop: the background and the icons, in one window that lies under all the others and
+spans every screen. It takes the place of caja's desktop; caja stays your file manager.
+
+```
+deskicons [segment]      run it (it starts at login, 3 seconds after the session)
+deskicons -q [segment]   stop it
+```
+
+## Caja's desktop
+
+Two programs cannot both draw the desktop. When deskicons starts and caja's desktop is on, it turns it off
+(`org.mate.background show-desktop-icons` to false) and says so; the value it found is kept in
+`~/.gshdesktop/caja-show-desktop-icons.before-deskicons`. `./install.sh --uninstall` turns caja's desktop back on.
+
+## The background
+
+It follows MATE's background settings (`org.mate.background`), and changes as soon as they change:
+
+- the colour (`primary-color`)
+- the picture (`picture-filename`), placed as `picture-options` says: `zoom` (fills the screen, cut to fit),
+  `scaled` (all of the picture), `stretched`, `centered`, `wallpaper` (tiled) or `spanned` (one picture across all
+  screens); each screen gets its own copy except with `spanned`
+- MATE's *Appearance* settings change them: *Change the Background…* in the desktop's menu opens that page.
+
+Gradients (`color-shading-type`) are not drawn yet: the first colour fills the background.
+
+## The icons
+
+- An icon for each file and folder in your Desktop folder (`xdg-user-dir DESKTOP`; hidden files and backups ending
+  in `~` are left out), plus **Computer**, **Home**, **Network** and **Trash** (shown full when there is something
+  in it).
+- Launchers (`.desktop` files) show their own name and icon; pictures show a small copy of themselves; other
+  files show the icon of their type from your icon theme.
+- Names longer than the space under an icon take two lines and end with `…`.
+- The folder is watched: a file added, removed or renamed by any program shows up at once.
+
+### Where icons go
+
+Icons sit on a grid. **No icon is ever under a panel**: the space docks keep (their struts, such as the
+[panel](deskpanel)'s strip) is left free. When an icon ends up there, because a panel moved, got bigger or a
+screen went away, it moves to the nearest free place on the same screen. New files go into the first free place,
+column by column from the top left of the primary screen, then the other screens.
+
+The places are saved, so icons stay where you put them. The first time deskicons runs, it takes over the places
+caja had, where they are on a screen and free.
+
+## Using it
+
+| You do | It does |
+|---|---|
+| click an icon | selects it |
+| Ctrl + click | adds it to the selection, or takes it out |
+| drag on empty space | selects the icons in the rectangle (with Ctrl: adds them) |
+| double click, or Enter | opens the selected icons: a launcher starts its program, a file opens in its program, a folder in the file manager |
+| drag icons | moves them to where they are dropped, snapped to the grid; an icon already there stays, the dropped one takes the nearest free place |
+| drag onto **Trash** | moves them to the trash |
+| drag onto a folder or **Home** | moves the files into it |
+| Delete | moves the selected icons to the trash |
+| F2 | renames the selected icon |
+| Ctrl + A | selects all |
+| Escape | selects none |
+| Ctrl + mouse wheel | makes the icons bigger or smaller |
+
+### Right click on an icon
+
+- **Open** (or *Open N Items*)
+- **Rename…**: a dark box asks for the new name, with the name selected without its extension; the icon keeps
+  its place
+- **Empty Trash…** on the Trash icon when it has something, after a question
+- **Move to Trash**
+
+### Right click on empty space
+
+- **New Folder**, **New Empty Document**: made where you clicked, then their name is asked
+- **Open the Desktop Folder**: in the file manager
+- **Open a Terminal Here**: your terminal (`org.mate.applications-terminal exec`), in the Desktop folder
+- **Arrange Icons by Name**: every icon again, column by column, sorted by name
+- **Icon Size**: Small (32), Normal (48), Large (64), Extra Large (96). Each icon keeps its column and row, the
+  grid grows or shrinks with the icons
+- **Change the Background…**: MATE's appearance settings, at the background page
+
+Menus and dialogs follow the desktop's [colour mode](Colour-Mode): dark by default. The icon names are light with a
+shadow, so they read on any background.
+
+## Settings
+
+`~/.gshdesktop/config/deskicons.conf`:
+
+| Key | |
+|---|---|
+| `Icons/Size` | the icon size: 32, 48 (default), 64 or 96 |
+| `Icons/Names`, `Icons/Places` | each icon's place on the desktop, `x,y` |
+| `Icons/Imported` | caja's places were taken over (only once) |
+
+## Not yet
+
+Mounted drives on the desktop (caja shows them), dragging files in from other programs, and gradients.

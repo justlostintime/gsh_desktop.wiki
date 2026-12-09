@@ -3,6 +3,7 @@
 - [Installation](Installation)
 - [deskd](deskd)
   - [Event handlers](Event-Handlers)
+- [deskicons](deskicons)
 - [desklist](desklist)
   - [Colour mode](Colour-Mode)
 - [deskpanel](deskpanel)

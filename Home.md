@@ -14,6 +14,7 @@ default everywhere.
 | Program | What it does |
 |---|---|
 | [deskd](deskd) | The desktop daemon. It watches windows, workspaces and the theme, publishes them as variables, and runs your [handler scripts](Event-Handlers) when something happens. |
+| [deskicons](deskicons) | The desktop: the background and the icons of your Desktop folder, never under a panel. Replaces caja's desktop. |
 | [desklist](desklist) | The window list, dark by default. Click to bring a window to the front, right click for its actions. |
 | [deskpanel](deskpanel) | The panel along a side of a screen: applications menu by category with a search, launcher button, show desktop, pinned programs, windows, workspaces, system tray, clock. |
 | [desklaunch](desklaunch) | The launcher: type part of a name, Enter starts it. Waits in the background for your shortcut. |
@@ -27,6 +28,7 @@ script can read.
 
 - [Installation](Installation)
 - [deskd](deskd), [Event handlers](Event-Handlers)
+- [deskicons](deskicons)
 - [desklist](desklist), [Colour mode](Colour-Mode)
 - [deskpanel](deskpanel)
 - [desklaunch](desklaunch)
