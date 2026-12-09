@@ -5,7 +5,7 @@ Every part of the gsh desktop keeps its settings in its own file in `~/.gshdeskt
 
 | File | Settings |
 |---|---|
-| `desktop.conf` | the desktop's: `Desktop/Mode`, the [colour mode](Colour-Mode) |
+| `desktop.conf` | the desktop's: `Desktop/Mode`, the [colour mode](Colour-Mode); `Keep/Programs`, the programs [deskd](deskd) keeps running |
 | `desklaunch.conf` | the [launcher](desklaunch)'s: where it opens, pinned programs, use counts |
 | `deskicons.conf` | the [desktop](deskicons)'s: icon size, each icon's place |
 | `desknotify.conf` | the [notification pop-ups](desknotify)': how long they stay, which corner |

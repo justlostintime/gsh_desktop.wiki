@@ -72,6 +72,45 @@ deskactive  0x0080214b
 fullscreen changed), `workspace_changed`, `workspaces_changed`, `theme_changed`. See
 [Event handlers](Event-Handlers) to run your own scripts on them. `deskd -v` prints them as they happen.
 
+## Keeping the desktop running
+
+deskd also keeps the desktop's programs running: [deskicons](deskicons), [deskpanel](deskpanel),
+[deskmenu](deskmenu) and [desklaunch](desklaunch). Every two seconds it looks at their pid files in
+`$XDG_RUNTIME_DIR` (`deskpanel-<segment>.pid` and so on):
+
+- **No pid file:** the program was stopped on purpose (`-q` or a signal removes the file), or never started. It is
+  left alone.
+- **A pid file whose process is gone:** the program crashed or was killed. deskd starts it again (`deskmenu` and
+  `desklaunch` with `--hidden`), in your home folder, with deskd's environment, which is the session's. It only
+  does so for a program it saw running itself, so a file left over from an old session starts nothing.
+- **Three restarts within a minute:** at the next death deskd gives up on that program and shows a notification
+  ("deskpanel keeps crashing"). Start the program by hand and it is watched again, with a fresh count.
+
+Every restart is written to the log (`deskd -l`), for example
+
+```
+2026-12-09 14:57:17 deskd: deskmenu (pid 1458816) ended without being stopped: started again (1 in the last minute)
+```
+
+A restarted program's output goes to the same log, so the next time it dies its last messages are there too.
+
+The list is `Keep/Programs` in `~/.gshdesktop/config/desktop.conf`, names with commas, by default
+`deskicons,deskpanel,deskmenu,desklaunch`. An empty list keeps nothing.
+
+The [panel](deskpanel) keeps deskd the same way, so neither stays down for long.
+
+A program stuck on an error box is still running, so it is not restarted: stop it with `kill -9` (its pid file
+then stays and deskd starts it again).
+
+### X errors
+
+Every desktop program ignores X errors. Reading a property of a window that has just closed raises one, and GTK
+ends a program on an X error it did not expect, quietly: no core dump, no message box. That is how the desktop
+once went away while the panel restarted. Each program installs a do-nothing error handler first thing (libc's
+`getpid`, as Gambas cannot make a C callback); GTK still puts its own handler in place around the errors it checks
+itself. The helper processes the programs start (`gsettings monitor`, `pactl subscribe`) run under
+`setpriv --pdeathsig TERM`, so they end with their program even when it crashes.
+
 ## When it stops
 
 At logout, or with `deskd -q`, deskd frees its own variables and saves the segment's image, so what other desktop

@@ -12,6 +12,7 @@ left to right:
 | **Pinned programs** | starts the program | Start, Add to Desktop |
 | **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Move to Workspace (the others), Close |
 | **Workspaces** 1, 2, … | switches to that workspace | |
+| **Sound** (a speaker: low, medium, high, muted) | a pop-up: mute, a volume slider, the outputs to choose from, Sound Settings… (below) | Mute or Unmute, Sound Settings… |
 | **System tray**: the status icons of programs (network, sound, Bluetooth, updates, the input language…) | goes to the program, which shows its own menu; the wheel too | the program's own menu |
 | **Clock** | (hover: the full date) | the panel's menu |
 | **An empty part** of the panel | | the panel's menu: screen, position, size, background (below) |
@@ -57,6 +58,22 @@ The show desktop button asks the window manager to show the desktop (`_NET_SHOWI
 The gsh logo opens [deskmenu](deskmenu), the applications menu, a program of its own that waits in the background:
 the panel tells it where the logo is and on which side the panel lies, and it opens beside it. A right click on the
 logo opens its Menu Settings window. When deskmenu does not run, the panel starts it.
+
+## Sound
+
+The speaker before the tray shows the volume of the default output; hover for the volume, the output's name and
+the hints. It uses `pactl`, so PipeWire (through its PulseAudio service) or PulseAudio, and follows every change
+as it happens (`pactl subscribe`): another program, a volume key, MATE's sound settings.
+
+| You do | It does |
+|---|---|
+| click | a dark pop-up beside the button: a mute button, the volume slider (arrow keys too) and the volume in %, the outputs to choose from (when there is more than one; the one chosen becomes the default output), **Sound Settings…** (MATE's volume control, else pavucontrol). Escape or a click elsewhere closes it |
+| mouse wheel | 5 % louder or softer; louder unmutes |
+| middle click | mute or unmute |
+| right click | Mute or Unmute, Sound Settings… |
+
+The button is there only when `pactl` is installed. When the sound server does not answer, the speaker shows muted
+and a click says so; the panel keeps trying.
 
 ## The system tray
 
