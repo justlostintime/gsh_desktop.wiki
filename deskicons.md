@@ -66,6 +66,9 @@ caja had, where they are on a screen and free.
 ### Right click on an icon
 
 - **Open** (or *Open N Items*)
+- **Edit Launcher…** on a launcher (a `.desktop` file): MATE's launcher editor opens it: name, command, icon (with
+  its icon picker), comment, run in a terminal. It comes up in the desktop's [colour mode](Colour-Mode), dark by
+  default, whatever your GTK theme is. When you save, the icon's name and picture change at once.
 - **Rename…**: a dark box asks for the new name, with the name selected without its extension; the icon keeps
   its place
 - **Empty Trash…** on the Trash icon when it has something, after a question
@@ -74,6 +77,8 @@ caja had, where they are on a screen and free.
 ### Right click on empty space
 
 - **New Folder**, **New Empty Document**: made where you clicked, then their name is asked
+- **New Launcher…**: the same launcher editor, for a new launcher in the Desktop folder; its icon appears where you
+  clicked
 - **Open the Desktop Folder**: in the file manager
 - **Open a Terminal Here**: your terminal (`org.mate.applications-terminal exec`), in the Desktop folder
 - **Arrange Icons by Name**: every icon again, column by column, sorted by name

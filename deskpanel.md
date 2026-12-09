@@ -150,6 +150,9 @@ or a colour of its own.
   screen go; the panel sets it again each time it starts, after MATE has applied its own display settings (MATE's
   `~/.config/monitors.xml` is not changed). Without a choice, or when that screen is unplugged, the panel is on
   whichever screen is primary.
+- **The pointer at login.** When the panel starts after you log in, it puts the mouse pointer in the middle of its
+  screen, the primary one. Once a login only: a marker in `$XDG_RUNTIME_DIR` (emptied at logout) keeps a restart
+  of the panel from moving it.
 - **Position.** The space a panel keeps free is measured from the edge of the whole desktop, all screens together.
   On a side where another screen joins, it would take that screen's space too, so the menu does not offer it:
   with screens side by side, Left is there only on the leftmost screen and Right only on the rightmost; Top and
