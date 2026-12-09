@@ -21,7 +21,7 @@
 - [deskd](deskd) keeps the desktop running: a crashed or killed deskicons, deskpanel, deskmenu or desklaunch is
   started again (three times a minute at most, then a notification), the panel does the same for deskd; tested by
   killing them.
-- deskpanel's sound button: volume, mute, the output; follows every change. Replaces MATE's volume icon.
+- deskpanel's sound button: volume, mute, the output; follows every change. Meant to replace MATE's volume icon, which still runs for now.
 - [deskicons](deskicons): the desktop in place of caja's: background, icons kept clear of the panel, select, open,
   move, trash, rename, new folder or document, icon size, edit and new launchers, files dropped from other programs.
 - [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started by D-Bus; tested with
