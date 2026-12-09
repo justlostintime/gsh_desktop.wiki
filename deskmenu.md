@@ -74,7 +74,7 @@ computer's:
 
 | Button | Does |
 |---|---|
-| **Lock the Screen** | `mate-screensaver-command -l` (else `xdg-screensaver lock`) |
+| **Lock the Screen** | `deskscreen --lock`, the [screensaver](deskscreen)'s lock (else `mate-screensaver-command -l`, else `xdg-screensaver lock`) |
 | **Switch to Another User** | `dm-tool switch-to-greeter`: the login screen, your session kept |
 | **Log Out brian…** | asks, then MATE's session manager logs out (programs are asked to close first) |
 | **Suspend brian-GT-R-PRO…** | asks, locks the screen (unless turned off), then `systemctl suspend` |

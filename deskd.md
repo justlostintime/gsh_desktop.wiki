@@ -75,7 +75,7 @@ fullscreen changed), `workspace_changed`, `workspaces_changed`, `theme_changed`.
 ## Keeping the desktop running
 
 deskd also keeps the desktop's programs running: [deskicons](deskicons), [deskpanel](deskpanel),
-[deskmenu](deskmenu) and [desklaunch](desklaunch). Every two seconds it looks at their pid files in
+[deskmenu](deskmenu), [desklaunch](desklaunch) and [deskscreen](deskscreen). Every two seconds it looks at their pid files in
 `$XDG_RUNTIME_DIR` (`deskpanel-<segment>.pid` and so on):
 
 - **No pid file:** the program was stopped on purpose (`-q` or a signal removes the file), or never started. It is
@@ -95,7 +95,7 @@ Every restart is written to the log (`deskd -l`), for example
 A restarted program's output goes to the same log, so the next time it dies its last messages are there too.
 
 The list is `Keep/Programs` in `~/.gshdesktop/config/desktop.conf`, names with commas, by default
-`deskicons,deskpanel,deskmenu,desklaunch`. An empty list keeps nothing.
+`deskicons,deskpanel,deskmenu,desklaunch,deskscreen`. An empty list keeps nothing.
 
 The [panel](deskpanel) keeps deskd the same way, so neither stays down for long.
 

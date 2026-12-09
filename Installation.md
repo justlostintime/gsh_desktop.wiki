@@ -17,14 +17,17 @@ cd gsh_desktop
 ./install.sh
 ```
 
-`install.sh` installs for your user only, nothing needs root:
+`install.sh` installs for your user only, nothing needs root. The screensaver locks with xsecurelock, which you
+install once yourself: `sudo apt install xsecurelock`.
 
-- the programs `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
-- five autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the
-  [desktop](deskicons) 3 seconds after login (it turns caja's desktop off), the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
+
+- the programs `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- six autostart entries into `~/.config/autostart`: deskd starts 2 seconds after login, the
+  [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login (the desktop turns caja's desktop off, the screensaver turns mate-screensaver off once xsecurelock is installed), the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it.
 - the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
   starts [desknotify](desknotify) with the first notification, instead of MATE's notification daemon.
+- the menu entry Screensaver (under Preferences) into `~/.local/share/applications`.
 - the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`. MATE's *Startup Applications* lists them and can turn either off.
 
 To start them now without logging out:
@@ -32,6 +35,7 @@ To start them now without logging out:
 ```
 deskd > /dev/null &
 deskicons &
+deskscreen &
 deskpanel &
 desklaunch --hidden &
 deskmenu --hidden &

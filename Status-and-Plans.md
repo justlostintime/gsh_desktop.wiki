@@ -18,7 +18,7 @@
   desktop, pinned programs, window buttons, workspaces, system tray (D-Bus status icons and the X11 tray), clock; a
   dock on any outer side of any screen, its size and background chosen from its right-click menu. It covers
   everything MATE's bottom panel does.
-- [deskd](deskd) keeps the desktop running: a crashed or killed deskicons, deskpanel, deskmenu or desklaunch is
+- [deskd](deskd) keeps the desktop running: a crashed or killed deskicons, deskpanel, deskmenu, desklaunch or deskscreen is
   started again (three times a minute at most, then a notification), the panel does the same for deskd; tested by
   killing them.
 - deskpanel's network button: every device by kind, Wi-Fi networks and passwords, the Networking switch and
@@ -28,11 +28,14 @@
   move, trash, rename, new folder or document, icon size, edit and new launchers, files dropped from other programs.
 - [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started by D-Bus; tested with
   notify-send and direct D-Bus calls (markup, actions, critical, replace, close, expiry, focus kept).
+- [deskscreen](deskscreen): the screensaver (nothing, blank, a dim clock, a slideshow) on every screen, the lock
+  through xsecurelock, the D-Bus screensaver names; tested: clock and slideshow on four screens, the settings window.
+  The lock waits for xsecurelock; until then mate-screensaver stays.
 
 ## Plans
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
-- Next: nm-applet off once the network button is tried; then the screensaver, the power manager and the settings
+- Next: nm-applet off once the network button is tried; then mate-screensaver off once xsecurelock is installed; the power manager and the settings
   daemon; last the window manager and the session manager.
 
 Dark colours stay the default for every part.

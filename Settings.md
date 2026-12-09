@@ -10,6 +10,7 @@ Every part of the gsh desktop keeps its settings in its own file in `~/.gshdeskt
 | `deskicons.conf` | the [desktop](deskicons)'s: icon size, each icon's place |
 | `desknotify.conf` | the [notification pop-ups](desknotify)': how long they stay, which corner |
 | `deskmenu.conf` | the [applications menu](deskmenu)'s: its sizes, icon size, hover delay, session buttons left out, lock on suspend |
+| `deskscreen.conf` | the [screensaver](deskscreen)'s: what it shows, the pictures, when, the lock |
 | `deskpanel.conf` | the [panel](deskpanel)'s: screen, position, size, background, clock format |
 
 The files are plain text and can be edited by hand while the program does not run:
