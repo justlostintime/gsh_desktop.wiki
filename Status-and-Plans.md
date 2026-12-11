@@ -39,7 +39,9 @@
   in a new program). The display plugin remembers the screen layout for each set of screens (tested: reading the
   four screens here, saving, declining while MATE's plugin is on, setting it at a restart, a cable pulled and put
   back). The keyboard plugin sets repeat, click, bell, layout and options, and keeps Num Lock (tested: identical to
-  MATE's, a changed delay followed, Num Lock saved from its key, a keyboard unplugged and plugged in).
+  MATE's, a changed delay followed, Num Lock saved from its key, a keyboard unplugged and plugged in). The mouse
+  plugin sets mice and touchpads (tested with a mouse: identical to MATE's, left-handed and speed followed, a
+  replug; touchpads untested).
 - [deskdisplay](deskdisplay): the Displays window for any number of screens; tested here with four: the layout
   read with each monitor's name; opened and closed by the user.
 
@@ -47,8 +49,8 @@
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
 - Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager.
-- Now: the settings daemon, plugin by plugin (xsettings, display layout and keyboard done; next
-  mouse, shortcuts, media keys, the clipboard keeper). Last the window manager and
+- Now: the settings daemon, plugin by plugin (xsettings, display layout, keyboard and mouse done;
+  next shortcuts, media keys, the clipboard keeper). Last the window manager and
   the session manager.
 
 Dark colours stay the default for every part.

@@ -21,13 +21,14 @@ desksettings --run <plugin> <method> [args...]
 | **xsettings** | xsettings | the theme, icons, fonts, font smoothing, DPI and cursor every GTK program reads (below) |
 | **display** | xrandr | the screen layout, remembered for each set of screens and set again at login and when screens are plugged in or out (below) |
 | **keyboard** | keyboard | key repeat, click, bell, the keyboard layouts and options, Num Lock (below) |
+| **mouse** | mouse | mice and touchpads: left-handed, speed, acceleration, middle button, tapping, scrolling (below) |
 
-More follow, one at a time: mouse, shortcuts, media keys, X resources, the
+More follow, one at a time: shortcuts, media keys, X resources, the
 clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display,keyboard`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard,mouse`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -162,3 +163,34 @@ desksettings --run keyboard Preview    what the plugin would set, the same lines
 
 When it took over here, the two were identical. The accessibility keys (sticky, slow and bounce keys) are a
 separate MATE plugin, still MATE's.
+
+## mouse
+
+The mouse plugin sets what MATE's *Mouse* preferences hold, read from the same settings, on each pointer device's
+libinput properties (with `xinput`). A device is a touchpad when it can tap.
+
+| Device | From | Set |
+|---|---|---|
+| Mouse | `org.mate.peripherals-mouse` | left-handed; speed (`motion-acceleration`, 1 to 10, as libinput's -1 to 1; -1 is the default, 0); acceleration profile (adaptive, flat; default leaves the device's own); middle button emulation |
+| Touchpad | `org.mate.peripherals-touchpad` | on or off; tap to click, and whether two fingers give the right button and three the middle one or the other way; natural scrolling; two-finger or edge scrolling, and horizontal scrolling; disable while typing; left-handed (or as the mouse is); speed; acceleration profile |
+
+Only a property that differs from the device's is set. It follows the settings' changes as they happen, and sets
+them again when a mouse or touchpad is plugged in. The cursor theme and size, the double-click time and the drag
+threshold are the [xsettings](#xsettings) plugin's. MATE's *locate pointer* (circles around the pointer when Ctrl is
+pressed) is not done.
+
+While mate-settings-daemon's own mouse plugin is on, it sets nothing. To hand it over:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.mouse active false
+```
+
+(`./install.sh --uninstall` turns MATE's back on.) To compare, without setting anything:
+
+```
+desksettings --run mouse Current    each mouse and touchpad, the properties the plugin looks after, as they are now
+desksettings --run mouse Preview    the same, as the plugin would set them
+```
+
+Tested with a mouse: identical to MATE's, left-handed and speed followed, the receiver unplugged and plugged in. The
+touchpad part is untested: the computer it was written on has none.
