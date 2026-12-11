@@ -22,7 +22,8 @@
   started again (three times a minute at most, then a notification), the panel does the same for deskd; tested by
   killing them.
 - deskpanel's network button: every device by kind, Wi-Fi networks and passwords, the Networking switch and
-  Reset Network; follows every change. nm-applet still runs for now.
+  Reset Network; follows every change, with a notification when a connection comes up or goes down (tested with a
+  bridge of its own); asks a saved Wi-Fi's changed password. Replaces nm-applet (turned off in Startup Applications).
 - deskpanel's sound button: volume, mute, the output; follows every change. Replaces MATE's volume icon (turned off in Startup Applications).
 - [deskicons](deskicons): the desktop in place of caja's: background, icons kept clear of the panel, select, open,
   move, trash, rename, new folder or document, icon size, edit and new launchers, files dropped from other programs.
@@ -35,7 +36,7 @@
 ## Plans
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
-- Next: nm-applet off once the network button is tried; then mate-screensaver off once xsecurelock is installed; the power manager and the settings
-  daemon; last the window manager and the session manager.
+- Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon.
+- Next: the power manager and the settings daemon; last the window manager and the session manager.
 
 Dark colours stay the default for every part.

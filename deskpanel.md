@@ -88,6 +88,21 @@ to NetworkManager in a file only you can read (`passwd-file`), removed at once, 
 every user could see it. When the connection fails, the new connection is deleted again, so a wrong password is not
 kept. Failures come as notifications.
 
+A saved Wi-Fi network whose password changed (NetworkManager says it needs one) asks for it the same way, and
+connects again with it.
+
+A notification tells when a connection comes up or goes down: wired, Wi-Fi, mobile broadband, Bluetooth, VPN,
+WireGuard, and bridges or bonds of your own. Left out: the members of a bridge, the bridges and tunnels other programs
+manage (Docker, libvirt, Tailscale), and what is already up when the panel starts.
+
+### In place of nm-applet
+
+With these, MATE's network icon (nm-applet) is not needed: turn it off in *Startup Applications* (unticked, it is
+`~/.config/autostart/nm-applet.desktop` with `X-MATE-Autostart-enabled=false`; delete that file to have it back).
+One thing goes with it: nm-applet also answered NetworkManager when a connection wanted a password nobody saved
+(a VPN, enterprise Wi-Fi). Without it, save such passwords once in **Network Settings…**; a connection that fails
+for a missing password says so in its notification.
+
 ## Sound
 
 The speaker before the tray shows the volume of the default output; hover for the volume, the output's name and
