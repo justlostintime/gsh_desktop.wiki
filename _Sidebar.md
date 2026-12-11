@@ -9,6 +9,7 @@
 - [deskpanel](deskpanel)
   - [deskmenu](deskmenu)
 - [desklaunch](desklaunch)
+- [deskdisplay](deskdisplay)
 - [desknotify](desknotify)
 - [deskscreen](deskscreen)
 - [desksettings](desksettings)

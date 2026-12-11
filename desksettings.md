@@ -19,13 +19,14 @@ desksettings --run <plugin> <method> [args...]
 | Plugin | In place of MATE's | Does |
 |---|---|---|
 | **xsettings** | xsettings | the theme, icons, fonts, font smoothing, DPI and cursor every GTK program reads (below) |
+| **display** | xrandr | the screen layout, remembered for each set of screens and set again at login and when screens are plugged in or out (below) |
 
-More follow, one at a time: the display layout, keyboard, mouse, shortcuts, media keys, X resources, the
+More follow, one at a time: keyboard, mouse, shortcuts, media keys, X resources, the
 clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings`). A plugin is found in the first of:
+(at first `xsettings,display`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -93,3 +94,37 @@ desksettings --run xsettings Preview   what the plugin would publish
 ```
 
 When it took over here, the two were identical: 41 settings.
+
+## display
+
+The display plugin keeps the screen layout: which screens are on, their resolution, refresh rate, place, rotation,
+mirroring and the primary one. Arrange the screens once, in [deskdisplay](deskdisplay), arandr or with `xrandr`,
+and the plugin keeps that layout for those screens.
+
+- **Remembering is automatic.** It watches the X server's screen events (RandR). When the layout changes while the
+  same screens stay connected, the new layout is saved for them. There is no save step.
+- **A set of screens** is known by each one's connector and EDID (the description every monitor sends): another
+  monitor on the same cable is another set, with its own layout.
+- **At login, and when a screen is plugged in or out,** it looks up the layout saved for the screens connected now
+  and sets it, only when it differs from what the screens show. Nothing saved for them: the screens stay as they
+  are (plugging in or out is never saved by itself).
+- The very first time, with nothing saved at all, the layout of the moment is saved as the starting point.
+
+The layouts are in `~/.gshdesktop/config/display/`, one shell script for each set of screens, named after the
+connectors, with a comment naming the screens and a single `xrandr` command: you can run one by hand, and arandr can
+open it.
+
+While mate-settings-daemon's own xrandr plugin is on, the display plugin saves layouts but never sets one: MATE
+sets the layout at login and on plugging, from its `~/.config/monitors.xml`. To hand it over:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.xrandr active false
+```
+
+To look, without setting anything:
+
+```
+desksettings --run display Current     the screens connected now, their layout, and the file it is saved in
+desksettings --run display Saved       every saved layout, the one for the screens connected now marked *
+desksettings --run display Remember    save the layout of the moment for the screens connected now
+```

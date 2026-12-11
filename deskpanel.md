@@ -155,6 +155,7 @@ Right click an empty part of the panel (between the window buttons, a gap, or th
 | **Size** | 24, 28, 32, 40 or 48 pixels across |
 | **Background** | *Desktop colour mode* (dark, light or system, as the [colour mode](Colour-Mode) is), *System theme* (always your own GTK theme), *Colour…* (any colour you pick) |
 | **Screensaver Settings…** | the [screensaver](deskscreen)'s settings window |
+| **Displays…** | the [Displays window](deskdisplay): the screens' layout |
 | **Desktop Colour Mode** | Dark, Light, System: the [colour mode](Colour-Mode) of the whole desktop, as `desklist -m` sets it |
 
 Each list leaves out what is set already. A choice of screen, position, size or background is saved in the settings

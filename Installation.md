@@ -4,8 +4,8 @@
 
 - [gsh](https://github.com/justlostintime/gsh) 1.8.5, package revision 15 or later. Its packages bring the shmmem
   library the desktop uses (`westwood-sharedmem` 3.25 or later).
-- Gambas 3 with `gb.gtk3`, `gb.desktop`, `gb.desktop.x11` and `gb.dbus` (the panel's tray), and libxcb (it is part
-  of every X11 desktop).
+- Gambas 3 with `gb.gtk3`, `gb.desktop`, `gb.desktop.x11` and `gb.dbus` (the panel's tray), libxcb and `xrandr`
+  (`x11-xserver-utils`; both are part of every X11 desktop).
 - An X11 session. Wayland does not let a program watch other programs' windows, and deskd refuses to start there.
 - Tested in MATE on Ubuntu.
 
@@ -21,13 +21,13 @@ cd gsh_desktop
 install once yourself: `sudo apt install xsecurelock`.
 
 
-- the programs `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- the programs `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
 - seven autostart entries into `~/.config/autostart`: the [settings daemon](desksettings) starts 1 second after login, deskd 2 seconds after, the
   [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login (the desktop turns caja's desktop off, the screensaver turns mate-screensaver off once xsecurelock is installed), the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it.
 - the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
   starts [desknotify](desknotify) with the first notification, instead of MATE's notification daemon.
-- the menu entry Screensaver (under Preferences) into `~/.local/share/applications`.
+- the menu entries Screensaver and Displays (under Preferences) into `~/.local/share/applications`.
 - desksettings' plugins into `~/.local/share/gsh-desktop/desksettings`.
 - the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`. MATE's *Startup Applications* lists them and can turn either off.
 

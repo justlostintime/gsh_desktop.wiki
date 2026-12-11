@@ -36,13 +36,17 @@
   confirmed with the real button) and the suspend and hibernate keys. Replaces mate-power-manager.
 - [desksettings](desksettings): the settings daemon, plugins compiled and loaded by gb.scripter; the xsettings
   plugin publishes the theme, fonts and cursor in place of MATE's (identical, 41 settings; changes followed; checked
-  in a new program).
+  in a new program). The display plugin remembers the screen layout for each set of screens (tested: reading the
+  four screens here, saving, declining while MATE's plugin is on).
+- [deskdisplay](deskdisplay): the Displays window for any number of screens; tested here with four: the layout
+  read with each monitor's name; opened and closed by the user.
 
 ## Plans
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
 - Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager.
-- Now: the settings daemon, plugin by plugin (xsettings done; next the display layout). Last the window manager and
+- Now: the settings daemon, plugin by plugin (xsettings done; the display layout written, MATE's
+  xrandr plugin still on until the switch-over; then keyboard, mouse, shortcuts, media keys). Last the window manager and
   the session manager.
 
 Dark colours stay the default for every part.
