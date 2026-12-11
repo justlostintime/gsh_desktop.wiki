@@ -18,7 +18,7 @@
   desktop, pinned programs, window buttons, workspaces, system tray (D-Bus status icons and the X11 tray), clock; a
   dock on any outer side of any screen, its size and background chosen from its right-click menu. It covers
   everything MATE's bottom panel does.
-- [deskd](deskd) keeps the desktop running: a crashed or killed deskicons, deskpanel, deskmenu, desklaunch or deskscreen is
+- [deskd](deskd) keeps the desktop running: a crashed or killed desksettings, deskicons, deskpanel, deskmenu, desklaunch or deskscreen is
   started again (three times a minute at most, then a notification), the panel does the same for deskd; tested by
   killing them.
 - deskpanel's network button: every device by kind, Wi-Fi networks and passwords, the Networking switch and
@@ -34,11 +34,15 @@
   Locks before every sleep. Replaces mate-screensaver.
 - [deskd](deskd#the-power-keys) handles the power button (a Power box: shut down, restart, suspend, log out, cancel;
   confirmed with the real button) and the suspend and hibernate keys. Replaces mate-power-manager.
+- [desksettings](desksettings): the settings daemon, plugins compiled and loaded by gb.scripter; the xsettings
+  plugin publishes the theme, fonts and cursor in place of MATE's (identical, 41 settings; changes followed; checked
+  in a new program).
 
 ## Plans
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
 - Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager.
-- Next: the settings daemon; last the window manager and the session manager.
+- Now: the settings daemon, plugin by plugin (xsettings done; next the display layout). Last the window manager and
+  the session manager.
 
 Dark colours stay the default for every part.

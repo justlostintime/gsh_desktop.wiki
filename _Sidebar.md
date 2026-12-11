@@ -11,6 +11,7 @@
 - [desklaunch](desklaunch)
 - [desknotify](desknotify)
 - [deskscreen](deskscreen)
+- [desksettings](desksettings)
 - [deskwin](deskwin)
 - [Settings](Settings)
 - [The desktop segment](Desktop-Segment)

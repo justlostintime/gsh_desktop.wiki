@@ -1,0 +1,95 @@
+# desksettings, the settings daemon
+
+The settings daemon of the gsh desktop, in place of MATE's `mate-settings-daemon`, taking over one area at a time.
+Like MATE's, it is one program that loads plugins; here each plugin is a gsh script, compiled and loaded by
+gb.scripter into desksettings' own process.
+
+```
+desksettings [segment]              run it (at login, 1 second after the session starts)
+desksettings -q [segment]           stop it
+desksettings -r [segment]           start it again: every plugin compiled and loaded afresh (after an edit)
+desksettings -l [segment]           the plugins: where each is found, and how the running one is doing
+desksettings --run <plugin> <method> [args...]
+                                    load one plugin in this process, without starting it, and print what one of
+                                    its methods returns
+```
+
+## Plugins
+
+| Plugin | In place of MATE's | Does |
+|---|---|---|
+| **xsettings** | xsettings | the theme, icons, fonts, font smoothing, DPI and cursor every GTK program reads (below) |
+
+More follow, one at a time: the display layout, keyboard, mouse, shortcuts, media keys, X resources, the
+clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
+is done, mate-settings-daemon goes.
+
+`Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
+(at first `xsettings`). A plugin is found in the first of:
+
+1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
+2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
+3. `share/desksettings/<name>` beside `bin/`: the source, when desksettings runs from it.
+
+`desksettings -l` shows which file each one comes from and whether it runs. The log is
+`~/.gshdesktop/desksettings.log`.
+
+## Writing a plugin
+
+A plugin is a gsh script without a `#!` line, written as a class: its variables and subs, with
+
+```gambas
+Public Sub Start(Host As Object)     ' take over: read the settings, start timers, watch for changes
+Public Sub Stop()                    ' let go: stop it all, give back what was taken
+```
+
+and any public methods you like (they can be called with `desksettings --run <plugin> <method>`). It loads the
+components it uses itself, at the top of `Start`: `Component.Load("gb.dbus")` and so on. Timers and processes it
+starts raise their events in the plugin, as in any class.
+
+What `Host` gives it:
+
+| | |
+|---|---|
+| `Host.Name` | the plugin's name |
+| `Host.Log(text)` | a line in the log, with the plugin's name |
+| `Host.Setting(key, default)`, `Host.Save(key, value)` | its own section of `desksettings.conf` |
+| `Host.Notify(summary, body)` | a notification |
+
+All plugins share one process. An error a plugin does not catch ends it, and [deskd](deskd) starts desksettings
+again. A plugin that ends the process while it starts is left out the next time, with a notification, so the
+others run; `desksettings -r` tries it again. A plugin that does not compile is left out, and the compiler's
+messages are in the log.
+
+## xsettings
+
+Programs read their look from the XSETTINGS manager: the owner of the X selection `_XSETTINGS_S0`, which keeps the
+settings in a property of its window. The xsettings plugin is that manager. It publishes MATE's own settings, the
+same keys `mate-settings-daemon` reads, so nothing changes in looks:
+
+- `org.mate.interface`: the GTK theme, icon theme, font, toolbar style, cursor blink, images in menus and buttons,
+  the decoration layout and the other GTK habits;
+- `org.mate.peripherals-mouse`: double-click time, drag threshold, cursor theme and size;
+- `org.mate.sound`: the sound theme and event sounds;
+- `org.mate.font-rendering`: smoothing, hinting, sub-pixel order and DPI (0: the screen's own).
+
+It follows their changes as they happen (`gsettings monitor`), and writes the font and cursor settings into the X
+resources too (`Xft.dpi`, `Xft.antialias`, `Xcursor.theme`...) for programs that read those.
+
+While another manager holds the selection (MATE's xsettings plugin), it waits and takes over as soon as the
+selection is free. To hand it over:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.xsettings active false
+```
+
+(`true` gives it back to MATE; `./install.sh --uninstall` does that.)
+
+To compare:
+
+```
+desksettings --run xsettings Dump      what the running manager publishes, one line per setting
+desksettings --run xsettings Preview   what the plugin would publish
+```
+
+When it took over here, the two were identical: 41 settings.
