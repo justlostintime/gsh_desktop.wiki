@@ -53,7 +53,7 @@
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
 - Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager.
 - Now: the settings daemon, plugin by plugin (xsettings, display layout, keyboard, mouse,
-  shortcuts, media keys and X resources done; next the clipboard keeper). Last the window manager and
+  shortcuts, media keys, X resources and the clipboard manager done; the low-disk warning and rfkill undecided). Last the window manager and
   the session manager.
 
 Dark colours stay the default for every part.

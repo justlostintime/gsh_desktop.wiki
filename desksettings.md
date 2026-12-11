@@ -25,12 +25,13 @@ desksettings --run <plugin> <method> [args...]
 | **shortcuts** | keybindings | your own keyboard shortcuts (below) |
 | **media-keys** | media-keys, mpris | volume, the player keys, the program keys, lock, power (below) |
 | **xrdb** | xrdb | the X resources: old X programs' colours, from the colour mode or a theme (below) |
+| **clipboard** | clipboard | the clipboard manager: what you copied stays when the program closes (below) |
 
-Next: the clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
+Still undecided: the low-disk warning and rfkill. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb,clipboard`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -307,3 +308,32 @@ GTK_THEME=Adwaita:dark deskcolors  a theme's colours
 It sets the same 186 resources as MATE's plugin. With your own theme the text areas and selections come out in the
 theme's real colours, where MATE's (reading GTK 2's style) gave the window grey. Tested: dark at the takeover, then
 the colour mode to light and back, followed each time.
+
+## clipboard
+
+In X11 copying puts nothing anywhere: the program you copied from keeps what you copied and hands it over when you
+paste. Close the program and it is gone, unless a clipboard manager keeps it. The clipboard plugin is that manager
+(the freedesktop clipboard manager specification, as MATE's plugin):
+
+- it owns the selection `CLIPBOARD_MANAGER`, so programs know a manager runs;
+- a GTK, Qt or LibreOffice program that closes while it holds the clipboard first asks it to save the clipboard
+  (`SAVE_TARGETS`): every format the program offers (plain text, HTML, RTF, images, the program's own) is fetched,
+  large ones in pieces (`INCR`), and the plugin holds the clipboard and hands them out to whoever pastes, until
+  something else is copied.
+
+More than MATE's: it watches who holds the clipboard (XFixes) and keeps a copy of the text of each copy, so the text
+survives a program that closes without asking (an old X program, one killed or crashed). Not when the program marks
+it as a password manager's secret (`x-kde-passwordManagerHint`, as KeePassXC does): that is never kept.
+
+While another clipboard manager runs (mate-settings-daemon's), it waits and takes over when that one lets go:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.clipboard active false
+```
+
+(`./install.sh --uninstall` turns MATE's back on.) `desksettings --run clipboard Status` shows who holds the
+clipboard and its manager, and the formats on offer.
+
+Tested in a nested X server (Xephyr): a GTK program that copies and exits, xclip killed with text copied, 2.6 MB of
+text both ways (identical), a password manager's secret (not kept); then on the desktop: LibreOffice closed with a
+copy, all 11 formats kept, the paste worked.
