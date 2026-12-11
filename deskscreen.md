@@ -36,7 +36,10 @@ locked even if deskscreen ends or crashes. Type your password to unlock; the tim
 
 The screen locks:
 
-- from the menu's **Lock Screen** button, and before **Suspend** (see [deskmenu](deskmenu));
+- from the menu's **Lock Screen** button (see [deskmenu](deskmenu));
+- before the computer sleeps, whatever starts the sleep: the menu's Suspend, the Power box, a suspend key,
+  `systemctl suspend`. deskscreen holds the sleep back (a logind "delay" lock, at most a few seconds) until the lock
+  screen is up, so nothing of your desktop shows when the computer wakes;
 - with `deskscreen --lock`, or **Lock Now** in the settings window;
 - when the screensaver starts, if you turn that on, at once or after it has run for some minutes;
 - when a program asks through D-Bus (`org.freedesktop.ScreenSaver.Lock`, `org.mate.ScreenSaver.Lock`).
@@ -69,7 +72,7 @@ menu, or with `deskscreen --settings`. Every change is saved at once.
 - **Show**: Nothing, Blank, A dim clock, A slideshow; the pictures' folder (Choose…) and how long each picture stays.
 - **When**: the idle minutes before it starts (0: never); the minutes before the displays turn off (0: never);
   not while a window is full screen.
-- **Lock**: lock when the screensaver starts, at once or after some minutes.
+- **Lock**: lock when the screensaver starts, at once or after some minutes; lock before the computer sleeps (on).
 - **Preview** shows it now; **Lock Now** locks.
 
 ## Settings file
@@ -86,5 +89,6 @@ menu, or with `deskscreen --settings`. Every change is saved at once.
 | `Saver/DisplayOffMinutes` | `0` | turn the displays off after this many idle minutes; 0: never |
 | `Lock/OnIdle` | `false` | lock when the screensaver starts |
 | `Lock/DelayMinutes` | `0` | ...after it has run this long |
+| `Lock/OnSleep` | `true` | lock before the computer sleeps |
 
 [deskd](deskd) keeps deskscreen running: if it crashes it is started again.

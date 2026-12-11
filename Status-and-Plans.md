@@ -31,12 +31,14 @@
   notify-send and direct D-Bus calls (markup, actions, critical, replace, close, expiry, focus kept).
 - [deskscreen](deskscreen): the screensaver (nothing, blank, a dim clock, a slideshow) on every screen, the lock
   through xsecurelock, the D-Bus screensaver names; tested: clock and slideshow on four screens, the settings window.
-  The lock waits for xsecurelock; until then mate-screensaver stays.
+  Locks before every sleep. Replaces mate-screensaver.
+- [deskd](deskd#the-power-keys) handles the power button (a Power box: shut down, restart, suspend, log out, cancel;
+  confirmed with the real button) and the suspend and hibernate keys. Replaces mate-power-manager.
 
 ## Plans
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
-- Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon.
-- Next: the power manager and the settings daemon; last the window manager and the session manager.
+- Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager.
+- Next: the settings daemon; last the window manager and the session manager.
 
 Dark colours stay the default for every part.

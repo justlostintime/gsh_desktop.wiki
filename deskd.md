@@ -111,6 +111,28 @@ once went away while the panel restarted. Each program installs a do-nothing err
 itself. The helper processes the programs start (`gsettings monitor`, `pactl subscribe`) run under
 `setpriv --pdeathsig TERM`, so they end with their program even when it crashes.
 
+## The power keys
+
+deskd handles the computer's power button and the suspend and hibernate keys, in place of MATE's power manager
+(`mate-power-manager`, which it turns off when it starts: a disabled copy of its login entry in
+`~/.config/autostart`, the same as unticking it in *Startup Applications*; `./install.sh --uninstall` removes it).
+
+| Key | Does |
+|---|---|
+| **The power button** | opens the Power box of the [applications menu](deskmenu): Shut Down, Restart, Suspend, Log Out, Cancel. Nothing happens until you choose; Cancel has the focus |
+| **The suspend key** (XF86Sleep, XF86Suspend) | `Power/SuspendKey` |
+| **The hibernate key** (XF86Hibernate) | `Power/HibernateKey` |
+
+Both settings are in `~/.gshdesktop/config/desktop.conf`: `suspend`, `hibernate`, `ask` (the Power box) or
+`nothing`. Until they are set, they do what MATE's power manager was set to do. A held key counts once.
+
+How: deskd holds a lock of logind's on these keys (`systemd-inhibit --what=handle-power-key:handle-suspend-key:handle-hibernate-key`,
+listed by `systemd-inhibit --list` as "gsh desktop"), so logind does not shut down or suspend by itself, and takes the
+keys on X. A laptop's lid is left to logind. Before any sleep the [screensaver](deskscreen) locks the screen.
+
+If the power button does nothing, look in the journal: logind writes "Power key pressed short." for every press it
+gets (`journalctl -b | grep "Power key"`). No line means the press never reached Linux.
+
 ## When it stops
 
 At logout, or with `deskd -q`, deskd frees its own variables and saves the segment's image, so what other desktop

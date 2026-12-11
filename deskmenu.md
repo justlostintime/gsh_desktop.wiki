@@ -9,6 +9,7 @@ deskmenu --hidden [segment]   start it in the background (at login, 5 seconds af
 deskmenu [segment]            open it at the pointer, or close it when it is open
 deskmenu --at x,y,w,h,side    open it beside a button on a panel at that side (top, bottom, left, right)
 deskmenu --settings           the Menu Settings window
+deskmenu --power              the Power box, as the power button opens it
 deskmenu -q [segment]         stop it
 ```
 
@@ -77,7 +78,7 @@ computer's:
 | **Lock the Screen** | `deskscreen --lock`, the [screensaver](deskscreen)'s lock (else `mate-screensaver-command -l`, else `xdg-screensaver lock`) |
 | **Switch to Another User** | `dm-tool switch-to-greeter`: the login screen, your session kept |
 | **Log Out brian…** | asks, then MATE's session manager logs out (programs are asked to close first) |
-| **Suspend brian-GT-R-PRO…** | asks, locks the screen (unless turned off), then `systemctl suspend` |
+| **Suspend brian-GT-R-PRO…** | asks, then `systemctl suspend`; the [screensaver](deskscreen) locks the screen first (unless turned off there) |
 | **Restart brian-GT-R-PRO…**, **Shut Down brian-GT-R-PRO…** | ask, then through the session manager (`RequestReboot`, `RequestShutdown`) |
 
 Without MATE's session manager, log out, restart and shut down go to `loginctl terminate-session` and `systemctl`.
@@ -88,6 +89,14 @@ Enter) names the action again, Cancel is Esc. Every button there sets its own te
 default text in the theme's selected colour while the pointer is over it, dark on a dark button, which made the
 go-ahead button of Gambas's `Message.Question` unreadable.
 
+## The Power box
+
+The computer's power button (through [deskd](deskd)) opens a dark box: "The power button was pressed. What should
+brian-GT-R-PRO do?" with **Shut Down**, **Restart**, **Suspend**, **Log Out** and **Cancel**. Nothing happens until
+you choose, and the choice is not asked again. Cancel has the focus, so Enter does no harm; Esc cancels too. A
+session button left out in Menu Settings is left out here too, but Shut Down is always there. Pressing the button
+again while the box is open brings the same box to the front.
+
 ## Menu Settings
 
 A right click on the gsh logo (or on the session buttons, or `deskmenu --settings`) opens the Menu Settings window:
@@ -95,8 +104,7 @@ A right click on the gsh logo (or on the session buttons, or `deskmenu --setting
 - **How the menu looks:** its height (at least) and width, the programs window's width, the icon size (the rows
   follow it), how long the pointer rests on a category before it opens.
 - **Session buttons:** a tick for each, untick one and the menu no longer shows it (e.g. Restart and Shut Down on a
-  computer used through remote access); **Lock the screen on suspend**, on at first: off, Suspend only sleeps and
-  wakes without a password.
+  computer used through remote access). The lock before a suspend is in the [screensaver's settings](deskscreen).
 
 Each change is saved at once and shows the next time the menu opens. **Defaults** puts the look back.
 
@@ -112,7 +120,6 @@ Each change is saved at once and shows the next time the menu opens. **Defaults*
 | `Menu/IconSize` | `22` | the icons in the lists, pixels (16 to 64) |
 | `Menu/HoverDelay` | `180` | milliseconds the pointer rests on a category before it opens |
 | `Session/Hidden` | `""` | the session buttons left out, with commas: `lock`, `switch`, `logout`, `suspend`, `reboot`, `shutdown` |
-| `Session/LockOnSuspend` | `true` | lock the screen before Suspend |
 
 ## How the panel asks it
 
