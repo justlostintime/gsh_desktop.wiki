@@ -23,13 +23,14 @@ desksettings --run <plugin> <method> [args...]
 | **keyboard** | keyboard | key repeat, click, bell, the keyboard layouts and options, Num Lock (below) |
 | **mouse** | mouse | mice and touchpads: left-handed, speed, acceleration, middle button, tapping, scrolling (below) |
 | **shortcuts** | keybindings | your own keyboard shortcuts (below) |
+| **media-keys** | media-keys, mpris | volume, the player keys, the program keys, lock, power (below) |
 
-More follow, one at a time: media keys, X resources, the
+More follow, one at a time: X resources, the
 clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display,keyboard,mouse,shortcuts`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -208,7 +209,7 @@ A change in that window takes effect at once (`dconf watch`), and a new keyboard
 their keycodes may move.
 
 The window manager's shortcuts (Alt+Tab, workspaces, the terminal, screenshots, show desktop) stay marco's; the
-volume and other media keys are another plugin's.
+volume and other media keys are the [media-keys](#media-keys) plugin's.
 
 While mate-settings-daemon's own keybindings plugin is on, it grabs nothing: a key has one grabber. To hand it over:
 
@@ -223,3 +224,43 @@ desksettings --run shortcuts List    each shortcut: its key, the keycode and mod
 ```
 
 Tested with the launcher's Ctrl+Alt+Space.
+
+## media-keys
+
+The media-keys plugin does the keyboard's special keys. Which key does what is MATE's own setting
+(`org.mate.SettingsDaemon.plugins.media-keys`), so the keys can be changed there. Each key is grabbed on every
+keycode that carries it (a keyboard may have several Play keys), also with Num Lock and Caps Lock on.
+
+| Key (setting) | Does |
+|---|---|
+| Volume up, down (`volume-up`, `volume-down`) | the default output louder or softer by `volume-step` %, at most 100 %; louder unmutes; held down, it repeats |
+| Mute (`volume-mute`) | the default output muted or not |
+| the same with Alt (`…-quiet`) | the same, without the feedback sound |
+| Microphone mute (`mic-mute`) | the default input muted or not |
+| Play, Pause, Stop, Next, Previous | the music or video player: the one playing, else the one used last, else the first (MPRIS: Firefox, Chrome, VLC, Spotify, Rhythmbox and most others) |
+| Calculator, Mail, WWW, Home, Search, Media, Tools, Help | your default program for it: the calculator, the mail program, the web browser, the file manager in your home folder, the search tool, the music player, the Control Center, the help |
+| Ctrl+Alt+L (`screensaver`) | lock the screen ([deskscreen](deskscreen) `--lock`) |
+| Ctrl+Alt+Delete (`power`) | [deskmenu](deskmenu)'s Power box: shut down, restart, suspend, log out |
+| `logout` (no key by default) | MATE's log out dialog |
+| Eject | eject the disc |
+| Touchpad toggle | the touchpad on or off (MATE's setting, which the [mouse](#mouse) plugin follows) |
+
+The volume keys show the level as a notification in the corner ("Volume 55 %", replacing the one before, when
+`enable-osd` is on) and play the feedback sound. The magnifier, screen reader and on-screen keyboard keys are not
+done.
+
+While mate-settings-daemon's own media-keys plugin is on, it grabs nothing. To hand it over:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.media-keys active false
+```
+
+then `desksettings -r`. (`./install.sh --uninstall` turns MATE's back on.) For tests:
+
+```
+desksettings --run media-keys List           each key: its setting, the keycodes and modifiers it is grabbed as
+desksettings --run media-keys Players        the MPRIS players running and their state
+desksettings --run media-keys Press <name>   do what a key does (volume-up, play...), as if pressed
+```
+
+Tested: volume up, down and mute with the level shown, Play/Pause on a player, the Calculator key.
