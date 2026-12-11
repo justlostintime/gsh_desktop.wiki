@@ -47,7 +47,8 @@ deskmenu --hidden &
 
 The launcher opens with any key you choose: in MATE, *Control Center → Keyboard Shortcuts → Add*, name it
 "gsh desktop launcher", command `desklaunch`, then click its shortcut and press the keys (for example
-Ctrl+Alt+Space). install.sh does not change your settings.
+Ctrl+Alt+Space). install.sh does not change your settings. The [shortcuts plugin](desksettings#shortcuts) of
+desksettings runs the shortcuts made there.
 
 The installed programs are copies. After changing anything in the clone, run `./install.sh` again.
 

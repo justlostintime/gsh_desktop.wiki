@@ -22,13 +22,14 @@ desksettings --run <plugin> <method> [args...]
 | **display** | xrandr | the screen layout, remembered for each set of screens and set again at login and when screens are plugged in or out (below) |
 | **keyboard** | keyboard | key repeat, click, bell, the keyboard layouts and options, Num Lock (below) |
 | **mouse** | mouse | mice and touchpads: left-handed, speed, acceleration, middle button, tapping, scrolling (below) |
+| **shortcuts** | keybindings | your own keyboard shortcuts (below) |
 
-More follow, one at a time: shortcuts, media keys, X resources, the
+More follow, one at a time: media keys, X resources, the
 clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display,keyboard,mouse`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard,mouse,shortcuts`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -194,3 +195,31 @@ desksettings --run mouse Preview    the same, as the plugin would set them
 
 Tested with a mouse: identical to MATE's, left-handed and speed followed, the receiver unplugged and plugged in. The
 touchpad part is untested: the computer it was written on has none.
+
+## shortcuts
+
+The shortcuts plugin runs your own keyboard shortcuts: the custom ones made in MATE's *Keyboard Shortcuts* window,
+kept in dconf under `/org/mate/desktop/keybindings/<id>/` as a name, a command (`action`) and a key (`binding`, such
+as `<Primary><Alt>space`). That window still adds, changes and removes them.
+
+Each key is grabbed on the whole screen, also with Num Lock and Caps Lock on, so it works whichever window has the
+focus; pressing it runs the command in your home folder, apart from desksettings. A key held down runs it once.
+A change in that window takes effect at once (`dconf watch`), and a new keyboard layout grabs the keys again, as
+their keycodes may move.
+
+The window manager's shortcuts (Alt+Tab, workspaces, the terminal, screenshots, show desktop) stay marco's; the
+volume and other media keys are another plugin's.
+
+While mate-settings-daemon's own keybindings plugin is on, it grabs nothing: a key has one grabber. To hand it over:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.keybindings active false
+```
+
+then `desksettings -r`. (`./install.sh --uninstall` turns MATE's back on.) To see what it grabs, without grabbing:
+
+```
+desksettings --run shortcuts List    each shortcut: its key, the keycode and modifiers, its command
+```
+
+Tested with the launcher's Ctrl+Alt+Space.
