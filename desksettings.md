@@ -20,13 +20,14 @@ desksettings --run <plugin> <method> [args...]
 |---|---|---|
 | **xsettings** | xsettings | the theme, icons, fonts, font smoothing, DPI and cursor every GTK program reads (below) |
 | **display** | xrandr | the screen layout, remembered for each set of screens and set again at login and when screens are plugged in or out (below) |
+| **keyboard** | keyboard | key repeat, click, bell, the keyboard layouts and options, Num Lock (below) |
 
-More follow, one at a time: keyboard, mouse, shortcuts, media keys, X resources, the
+More follow, one at a time: mouse, shortcuts, media keys, X resources, the
 clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -128,3 +129,36 @@ desksettings --run display Current     the screens connected now, their layout, 
 desksettings --run display Saved       every saved layout, the one for the screens connected now marked *
 desksettings --run display Remember    save the layout of the moment for the screens connected now
 ```
+
+## keyboard
+
+The keyboard plugin sets what MATE's *Keyboard* preferences hold, read from the same settings, so that window keeps
+working:
+
+- `org.mate.peripherals-keyboard`: key repeat (on or off, delay, rate), key click and its volume, the bell (on or
+  off, pitch, duration), and whether Num Lock is remembered;
+- `org.mate.peripherals-keyboard-xkb.kbd`: the layouts with their variants, the keyboard model and the XKB options
+  (such as `grp:win_space_toggle`, Win+Space between layouts). No layouts, model or options set: the system's own
+  from `/etc/default/keyboard`, as the console and the login screen use.
+
+It sets them with `xset` and `setxkbmap`, follows their changes as they happen (`gsettings monitor`), and sets it
+all again when a keyboard is plugged in or out (a new keyboard starts with the system's defaults).
+
+**Num Lock:** when its key turns Num Lock on or off, the state is saved (`numlock-state`), and set again at the next
+login and on a keyboard plugged in.
+
+While mate-settings-daemon's own keyboard plugin is on, it sets nothing. To hand it over:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.keyboard active false
+```
+
+(`./install.sh --uninstall` turns MATE's back on.) To compare, without setting anything:
+
+```
+desksettings --run keyboard Current    what the X server has now: repeat, click, bell, model, layout, options, Num Lock
+desksettings --run keyboard Preview    what the plugin would set, the same lines
+```
+
+When it took over here, the two were identical. The accessibility keys (sticky, slow and bounce keys) are a
+separate MATE plugin, still MATE's.

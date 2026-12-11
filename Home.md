@@ -20,7 +20,7 @@ default everywhere.
 | [deskmenu](deskmenu) | The applications menu: categories, a regular expression search, the session buttons; a right click on a program pins it, adds it to the desktop or edits its entry. |
 | [desklaunch](desklaunch) | The launcher: type part of a name, Enter starts it. Waits in the background for your shortcut. |
 | [desknotify](desknotify) | The notification pop-ups, dark, in a corner of the primary screen. D-Bus starts it with the first notification. |
-| [desksettings](desksettings) | The settings daemon: plugins (gsh scripts) for each area: the theme, fonts and cursor every program reads, and the screen layout, kept for each set of screens. Replacing mate-settings-daemon. |
+| [desksettings](desksettings) | The settings daemon: plugins (gsh scripts) for each area: the theme, fonts and cursor every program reads, the screen layout, kept for each set of screens, and the keyboard. Replacing mate-settings-daemon. |
 | [deskdisplay](deskdisplay) | The Displays window: drag the screens into place (any number), resolution, refresh rate, rotation, primary; Apply goes back by itself unless kept. |
 | [deskscreen](deskscreen) | The screensaver: blank, a dim clock or a slideshow when idle, and the lock (with xsecurelock). Replaces mate-screensaver. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
