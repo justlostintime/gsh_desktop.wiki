@@ -10,7 +10,7 @@ Every part of the gsh desktop keeps its settings in its own file in `~/.gshdeskt
 | `deskicons.conf` | the [desktop](deskicons)'s: icon size, each icon's place |
 | `desknotify.conf` | the [notification pop-ups](desknotify)': how long they stay, which corner |
 | `deskmenu.conf` | the [applications menu](deskmenu)'s: its sizes, icon size, hover delay, session buttons left out |
-| `desksettings.conf` | the [settings daemon](desksettings)'s: `Plugins/Active`, and each plugin's own section |
+| `desksettings.conf` | the [settings daemon](desksettings)'s: `Plugins/Active`, and each plugin's own section, such as `xrdb/Theme` (the [X resources' colours](desksettings#xrdb)) |
 | `display/` | the screen layouts the [display plugin](desksettings#display) saved, one xrandr script for each set of screens |
 | `deskscreen.conf` | the [screensaver](deskscreen)'s: what it shows, the pictures, when, the lock |
 | `deskpanel.conf` | the [panel](deskpanel)'s: screen, position, size, background, clock format |

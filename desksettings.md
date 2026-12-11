@@ -24,13 +24,13 @@ desksettings --run <plugin> <method> [args...]
 | **mouse** | mouse | mice and touchpads: left-handed, speed, acceleration, middle button, tapping, scrolling (below) |
 | **shortcuts** | keybindings | your own keyboard shortcuts (below) |
 | **media-keys** | media-keys, mpris | volume, the player keys, the program keys, lock, power (below) |
+| **xrdb** | xrdb | the X resources: old X programs' colours, from the colour mode or a theme (below) |
 
-More follow, one at a time: X resources, the
-clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
+Next: the clipboard keeper. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -264,3 +264,46 @@ desksettings --run media-keys Press <name>   do what a key does (volume-up, play
 ```
 
 Tested: volume up, down and mute with the level shown, Play/Pause on a player, the Calculator key.
+
+## xrdb
+
+Old X programs (xterm, xcalc, xfontsel, Motif and Athena programs, Tk, Emacs built with the X toolkit) do not read
+GTK's theme: they take their colours from the X resources. The xrdb plugin puts a theme's colours there, through the
+same templates as MATE, so these programs match the desktop. What it merges, in this order (later wins):
+
+1. `/etc/xrdb/General.ad`, then the other `/etc/xrdb/*.ad` (Motif, Xaw, Tk, Emacs, Editres): templates that use the
+   colour names `BACKGROUND`, `FOREGROUND`, `SELECT_BACKGROUND`, `WINDOW_BACKGROUND`, `HIGHLIGHT`, `LOWLIGHT`...;
+2. `~/.config/mate/xrdb/*.ad`: your own templates;
+3. `~/.Xresources` and `~/.Xdefaults`: your own resources.
+
+They are merged with `xrdb -merge` (which runs them through `cpp`, so `#define` and `#include` work).
+
+**The colours** are a GTK theme's own: `deskcolors` starts GTK with the theme and prints the colours GTK draws it
+with. Which theme is the setting `xrdb/Theme` in `~/.gshdesktop/config/desksettings.conf`:
+
+| `xrdb/Theme` | Colours |
+|---|---|
+| `mode` (the default) | the desktop's [colour mode](Colour-Mode), as every gsh program follows it: dark is Adwaita dark (background `#353535`), light is Adwaita (`#f6f5f4`), system is your own GTK theme |
+| a theme's name | that theme, whatever the mode: `Arc-Dark`, `vimix-compact-amethyst`, or `name:dark` for a theme's dark variant |
+
+It merges again within 2 seconds when the colour mode, the GTK theme or one of the files changes. A change of
+`xrdb/Theme` itself takes effect at `desksettings -r`. The `Xft.*` and `Xcursor.*` resources are the
+[xsettings](#xsettings) plugin's.
+
+While mate-settings-daemon's own xrdb plugin is on, it merges nothing. To hand it over:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.xrdb active false
+```
+
+then `desksettings -r`. (`./install.sh --uninstall` turns MATE's back on.) To look, without merging:
+
+```
+desksettings --run xrdb Colours    the theme used and its colours
+desksettings --run xrdb Preview    every resource it would merge, as xrdb reads them
+GTK_THEME=Adwaita:dark deskcolors  a theme's colours
+```
+
+It sets the same 186 resources as MATE's plugin. With your own theme the text areas and selections come out in the
+theme's real colours, where MATE's (reading GTK 2's style) gave the window grey. Tested: dark at the takeover, then
+the colour mode to light and back, followed each time.

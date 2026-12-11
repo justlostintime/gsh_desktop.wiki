@@ -43,7 +43,8 @@
   plugin sets mice and touchpads (tested with a mouse: identical to MATE's, left-handed and speed followed, a
   replug; touchpads untested). The shortcuts plugin runs your own shortcuts (tested with the launcher's
   Ctrl+Alt+Space). The media-keys plugin does the volume, player and program keys (tested: volume, mute, Play/Pause
-  on a player, the Calculator key).
+  on a player, the Calculator key). The xrdb plugin gives old X programs the colour mode's colours or a theme's
+  (tested: dark at the takeover, light and back).
 - [deskdisplay](deskdisplay): the Displays window for any number of screens; tested here with four: the layout
   read with each monitor's name; opened and closed by the user.
 
@@ -52,7 +53,7 @@
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
 - Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager.
 - Now: the settings daemon, plugin by plugin (xsettings, display layout, keyboard, mouse,
-  shortcuts and media keys done; next X resources and the clipboard keeper). Last the window manager and
+  shortcuts, media keys and X resources done; next the clipboard keeper). Last the window manager and
   the session manager.
 
 Dark colours stay the default for every part.
