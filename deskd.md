@@ -114,8 +114,7 @@ itself. The helper processes the programs start (`gsettings monitor`, `pactl sub
 ## The power keys
 
 deskd handles the computer's power button and the suspend and hibernate keys, in place of MATE's power manager
-(`mate-power-manager`, which it turns off when it starts: a disabled copy of its login entry in
-`~/.config/autostart`, the same as unticking it in *Startup Applications*; `./install.sh --uninstall` removes it).
+(`mate-power-manager`, which runs only in the MATE session).
 
 | Key | Does |
 |---|---|

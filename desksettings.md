@@ -28,16 +28,14 @@ desksettings --run <plugin> <method> [args...]
 | **clipboard** | clipboard | the clipboard manager: what you copied stays when the program closes (below) |
 | **housekeeping** | housekeeping | the low disk space warning and the thumbnail cleanup (below) |
 
-Each time, MATE's plugin for that area was turned off and desksettings' took over (rfkill: airplane mode is the
+Each plugin takes over that area from MATE's (rfkill: airplane mode is the
 radio keys below and the [panel](deskpanel)'s switch; the background is [deskicons](deskicons)').
 
 ## In place of mate-settings-daemon
 
-At its start desksettings turns mate-settings-daemon off from the next login: a disabled copy of its autostart entry
-in `~/.config/autostart/mate-settings-daemon.desktop` (`X-MATE-Autostart-enabled=false`, marked
-`X-GshDesktop-Disabled=desksettings`). The one running is left alone: mate-session would start it again at once
-(its entry says `X-MATE-AutoRestart=true`), and meanwhile each plugin waits while MATE's own for its area is on.
-`./install.sh --uninstall` deletes the copy and turns MATE's plugins on again.
+mate-settings-daemon runs only in the MATE session (its autostart entry goes through `deskchoose --mate`, see
+[Installation](Installation#two-desktops-at-login)), desksettings only in the gsh desktop. Should both run at once,
+each plugin waits while MATE's own for its area is on.
 
 ### Not done
 
@@ -232,7 +230,8 @@ focus; pressing it runs the command in your home folder, apart from desksettings
 A change in that window takes effect at once (`dconf watch`), and a new keyboard layout grabs the keys again, as
 their keycodes may move.
 
-The window manager's shortcuts (Alt+Tab, workspaces, the terminal, screenshots, show desktop) stay marco's; the
+The window manager's shortcuts (Alt+Tab, workspaces, the terminal, screenshots, show desktop) are
+[deskwm](deskwm)'s; the
 volume and other media keys are the [media-keys](#media-keys) plugin's.
 
 While mate-settings-daemon's own keybindings plugin is on, it grabs nothing: a key has one grabber. To hand it over:

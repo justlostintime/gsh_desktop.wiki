@@ -17,31 +17,46 @@ cd gsh_desktop
 ./install.sh
 ```
 
-`install.sh` installs for your user only, nothing needs root. The screensaver locks with xsecurelock, which you
-install once yourself: `sudo apt install xsecurelock`.
+`install.sh` installs for your user; only the login screen's choice needs root, and install.sh prints the two
+commands for it (below). The screensaver locks with xsecurelock, which you install once yourself:
+`sudo apt install xsecurelock`.
 
 
-- the programs `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- the programs `deskwm`, `deskwmstart`, `deskchoose`, `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
 - seven autostart entries into `~/.config/autostart`: the [settings daemon](desksettings) starts 1 second after login, deskd 2 seconds after, the
-  [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login (the desktop turns caja's desktop off, the screensaver turns mate-screensaver off once xsecurelock is installed), the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
+  [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login, the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it.
 - the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
-  starts [desknotify](desknotify) with the first notification, instead of MATE's notification daemon.
-- the menu entries Screensaver and Displays (under Preferences) into `~/.local/share/applications`.
+  starts [desknotify](desknotify) with the first notification in the gsh desktop, MATE's notification daemon in MATE.
+- the menu entries Screensaver and Displays (under Preferences), and the session's window manager and file manager
+  components, into `~/.local/share/applications`.
 - desksettings' plugins into `~/.local/share/gsh-desktop/desksettings`.
 - the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`. MATE's *Startup Applications* lists them and can turn either off.
 
-To start them now without logging out:
+## Two desktops at login
+
+The login screen offers **gsh desktop** and **MATE**. In the gsh desktop only these programs run: [deskwm](deskwm)
+as the window manager, the panel, menu, desktop, settings daemon, screensaver, notifications, and caja as the file
+manager without its desktop. MATE is MATE's own desktop as it was: marco, mate-panel, caja's desktop,
+mate-settings-daemon and the rest, and none of ours. Both run on MATE's session manager (mate-session) and share
+MATE's settings: the theme, fonts, keyboard, mouse, screens and shortcuts are the same in both.
+
+The choice at the login screen needs two files only root may install; install.sh prints the commands:
 
 ```
-desksettings &
-deskd > /dev/null &
-deskicons &
-deskscreen &
-deskpanel &
-desklaunch --hidden &
-deskmenu --hidden &
+sudo install -m 644 share/xsessions/gshdesktop.desktop /usr/share/xsessions/gshdesktop.desktop
+sudo install -m 644 share/icons/gsh-desktop.svg /usr/share/slick-greeter/badges/gshdesktop.svg
 ```
+
+The second gives the session the gsh logo on Linux Mint's login screen (slick-greeter); without it the session
+shows a dot. Log out, pick "gsh desktop" in the session list, log in.
+
+How it works: the login manager names the session (`DESKTOP_SESSION=gshdesktop`), and `deskchoose` runs each program
+in its own kind of session only. Every autostart entry of ours is `deskchoose --gsh ...`; install.sh puts user
+copies of MATE's own entries that ours replace (mate-settings-daemon, mate-screensaver, mate-power-manager, the
+volume and network icons, mate-panel) in `~/.config/autostart` as `deskchoose --mate ...`; and mate-session's window
+manager (`deskwmstart`: deskwm or marco) and file manager (caja with or without its desktop) choose by session the
+same way. What install.sh changes in MATE's settings is kept in `~/.gshdesktop/*.before-gsh`.
 
 ## A keyboard shortcut
 
@@ -58,10 +73,10 @@ The installed programs are copies. After changing anything in the clone, run `./
 ./install.sh --uninstall
 ```
 
-stops deskd, the desktop, the window list, the panel, the launcher and the notification pop-ups and removes the programs, the
-autostart entries, the D-Bus service file and the icon (MATE's notification daemon then shows notifications again), and turns caja's desktop back on, which
-[deskicons](deskicons) turned off, and MATE's settings daemon on again (its plugins, and its start at login, which
-[desksettings](desksettings) turned off). Log in again and MATE's own parts are as they were.
+stops the programs, removes them, the autostart entries, the session components, the D-Bus service file and the
+icon, and puts back what it changed of MATE's session (the copies of MATE's entries go, mate-session's window
+manager, file manager and panel are as before). It prints the `sudo rm` for the two login screen files. Log in
+again and MATE is as it was.
 
 The image file `~/.gshdesktop/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your
 [colour mode](Colour-Mode)) stays, with the rest of `~/.gshdesktop`: your [settings](Settings), handlers and the log. Delete the folder to

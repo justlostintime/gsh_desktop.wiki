@@ -10,9 +10,8 @@ deskicons -q [segment]   stop it
 
 ## Caja's desktop
 
-Two programs cannot both draw the desktop. When deskicons starts and caja's desktop is on, it turns it off
-(`org.mate.background show-desktop-icons` to false) and says so; the value it found is kept in
-`~/.gshdesktop/caja-show-desktop-icons.before-deskicons`. `./install.sh --uninstall` turns caja's desktop back on.
+Two programs cannot both draw the desktop. In the gsh desktop caja runs without its desktop (`caja --no-desktop`,
+the session's file manager); in MATE caja draws it as before.
 
 ## The background
 

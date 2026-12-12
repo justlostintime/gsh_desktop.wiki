@@ -1,6 +1,7 @@
 **[gsh_desktop](Home)** *(in development)*
 
 - [Installation](Installation)
+- [deskwm](deskwm)
 - [deskd](deskd)
   - [Event handlers](Event-Handlers)
 - [deskicons](deskicons)

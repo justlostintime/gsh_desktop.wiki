@@ -1,8 +1,14 @@
 # Status and plans
 
-**In development.** The first iteration: helpers that run inside MATE on X11.
+**In development.** X11; two desktops at login: gsh desktop (ours only) and MATE.
 
 ## Working
+
+- [deskwm](deskwm): the window manager of the gsh desktop, in daily use on four screens; frames, the mouse,
+  Alt+Tab, the window menu, Alt+F4, Alt+F7/F8, snapping to the screen's edges and `--replace` tried by the user;
+  the other keys not pressed yet.
+- Two desktops at login: each tested; the gsh desktop is up about 5 seconds after login, with only our programs;
+  the saved screen layout is set before the desktop draws.
 
 - [deskd](deskd): windows, active window, workspaces, theme; variables, events and handlers; starts at login.
 - [deskwin](deskwin): every action tested on a test window; showing the desktop works on the live desktop (the
@@ -23,8 +29,8 @@
   killing them.
 - deskpanel's network button: every device by kind, Wi-Fi networks and passwords, the Networking switch and
   Reset Network; follows every change, with a notification when a connection comes up or goes down (tested with a
-  bridge of its own); asks a saved Wi-Fi's changed password. Replaces nm-applet (turned off in Startup Applications).
-- deskpanel's sound button: volume, mute, the output; follows every change. Replaces MATE's volume icon (turned off in Startup Applications).
+  bridge of its own); asks a saved Wi-Fi's changed password. Replaces nm-applet (in the gsh desktop).
+- deskpanel's sound button: volume, mute, the output; follows every change. Replaces MATE's volume icon (in the gsh desktop).
 - [deskicons](deskicons): the desktop in place of caja's: background, icons kept clear of the panel, select, open,
   move, trash, rename, new folder or document, icon size, edit and new launchers, files dropped from other programs.
 - [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started by D-Bus; tested with
@@ -50,9 +56,10 @@
 
 ## Plans
 
-- Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
-- Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager,
-  settings daemon (from the login after 2026-12-11; what is not done is listed on the [desksettings](desksettings#not-done) page).
-- Next: the window manager (marco) and the session manager (mate-session).
+- Done in the gsh desktop: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network
+  icon, power manager, settings daemon (what is not done is listed on the [desksettings](desksettings#not-done)
+  page) and window manager. MATE stays as a second desktop at login.
+- Next, toward a desktop that installs without MATE: its own session manager in place of mate-session, a password
+  box for administrator actions (polkit), and perhaps its own settings schemas.
 
 Dark colours stay the default for every part.

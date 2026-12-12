@@ -1,18 +1,19 @@
 # gsh_desktop
 
-> **In development.** An early iteration: the programs run as helpers inside a normal MATE session and do not
-> replace your desktop. Programs, options and variables may still change.
+> **In development.** Programs, options and variables may still change.
 
 gsh_desktop is a Linux desktop scripted with [gsh](https://github.com/justlostintime/gsh), the Gambas shell. Every
 part is a small Gambas script that you can read, change and run again without building anything.
 
-The first step is X11 inside MATE: the parts work next to MATE's own panel and window manager. Dark colours are the
-default everywhere.
+It runs on X11. The login screen offers two desktops: **gsh desktop**, made only of these programs, and **MATE**,
+MATE's own desktop as it was (see [Installation](Installation#two-desktops-at-login)). Dark colours are the default
+everywhere.
 
 ## The parts
 
 | Program | What it does |
 |---|---|
+| [deskwm](deskwm) | The window manager: frames, moving and sizing, Alt+Tab, the window menu, snapping to the screen's edges (top: maximized, left or right: half), any number of screens. Replaces marco. |
 | [deskd](deskd) | The desktop daemon. It watches windows, workspaces and the theme, publishes them as variables, and runs your [handler scripts](Event-Handlers) when something happens. |
 | [deskicons](deskicons) | The desktop: the background and the icons of your Desktop folder, never under a panel. Replaces caja's desktop. |
 | [desklist](desklist) | The window list, dark by default. Click to bring a window to the front, right click for its actions. |
@@ -20,7 +21,7 @@ default everywhere.
 | [deskmenu](deskmenu) | The applications menu: categories, a regular expression search, the session buttons; a right click on a program pins it, adds it to the desktop or edits its entry. |
 | [desklaunch](desklaunch) | The launcher: type part of a name, Enter starts it. Waits in the background for your shortcut. |
 | [desknotify](desknotify) | The notification pop-ups, dark, in a corner of the primary screen. D-Bus starts it with the first notification. |
-| [desksettings](desksettings) | The settings daemon: plugins (gsh scripts) for each area: the theme, fonts and cursor every program reads, the screen layout, kept for each set of screens, the keyboard, the mouse, your own shortcuts, the media keys, old X programs' colours, the clipboard manager and the low disk space warning. In place of mate-settings-daemon, which it turns off at login. |
+| [desksettings](desksettings) | The settings daemon: plugins (gsh scripts) for each area: the theme, fonts and cursor every program reads, the screen layout, kept for each set of screens, the keyboard, the mouse, your own shortcuts, the media keys, old X programs' colours, the clipboard manager and the low disk space warning. In place of mate-settings-daemon. |
 | [deskdisplay](deskdisplay) | The Displays window: drag the screens into place (any number), resolution, refresh rate, rotation, primary; Apply goes back by itself unless kept. |
 | [deskscreen](deskscreen) | The screensaver: blank, a dim clock or a slideshow when idle, and the lock (with xsecurelock). Replaces mate-screensaver. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
@@ -31,6 +32,7 @@ script can read.
 ## Pages
 
 - [Installation](Installation)
+- [deskwm](deskwm)
 - [deskd](deskd), [Event handlers](Event-Handlers)
 - [deskicons](deskicons)
 - [desklist](desklist), [Colour mode](Colour-Mode)

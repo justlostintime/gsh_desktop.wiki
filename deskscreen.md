@@ -56,13 +56,8 @@ deskscreen answers on the session D-Bus as `org.freedesktop.ScreenSaver` and `or
 Inhibit, UnInhibit, GetActive, SetActive, GetActiveTime, SimulateUserActivity, the ActiveChanged signal), so
 programs that talk to MATE's screensaver talk to it.
 
-Only one screensaver can own those names. Once xsecurelock is installed, deskscreen turns mate-screensaver off: it
-puts a disabled copy of its login entry in `~/.config/autostart` (as MATE's *Startup Applications* would) and
-stops the running one. `./install.sh --uninstall` removes that copy, and mate-screensaver starts again at the next
-login.
-
-Until xsecurelock is there, mate-screensaver stays in charge of idle and locking; deskscreen only shows its
-preview and its settings, and waits for the names.
+Only one screensaver can own those names: mate-screensaver runs only in the MATE session. Without xsecurelock,
+deskscreen shows its preview and its settings but does not lock.
 
 ## Screensaver Settings
 

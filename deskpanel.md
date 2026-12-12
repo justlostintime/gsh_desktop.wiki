@@ -119,9 +119,7 @@ sudo sh -c 'printf "net.ipv4.conf.all.arp_ignore = 1\nnet.ipv4.conf.all.arp_anno
 
 ### In place of nm-applet
 
-With these, MATE's network icon (nm-applet) is not needed: turn it off in *Startup Applications* (unticked, it is
-`~/.config/autostart/nm-applet.desktop` with `X-MATE-Autostart-enabled=false`; delete that file to have it back).
-One thing goes with it: nm-applet also answered NetworkManager when a connection wanted a password nobody saved
+With these, MATE's network icon (nm-applet) is not needed: it runs only in the MATE session. One thing goes with it: nm-applet also answered NetworkManager when a connection wanted a password nobody saved
 (a VPN, enterprise Wi-Fi). Without it, save such passwords once in **Network Settings…**; a connection that fails
 for a missing password says so in its notification.
 
