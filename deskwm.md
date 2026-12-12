@@ -49,6 +49,7 @@ modifier), so MATE's *Keyboard Shortcuts* window changes them for both desktops;
 | **Alt+F9**, **Alt+F10** | minimize, maximize |
 | **Ctrl+Alt+arrows** | another workspace |
 | **Alt+F1**, **Alt+F2** | the [applications menu](deskmenu), the [launcher](desklaunch) |
+| **Ctrl+Alt+Tab**, **Ctrl+Alt+Escape** | the keyboard to the panel, then the desktop, and round again |
 
 and the rest of marco's list: fullscreen, always on top, on every workspace, to a workspace by number or way, to a
 side, corner, the middle or another screen, tiling, raise and lower, show desktop, the terminal, screenshots, the

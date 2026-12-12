@@ -5,8 +5,9 @@
 ## Working
 
 - [deskwm](deskwm): the window manager of the gsh desktop, in daily use on four screens; frames, the mouse,
-  Alt+Tab, the window menu, Alt+F4, Alt+F7/F8, snapping to the screen's edges and `--replace` tried by the user;
-  the other keys not pressed yet.
+  snapping to the screen's edges, `--replace` and every key set in marco's settings here (27: Alt+Tab, the window
+  menu, close, move, size, minimize, maximize, the switchers, workspaces, show desktop, Alt+F1/F2, the terminal, the
+  screenshots) tried by the user.
 - Two desktops at login: each tested; the gsh desktop is up about 5 seconds after login, with only our programs;
   the saved screen layout is set before the desktop draws.
 
