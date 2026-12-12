@@ -60,7 +60,8 @@ The installed programs are copies. After changing anything in the clone, run `./
 
 stops deskd, the desktop, the window list, the panel, the launcher and the notification pop-ups and removes the programs, the
 autostart entries, the D-Bus service file and the icon (MATE's notification daemon then shows notifications again), and turns caja's desktop back on, which
-[deskicons](deskicons) turned off. Log in again and MATE's own parts are as they were.
+[deskicons](deskicons) turned off, and MATE's settings daemon on again (its plugins, and its start at login, which
+[desksettings](desksettings) turned off). Log in again and MATE's own parts are as they were.
 
 The image file `~/.gshdesktop/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your
 [colour mode](Colour-Mode)) stays, with the rest of `~/.gshdesktop`: your [settings](Settings), handlers and the log. Delete the folder to

@@ -51,9 +51,8 @@
 ## Plans
 
 - Step by step, less of MATE: the session runs without MATE's panel since 2026-12-08.
-- Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager.
-- Now: the settings daemon, plugin by plugin (xsettings, display layout, keyboard, mouse,
-  shortcuts, media keys, X resources, the clipboard manager, housekeeping and airplane mode done; next mate-settings-daemon goes). Last the window manager and
-  the session manager.
+- Done: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network icon, power manager,
+  settings daemon (from the login after 2026-12-11; what is not done is listed on the [desksettings](desksettings#not-done) page).
+- Next: the window manager (marco) and the session manager (mate-session).
 
 Dark colours stay the default for every part.

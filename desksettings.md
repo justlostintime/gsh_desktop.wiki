@@ -29,7 +29,29 @@ desksettings --run <plugin> <method> [args...]
 | **housekeeping** | housekeeping | the low disk space warning and the thumbnail cleanup (below) |
 
 Each time, MATE's plugin for that area was turned off and desksettings' took over (rfkill: airplane mode is the
-radio keys below and the [panel](deskpanel)'s switch). Next, mate-settings-daemon goes.
+radio keys below and the [panel](deskpanel)'s switch; the background is [deskicons](deskicons)').
+
+## In place of mate-settings-daemon
+
+At its start desksettings turns mate-settings-daemon off from the next login: a disabled copy of its autostart entry
+in `~/.config/autostart/mate-settings-daemon.desktop` (`X-MATE-Autostart-enabled=false`, marked
+`X-GshDesktop-Disabled=desksettings`). The one running is left alone: mate-session would start it again at once
+(its entry says `X-MATE-AutoRestart=true`), and meanwhile each plugin waits while MATE's own for its area is on.
+`./install.sh --uninstall` deletes the copy and turns MATE's plugins on again.
+
+### Not done
+
+Of mate-settings-daemon's plugins these have no gsh counterpart (none was in use here, 2026-12-11); each could become
+a plugin when wanted:
+
+| MATE's plugin | What it did | Without it |
+|---|---|---|
+| a11y-keyboard | sticky keys (Ctrl, Shift, Alt one at a time), slow keys, bounce keys, mouse keys (the number pad moves the pointer), toggle keys (a beep on Caps or Num Lock), from `org.mate.accessibility-keyboard` | they stay as the X server starts them: off |
+| typing-break | started `mate-typing-monitor`, rest breaks after a time of typing, when `org.mate.typing-break` is on | put `mate-typing-monitor` in Startup Applications yourself |
+| smartcard | locked the screen or logged out when a smart card was pulled out (`removal-action`) | nothing happens; logging in with a card is PAM's, not this |
+| sound | refreshed PulseAudio's cached event sounds when the sound theme changed | a new sound theme shows after the next login |
+| a11y-settings | accessibility settings for GTK programs | — |
+| media keys: magnifier, screen reader, on-screen keyboard | started those programs | the keys do nothing |
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
 (at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb,clipboard,housekeeping`). A plugin is found in the first of:
