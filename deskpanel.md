@@ -96,6 +96,27 @@ A notification tells when a connection comes up or goes down: wired, Wi-Fi, mobi
 WireGuard, and bridges or bonds of your own. Left out: the members of a bridge, the bridges and tunnels other programs
 manage (Docker, libvirt, Tailscale), and what is already up when the panel starts.
 
+### Is the internet there?
+
+The icon says limited (no internet) only when it is so. While NetworkManager says limited, a login page or none:
+
+- NetworkManager is asked to look again every 30 seconds and when the pop-up opens (by itself it looks only every
+  few minutes, so the internet came back long before it showed);
+- the panel looks itself, at the same moments: it fetches NetworkManager's own check address (the `[connectivity]`
+  `uri=` of its settings, here `http://connectivity-check.ubuntu.com/`) with curl, the ordinary way. Its answer wins:
+  the expected answer is **online** (the tooltip says "Internet: yes (NetworkManager's own check says limited)"),
+  another page or a redirection is **a login page**, no answer is **no internet**.
+
+Why: NetworkManager ties its check to one device. With two ports on one network (say a port of its own and one in a
+bridge for virtual machines), Linux answers the router for either address on either port, the router sends the
+answers to the other port, and the check tied to the first never sees them: "limited" while everything works. The
+panel's look does not mind. To mend NetworkManager's own check too (it also puts its default route last, metric
++20000), make each port answer only for its own address:
+
+```
+sudo sh -c 'printf "net.ipv4.conf.all.arp_ignore = 1\nnet.ipv4.conf.all.arp_announce = 2\n" > /etc/sysctl.d/60-arp-two-ports.conf && sysctl -p /etc/sysctl.d/60-arp-two-ports.conf'
+```
+
 ### In place of nm-applet
 
 With these, MATE's network icon (nm-applet) is not needed: turn it off in *Startup Applications* (unticked, it is
