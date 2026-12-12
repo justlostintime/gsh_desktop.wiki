@@ -12,7 +12,7 @@ left to right:
 | **Pinned programs** | starts the program | Start, Add to Desktop |
 | **A button per window** on the current workspace (and windows on all workspaces) | brings it to the front; minimizes it when it is in front already | Minimize or Restore, Maximize or Unmaximize, Move to Workspace (the others), Close |
 | **Workspaces** 1, 2, … | switches to that workspace | |
-| **Network** (wired, Wi-Fi signal, limited, offline) | a pop-up: every device by kind with Connect or Disconnect, Wi-Fi networks, the Networking switch, Reset Network (below) | Wi-Fi on or off, Networking on or off, Reset Network…, Network Settings… |
+| **Network** (wired, Wi-Fi signal, limited, offline) | a pop-up: every device by kind with Connect or Disconnect, Wi-Fi networks, Airplane mode, the Networking switch, Reset Network (below) | Wi-Fi on or off, Airplane mode on or off, Networking on or off, Reset Network…, Network Settings… |
 | **Sound** (a speaker: low, medium, high, muted) | a pop-up: mute, a volume slider, the outputs to choose from, Sound Settings… (below) | Mute or Unmute, Sound Settings… |
 | **System tray**: the status icons of programs (network, sound, Bluetooth, updates, the input language…) | goes to the program, which shows its own menu; the wheel too | the program's own menu |
 | **Clock** | (hover: the full date) | the panel's menu |
@@ -77,6 +77,7 @@ A click opens a dark pop-up, each section only when there is something in it:
 | **Bluetooth** | Bluetooth network devices | Connect, Disconnect |
 | **VPN** | NetworkManager's VPN and WireGuard connections | Connect, Disconnect |
 | **Other** | devices other programs run (Tailscale, Docker, libvirt…), tunnels | shown only: NetworkManager does not run them |
+| **Airplane mode** | every radio off: Wi-Fi, Bluetooth, mobile broadband (`rfkill block all`), or on again; shown when the computer has radios | a notification says which; the same as the airplane key |
 | **Networking** | the switch for every connection at once | off asks first: from afar it cannot be turned on again |
 | **Reset Network…** | | networking off, then on again by itself 3 seconds later; it runs apart from the panel, so it comes back on even if the panel ends meanwhile. A remote session pauses and should come back |
 | **Network Settings…** | | MATE's connection editor (`nm-connection-editor`) |

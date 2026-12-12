@@ -28,8 +28,8 @@ desksettings --run <plugin> <method> [args...]
 | **clipboard** | clipboard | the clipboard manager: what you copied stays when the program closes (below) |
 | **housekeeping** | housekeeping | the low disk space warning and the thumbnail cleanup (below) |
 
-Still undecided: rfkill. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
-is done, mate-settings-daemon goes.
+Each time, MATE's plugin for that area was turned off and desksettings' took over (rfkill: airplane mode is the
+radio keys below and the [panel](deskpanel)'s switch). Next, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
 (at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb,clipboard,housekeeping`). A plugin is found in the first of:
@@ -246,6 +246,13 @@ keycode that carries it (a keyboard may have several Play keys), also with Num L
 | `logout` (no key by default) | MATE's log out dialog |
 | Eject | eject the disc |
 | Touchpad toggle | the touchpad on or off (MATE's setting, which the [mouse](#mouse) plugin follows) |
+| Airplane (`XF86RFKill`) | every radio off (rfkill) when any is on, else every radio on again |
+| Wi-Fi, Bluetooth, mobile broadband (`XF86WLAN`, `XF86Bluetooth`, `XF86WWAN`) | that radio alone, the same way |
+
+The radio keys are not in MATE's settings: they are grabbed by their key names whenever `rfkill` is installed. A
+notification says what happened ("Airplane mode on: every radio off", "Wi-Fi on"), also when a hardware switch
+keeps a radio off. They replace mate-settings-daemon's rfkill plugin, a D-Bus airplane mode service nothing on this
+desktop used; the [panel](deskpanel)'s network pop-up has the Airplane mode switch.
 
 The volume keys show the level as a notification in the corner ("Volume 55 %", replacing the one before, when
 `enable-osd` is on) and play the feedback sound. The magnifier, screen reader and on-screen keyboard keys are not
