@@ -26,12 +26,13 @@ desksettings --run <plugin> <method> [args...]
 | **media-keys** | media-keys, mpris | volume, the player keys, the program keys, lock, power (below) |
 | **xrdb** | xrdb | the X resources: old X programs' colours, from the colour mode or a theme (below) |
 | **clipboard** | clipboard | the clipboard manager: what you copied stays when the program closes (below) |
+| **housekeeping** | housekeeping | the low disk space warning and the thumbnail cleanup (below) |
 
-Still undecided: the low-disk warning and rfkill. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
+Still undecided: rfkill. Each time, MATE's plugin for that area is turned off and desksettings' takes over; when the last
 is done, mate-settings-daemon goes.
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb,clipboard`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb,clipboard,housekeeping`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -337,3 +338,46 @@ clipboard and its manager, and the formats on offer.
 Tested in a nested X server (Xephyr): a GTK program that copies and exits, xclip killed with text copied, 2.6 MB of
 text both ways (identical), a password manager's secret (not kept); then on the desktop: LibreOffice closed with a
 copy, all 11 formats kept, the paste worked.
+
+## housekeeping
+
+Two jobs, with MATE's own settings (`org.mate.SettingsDaemon.plugins.housekeeping`, `org.mate.thumbnail-cache`),
+followed as they change.
+
+**Low disk space.** Every minute each mounted disk is looked at: not the system's own (proc, tmpfs, efivars,
+snaps...), not read-only ones, not those under a path in `ignore-paths`. Each disk is read by its own `df`, cut off
+after 10 seconds, so a network share whose server hangs holds up only its own check, never desksettings. Shares of
+one server with the same size are one disk (one warning, not one per share).
+
+| Setting | Default | |
+|---|---|---|
+| `free-percent-notify` | 0.05 | warn under 5 % free... |
+| `free-size-gb-no-notify` | 2 | ...and under 2 GB free (big disks do not nag) |
+| `free-percent-notify-again` | 0.01 | warn again only after a further 1 % fall... |
+| `min-notify-period` | 10 | ...and 10 minutes after the last warning |
+| `ignore-paths` | `[]` | mount points never looked at |
+
+The warning (through [desknotify](desknotify), critical: it stays until answered) has the buttons that apply:
+**Examine** (the disk usage analyser on that disk), **Empty Trash** (when the trash holds files; empties it for good),
+**Ignore** (no more warnings about that disk until the next login). A warning still open when the plugin stops is
+closed with it, so its buttons never act on a plugin that has gone.
+
+**Thumbnails.** Five minutes after the start, then every hour, the previews file managers keep in
+`~/.cache/thumbnails` older than `maximum-age` days (180) are deleted, then the oldest until the cache is under
+`maximum-size` MB (512). -1 is no limit.
+
+While mate-settings-daemon's housekeeping plugin is on, it does nothing:
+
+```
+gsettings set org.mate.SettingsDaemon.plugins.housekeeping active false
+```
+
+(`./install.sh --uninstall` turns MATE's back on.) To look, nothing warned or deleted:
+
+```
+desksettings --run housekeeping Disks         each disk: free space, and whether it would be warned about
+desksettings --run housekeeping Thumbnails    what the cleanup would delete
+```
+
+Tested: every disk read as df reads it, `/home` warned about under test limits, the warning closed at the plugin's
+stop, the thumbnail count matched `find` (13 older than 180 days, deleted at the first cleanup).
