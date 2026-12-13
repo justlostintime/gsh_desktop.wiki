@@ -18,8 +18,8 @@ cd gsh_desktop
 ```
 
 `install.sh` installs for your user; only the login screen's choice needs root, and install.sh prints the two
-commands for it (below). The screensaver locks with xsecurelock, which you install once yourself:
-`sudo apt install xsecurelock`.
+commands for it (below). The screensaver locks with xsecurelock and the compositor is picom, which you install once
+yourself: `sudo apt install xsecurelock picom`.
 
 
 - the programs `deskwm`, `desksession`, `deskpolkit`, `deskchoose` (for the notification service), `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
@@ -27,7 +27,9 @@ commands for it (below). The screensaver locks with xsecurelock, which you insta
   [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login, the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it. And five entries of the gsh desktop's own for
   programs the system starts for other desktops only: the keyring (three), the on-screen keyboard and the screen
-  reader. Each says `OnlyShowIn=GSH`: it starts in the gsh desktop only.
+  reader. And the compositor, picom (`picom --backend glx --vsync`: windows and videos drawn without tearing; no
+  shadows or fading without a `~/.config/picom.conf`, as MATE's compton). Each says `OnlyShowIn=GSH`: it starts in
+  the gsh desktop only.
 - the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
   starts [desknotify](desknotify) with the first notification in the gsh desktop, MATE's notification daemon in MATE.
 - the menu entries Screensaver and Displays (under Preferences), and the session's window manager component, into

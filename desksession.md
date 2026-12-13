@@ -20,7 +20,7 @@ It starts the programs in mate-session's phases, one after the other:
 | Initialization | the keyring, accessibility | for those that say they register, at most 10 s |
 | WindowManager | the window manager ([deskwm](deskwm)) | until it has registered, at most 10 s |
 | Panel | (MATE's panel, in the MATE session only) | |
-| Application | everything else: ours, blueman, the polkit password agent, mintupdate... | |
+| Application | everything else: ours, the compositor (picom), blueman, the polkit password agent, mintupdate... | |
 
 The programs are:
 
