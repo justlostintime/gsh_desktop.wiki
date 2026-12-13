@@ -63,7 +63,7 @@ MATE (as it was, on mate-session).
   read with each monitor's name; opened and closed by the user.
 - desksettings' automount plugin: a USB stick mounted at a restart and when plugged in, opened, ejected from the
   notification. [deskprefs](deskprefs), the gsh Settings window: the Drives page tried by the user; a change
-  reaching the running plugin not yet tried.
+  there reaches the running plugin (Open ticked, the stick plugged in: it opened).
 
 ## Plans
 
