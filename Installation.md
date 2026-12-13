@@ -41,20 +41,25 @@ manager without its desktop. MATE is MATE's own desktop as it was: marco, mate-p
 mate-settings-daemon and the rest, and none of ours. Both run on MATE's session manager (mate-session) and share
 MATE's settings: the theme, fonts, keyboard, mouse, screens and shortcuts are the same in both.
 
-The choice at the login screen needs two files only root may install; install.sh prints the commands:
+A third choice, **gsh desktop (desksession)**, is the gsh desktop with its own session manager,
+[desksession](desksession), in place of mate-session, while that is tried.
+
+Each choice at the login screen needs two files only root may install; install.sh prints the commands:
 
 ```
 sudo install -m 644 share/xsessions/gshdesktop.desktop /usr/share/xsessions/gshdesktop.desktop
 sudo install -m 644 share/icons/gsh-desktop.svg /usr/share/slick-greeter/badges/gshdesktop.svg
+sudo install -m 644 share/xsessions/gshdesktop-session.desktop /usr/share/xsessions/gshdesktop-session.desktop
+sudo install -m 644 share/icons/gsh-desktop.svg /usr/share/slick-greeter/badges/gshdesktop-session.svg
 ```
 
-The second gives the session the gsh logo on Linux Mint's login screen (slick-greeter); without it the session
+The badges give the sessions the gsh logo on Linux Mint's login screen (slick-greeter); without them a session
 shows a dot. Log out, pick "gsh desktop" in the session list, log in.
 
-How it works: the login manager names the session (`DESKTOP_SESSION=gshdesktop`), and `deskchoose` runs each program
+How it works: the login manager names the session (`DESKTOP_SESSION=gshdesktop`, or `gshdesktop-session`), and `deskchoose` runs each program
 in its own kind of session only. Every autostart entry of ours is `deskchoose --gsh ...`; install.sh puts user
 copies of MATE's own entries that ours replace (mate-settings-daemon, mate-screensaver, mate-power-manager, the
-volume and network icons, mate-panel) in `~/.config/autostart` as `deskchoose --mate ...`; and mate-session's window
+volume and network icons, mate-panel) in `~/.config/autostart` as `deskchoose --mate ...`; and the session's window
 manager (`deskwmstart`: deskwm or marco) and file manager (caja with or without its desktop) choose by session the
 same way. What install.sh changes in MATE's settings is kept in `~/.gshdesktop/*.before-gsh`.
 

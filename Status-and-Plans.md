@@ -1,6 +1,7 @@
 # Status and plans
 
-**In development.** X11; two desktops at login: gsh desktop (ours only) and MATE.
+**In development.** X11; desktops at login: gsh desktop (ours only), MATE, and gsh desktop (desksession) while
+its own session manager is tried.
 
 ## Working
 
@@ -8,6 +9,10 @@
   snapping to the screen's edges, `--replace` and every key set in marco's settings here (27: Alt+Tab, the window
   menu, close, move, size, minimize, maximize, the switchers, workspaces, show desktop, Alt+F1/F2, the terminal, the
   screenshots) tried by the user.
+- [desksession](desksession): tested on a private D-Bus (phases, entries left out, delays, restarts, registration,
+  inhibitors, logout asked, told and stopped, a refusal, a forced logout); two real logins (everything up in about
+  5 seconds, no mate-session) and a logout from the menu. Restart, Shut Down and the power button's box under it
+  not tried yet.
 - Two desktops at login: each tested; the gsh desktop is up about 5 seconds after login, with only our programs;
   the saved screen layout is set before the desktop draws.
 
@@ -60,7 +65,8 @@
 - Done in the gsh desktop: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network
   icon, power manager, settings daemon (what is not done is listed on the [desksettings](desksettings#not-done)
   page) and window manager. MATE stays as a second desktop at login.
-- Next, toward a desktop that installs without MATE: its own session manager in place of mate-session, a password
-  box for administrator actions (polkit), and perhaps its own settings schemas.
+- Next, toward a desktop that installs without MATE: [desksession](desksession) as the gsh desktop's session
+  manager once it is proven (written, being tried), a password box for administrator actions (polkit), and perhaps
+  its own settings schemas.
 
 Dark colours stay the default for every part.

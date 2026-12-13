@@ -2,6 +2,7 @@
 
 - [Installation](Installation)
 - [deskwm](deskwm)
+- [desksession](desksession)
 - [deskd](deskd)
   - [Event handlers](Event-Handlers)
 - [deskicons](deskicons)

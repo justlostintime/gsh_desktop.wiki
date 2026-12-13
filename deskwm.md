@@ -57,8 +57,12 @@ run-command keys. Not done: shading, renaming a workspace.
 
 ## In the session
 
-Started by mate-session as its window manager, deskwm registers with it over D-Bus, so the rest of the session
-starts at once (without it mate-session waited 30 seconds), and it lets logging out go on.
+Started by the session manager ([desksession](desksession) or mate-session) as its window manager, deskwm registers
+with it over D-Bus, so the rest of the session starts at once (without it mate-session waited 30 seconds), and it
+lets logging out go on.
+
+A window that becomes a dock or the desktop after it was shown (the panel shows its window, then sets its type and
+the strip it keeps) is let go and taken again as one: on every workspace, above the others, its strip kept clear.
 
 `deskwm --replace` takes over from whichever window manager runs (marco, or another deskwm after an update): the old
 one gives every window back and ends, and the new one frames them, with no gap.
