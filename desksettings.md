@@ -27,6 +27,7 @@ desksettings --run <plugin> <method> [args...]
 | **xrdb** | xrdb | the X resources: old X programs' colours, from the colour mode or a theme (below) |
 | **clipboard** | clipboard | the clipboard manager: what you copied stays when the program closes (below) |
 | **housekeeping** | housekeeping | the low disk space warning and the thumbnail cleanup (below) |
+| **automount** | (caja's automount) | drives plugged in: mounted, announced with Open and Eject, opened if you like (below) |
 
 Each plugin takes over that area from MATE's (rfkill: airplane mode is the
 radio keys below and the [panel](deskpanel)'s switch; the background is [deskicons](deskicons)').
@@ -52,7 +53,7 @@ a plugin when wanted:
 | media keys: magnifier, screen reader, on-screen keyboard | started those programs | the keys do nothing |
 
 `Plugins/Active` in `~/.gshdesktop/config/desksettings.conf` lists the plugins loaded, in order, with commas
-(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb,clipboard,housekeeping`). A plugin is found in the first of:
+(at first `xsettings,display,keyboard,mouse,shortcuts,media-keys,xrdb,clipboard,housekeeping,automount`). A plugin is found in the first of:
 
 1. `~/.gshdesktop/plugins/<name>`: your own plugin, or your copy of one to change;
 2. `~/.local/share/gsh-desktop/desksettings/<name>`: the installed ones;
@@ -409,3 +410,36 @@ desksettings --run housekeeping Thumbnails    what the cleanup would delete
 
 Tested: every disk read as df reads it, `/home` warned about under test limits, the warning closed at the plugin's
 stop, the thumbnail count matched `find` (13 older than 180 days, deleted at the first cleanup).
+
+## automount
+
+Drives plugged in (USB sticks, SD cards, external disks: what udisks2 marks `HintAuto`) are mounted, as caja does in
+MATE. Every partition of the drive with a file system is mounted, but not those udisks2 marks to be ignored (such as
+boot partitions); the internal disks never. udisks2 is watched and read through gb.dbus; mounting and ejecting run
+`udisksctl`, so desksettings never waits on a slow drive. An encrypted drive (LUKS) is not unlocked: the file
+manager asks for its passphrase.
+
+Each partition mounted is announced for 30 seconds through [desknotify](desknotify), with two buttons: **Open** (the
+mount point in the default file manager) and **Eject** (every partition of that drive unmounted, then the drive
+powered off; a second notification says when it can be pulled out). The drives already plugged in at login are
+mounted without a notification.
+
+Its settings, in `config/desksettings.conf`, section `[automount]`, set in the [gsh Settings](deskprefs) window's
+Drives page and followed at once (desksettings reads its file again when it changed):
+
+| Setting | Default | |
+|---|---|---|
+| `Mount` | True | mount drives when they are plugged in |
+| `Open` | False | and open each one in the default file manager |
+| `AtLogin` | True | mount the drives already plugged in at login |
+| `AtLoginOpen` | False | and open each of those in the default file manager |
+
+MATE's own `org.mate.media-handling` settings stay MATE's: caja follows them in the MATE session. To look, nothing
+mounted:
+
+```
+desksettings --run automount Drives     each drive and partition: whether it would be mounted, and why not
+```
+
+Tested with a USB stick: mounted at a restart of desksettings (no notification), and when plugged in (opened,
+announced; Eject unmounted it and powered it off).

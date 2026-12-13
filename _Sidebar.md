@@ -12,6 +12,7 @@
   - [deskmenu](deskmenu)
 - [desklaunch](desklaunch)
 - [deskdisplay](deskdisplay)
+- [deskprefs](deskprefs)
 - [desknotify](desknotify)
 - [deskpolkit](deskpolkit)
 - [deskscreen](deskscreen)

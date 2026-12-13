@@ -61,6 +61,9 @@ MATE (as it was, on mate-session).
   (tested: dark at the takeover, light and back).
 - [deskdisplay](deskdisplay): the Displays window for any number of screens; tested here with four: the layout
   read with each monitor's name; opened and closed by the user.
+- desksettings' automount plugin: a USB stick mounted at a restart and when plugged in, opened, ejected from the
+  notification. [deskprefs](deskprefs), the gsh Settings window: the Drives page tried by the user; a change
+  reaching the running plugin not yet tried.
 
 ## Plans
 
