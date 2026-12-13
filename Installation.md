@@ -22,22 +22,26 @@ commands for it (below). The screensaver locks with xsecurelock, which you insta
 `sudo apt install xsecurelock`.
 
 
-- the programs `deskwm`, `desksession`, `deskpolkit`, `deskchoose`, `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- the programs `deskwm`, `desksession`, `deskpolkit`, `deskchoose` (for the notification service), `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
 - seven autostart entries into `~/.config/autostart`: the [settings daemon](desksettings) starts 1 second after login, deskd 2 seconds after, the
   [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login, the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
-  installed but not started: the panel's window list button opens it.
+  installed but not started: the panel's window list button opens it. And five entries of the gsh desktop's own for
+  programs the system starts for other desktops only: the keyring (three), the on-screen keyboard and the screen
+  reader. Each says `OnlyShowIn=GSH`: it starts in the gsh desktop only.
 - the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
   starts [desknotify](desknotify) with the first notification in the gsh desktop, MATE's notification daemon in MATE.
-- the menu entries Screensaver and Displays (under Preferences), and the session's window manager and file manager
-  components, into `~/.local/share/applications`.
+- the menu entries Screensaver and Displays (under Preferences), and the session's window manager component, into
+  `~/.local/share/applications`.
+- the portal settings `gsh-portals.conf` (which programs answer file dialogs, settings and secrets for the desktop
+  name `GSH`: the same as MATE's) into `~/.config/xdg-desktop-portal`.
 - desksettings' plugins into `~/.local/share/gsh-desktop/desksettings`.
-- the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`. MATE's *Startup Applications* lists them and can turn either off.
+- the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`.
 
 ## Two desktops at login
 
 The login screen offers **gsh desktop** and **MATE**. In the gsh desktop only these programs run: [deskwm](deskwm)
-as the window manager, the panel, menu, desktop, settings daemon, screensaver, notifications, and caja as the file
-manager without its desktop, all started by its own session manager, [desksession](desksession). MATE is MATE's
+as the window manager, the panel, menu, desktop, settings daemon, screensaver, notifications and password box, all
+started by its own session manager, [desksession](desksession). MATE is MATE's
 own desktop as it was, on mate-session: marco, mate-panel, caja's desktop, mate-settings-daemon and the rest, and
 none of ours. The two share MATE's settings: the theme, fonts, keyboard, mouse, screens and shortcuts are the same
 in both.
@@ -52,12 +56,13 @@ sudo install -m 644 share/icons/gsh-desktop.svg /usr/share/slick-greeter/badges/
 The badge gives the session the gsh logo on Linux Mint's login screen (slick-greeter); without them a session
 shows a dot. Log out, pick "gsh desktop" in the session list, log in.
 
-How it works: the login manager names the session (`DESKTOP_SESSION=gshdesktop`), and `deskchoose` runs each
-program in its own kind of session only. desksession and mate-session read the same autostart folders: every
-autostart entry of ours is `deskchoose --gsh ...`, and install.sh puts user copies of MATE's own entries that ours
-replace (mate-settings-daemon, mate-screensaver, mate-power-manager, the volume and network icons, MATE's password
-box) in `~/.config/autostart` as `deskchoose --mate ...`. desksession starts the window manager (deskwm) and the file
-manager (caja without its desktop) itself; mate-session's own settings are not changed.
+How it works: each desktop has a name (`XDG_CURRENT_DESKTOP`), `GSH` for the gsh desktop (the login file's
+`DesktopNames`), `MATE` for MATE, and every startup entry says which desktops it is for (`OnlyShowIn`), as KDE and
+MATE do on a system with both. desksession and mate-session read the same startup folders, and each starts only the
+entries for its own desktop: ours say `GSH`, MATE's own programs say `MATE`. install.sh changes nothing of MATE's.
+desksession starts the window manager (deskwm) itself. The notification service is one file for every session, so
+`deskchoose` picks the program there. Programs marked for MATE only (caja, MATE's settings windows) are still in the
+gsh desktop's [menu](deskmenu) and [launcher](desklaunch): it uses them.
 
 ## A keyboard shortcut
 
@@ -74,10 +79,8 @@ The installed programs are copies. After changing anything in the clone, run `./
 ./install.sh --uninstall
 ```
 
-stops the programs, removes them, the autostart entries, the session components, the D-Bus service file and the
-icon, and puts back what it changed of MATE's session (the copies of MATE's entries go; a copy of your own that
-was there before comes back). It prints the `sudo rm` for the two login screen files. Log in
-again and MATE is as it was.
+stops the programs, removes them, the autostart entries, the session component, the D-Bus service file, the portal
+settings and the icon. It prints the `sudo rm` for the two login screen files. MATE was never changed.
 
 The image file `~/.gshdesktop/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your
 [colour mode](Colour-Mode)) stays, with the rest of `~/.gshdesktop`: your [settings](Settings), handlers and the log. Delete the folder to

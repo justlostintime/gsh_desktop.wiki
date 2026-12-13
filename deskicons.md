@@ -1,7 +1,7 @@
 # deskicons
 
 The desktop of the gsh desktop: the background and the icons, in one window that lies under all the others and
-spans every screen. It takes the place of caja's desktop; caja stays your file manager.
+spans every screen. It takes the place of caja's desktop.
 
 ```
 deskicons [segment]      run it (it starts at login, 3 seconds after the session)
@@ -10,8 +10,8 @@ deskicons -q [segment]   stop it
 
 ## Caja's desktop
 
-Two programs cannot both draw the desktop. In the gsh desktop caja runs without its desktop (`caja --no-desktop`,
-the session's file manager); in MATE caja draws it as before.
+Two programs cannot both draw the desktop: caja's own desktop is turned off in MATE's settings
+(`org.mate.background show-desktop-icons`), so caja, wherever it runs, only shows folders.
 
 ## The background
 

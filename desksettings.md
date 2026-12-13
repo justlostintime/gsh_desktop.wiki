@@ -33,7 +33,7 @@ radio keys below and the [panel](deskpanel)'s switch; the background is [deskico
 
 ## In place of mate-settings-daemon
 
-mate-settings-daemon runs only in the MATE session (its autostart entry goes through `deskchoose --mate`, see
+mate-settings-daemon runs only in the MATE session (its startup entry says `OnlyShowIn=MATE`, see
 [Installation](Installation#two-desktops-at-login)), desksettings only in the gsh desktop. Should both run at once,
 each plugin waits while MATE's own for its area is on.
 

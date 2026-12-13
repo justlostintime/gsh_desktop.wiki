@@ -20,22 +20,31 @@ It starts the programs in mate-session's phases, one after the other:
 | Initialization | the keyring, accessibility | for those that say they register, at most 10 s |
 | WindowManager | the window manager ([deskwm](deskwm)) | until it has registered, at most 10 s |
 | Panel | (MATE's panel, in the MATE session only) | |
-| Desktop | the file manager (caja, without its desktop) | until it has registered, at most 10 s |
 | Application | everything else: ours, blueman, the polkit password agent, mintupdate... | |
 
 The programs are:
 
-- the **autostart entries** that apply: `~/.config/autostart` first, then each `$XDG_CONFIG_DIRS/autostart`
+- the **startup entries** for this desktop: `~/.config/autostart` first, then each `$XDG_CONFIG_DIRS/autostart`
   (`/etc/xdg/autostart`); of two with the same name the first is used. Left out, each with its reason in the log:
-  `Hidden=true`, turned off in *Startup Applications*, `OnlyShowIn`/`NotShowIn` for another desktop (this one is
-  named by `XDG_CURRENT_DESKTOP`, MATE), `TryExec` not installed, an `AutostartCondition` that does not hold
-  (`GSettings schema key`, `if-exists`, `unless-exists`);
+  `Hidden=true`, turned off in *Startup Applications*, `OnlyShowIn`/`NotShowIn` for another desktop (this one's
+  name is `GSH`, from the login file's `DesktopNames`, in `XDG_CURRENT_DESKTOP`), `TryExec` not installed, an
+  `AutostartCondition` that does not hold (`GSettings schema key`, `if-exists`, `unless-exists`), or a name in
+  `Session/Skip` (below);
 - the **required components**, `Session/Required` in `~/.gshdesktop/config/desksession.conf`
-  (`gsh-window-manager.desktop,gsh-file-manager.desktop`), found in the applications folders.
+  (`gsh-window-manager.desktop`), found in the applications folders.
+
+So MATE's own programs (settings daemon, screensaver, power manager, volume and network icons, password box), whose
+entries say `OnlyShowIn=MATE`, never start here, and ours, which say `OnlyShowIn=GSH`, never start in MATE. What the
+gsh desktop needs of the programs the system starts for other desktops only has its own entries, marked `GSH`, running
+the same programs: the keyring (passwords, SSH keys, certificates), the on-screen keyboard and the screen reader
+(these two when turned on in the accessibility settings).
+
+`Session/Skip`, startup entries never started, names with commas, is `nm-applet.desktop` by default: its entry is
+for every desktop but KDE and GNOME, and the [panel](deskpanel)'s network button does its work.
 
 Each runs in your home folder with `DESKTOP_AUTOSTART_ID`, so it can register. An entry's delay
 (`X-MATE-Autostart-Delay`) starts it that much later. One marked `X-MATE-AutoRestart` is started again when it ends,
-at most 3 times a minute; not when it ended well within 5 seconds of its start (`deskchoose` for the other session).
+at most 3 times a minute; not when it ended well within 5 seconds of its start.
 
 At a login here everything is up within about 5 seconds.
 
@@ -46,13 +55,20 @@ with it:
 
 | Method | Used by |
 |---|---|
-| RegisterClient | the window manager, caja, the polkit agent, accessibility: they are then asked at the end |
+| RegisterClient | the window manager, the polkit agent, accessibility: they are then asked at the end |
 | Inhibit, Uninhibit, IsInhibited | programs holding the logout or the idle back (mintupdate while it checks, a video player); [deskscreen](deskscreen) asks before it starts |
-| Setenv | the keyring passes `SSH_AUTH_SOCK` to the programs started after it |
+| Setenv | a program passes a variable to the programs started after it |
 | Logout, RequestShutdown, RequestReboot | the [applications menu](deskmenu)'s Log Out, Restart and Shut Down |
 | Logout (mode 0), Shutdown, Reboot | `mate-session-save --logout-dialog`, the logout key: deskmenu's Power box asks first |
 
 A program that leaves the bus loses its registration and its inhibitors.
+
+**The keyring's variables.** When desksession starts the keyring it reads its answer (`SSH_AUTH_SOCK=...`,
+`GNOME_KEYRING_CONTROL=...`) and sets those for every program started after it. A keyring still running from your
+last login does not call Setenv itself, so without this the SSH agent was known only after a fresh boot.
+
+**Qt programs** take the GTK theme (dark or light, as the GTK programs) by themselves only in desktops they know,
+such as MATE. desksession sets `QT_QPA_PLATFORMTHEME=gtk3` (unless you set it) so they do here too.
 
 ## The end
 
