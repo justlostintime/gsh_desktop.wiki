@@ -22,7 +22,7 @@ commands for it (below). The screensaver locks with xsecurelock, which you insta
 `sudo apt install xsecurelock`.
 
 
-- the programs `deskwm`, `deskwmstart`, `deskchoose`, `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- the programs `deskwm`, `desksession`, `deskpolkit`, `deskchoose`, `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
 - seven autostart entries into `~/.config/autostart`: the [settings daemon](desksettings) starts 1 second after login, deskd 2 seconds after, the
   [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login, the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it.
@@ -37,31 +37,27 @@ commands for it (below). The screensaver locks with xsecurelock, which you insta
 
 The login screen offers **gsh desktop** and **MATE**. In the gsh desktop only these programs run: [deskwm](deskwm)
 as the window manager, the panel, menu, desktop, settings daemon, screensaver, notifications, and caja as the file
-manager without its desktop. MATE is MATE's own desktop as it was: marco, mate-panel, caja's desktop,
-mate-settings-daemon and the rest, and none of ours. Both run on MATE's session manager (mate-session) and share
-MATE's settings: the theme, fonts, keyboard, mouse, screens and shortcuts are the same in both.
+manager without its desktop, all started by its own session manager, [desksession](desksession). MATE is MATE's
+own desktop as it was, on mate-session: marco, mate-panel, caja's desktop, mate-settings-daemon and the rest, and
+none of ours. The two share MATE's settings: the theme, fonts, keyboard, mouse, screens and shortcuts are the same
+in both.
 
-A third choice, **gsh desktop (desksession)**, is the gsh desktop with its own session manager,
-[desksession](desksession), in place of mate-session, while that is tried.
-
-Each choice at the login screen needs two files only root may install; install.sh prints the commands:
+The choice at the login screen needs two files only root may install; install.sh prints the commands:
 
 ```
 sudo install -m 644 share/xsessions/gshdesktop.desktop /usr/share/xsessions/gshdesktop.desktop
 sudo install -m 644 share/icons/gsh-desktop.svg /usr/share/slick-greeter/badges/gshdesktop.svg
-sudo install -m 644 share/xsessions/gshdesktop-session.desktop /usr/share/xsessions/gshdesktop-session.desktop
-sudo install -m 644 share/icons/gsh-desktop.svg /usr/share/slick-greeter/badges/gshdesktop-session.svg
 ```
 
-The badges give the sessions the gsh logo on Linux Mint's login screen (slick-greeter); without them a session
+The badge gives the session the gsh logo on Linux Mint's login screen (slick-greeter); without them a session
 shows a dot. Log out, pick "gsh desktop" in the session list, log in.
 
-How it works: the login manager names the session (`DESKTOP_SESSION=gshdesktop`, or `gshdesktop-session`), and `deskchoose` runs each program
-in its own kind of session only. Every autostart entry of ours is `deskchoose --gsh ...`; install.sh puts user
-copies of MATE's own entries that ours replace (mate-settings-daemon, mate-screensaver, mate-power-manager, the
-volume and network icons, MATE's password box, mate-panel) in `~/.config/autostart` as `deskchoose --mate ...`; and the session's window
-manager (`deskwmstart`: deskwm or marco) and file manager (caja with or without its desktop) choose by session the
-same way. What install.sh changes in MATE's settings is kept in `~/.gshdesktop/*.before-gsh`.
+How it works: the login manager names the session (`DESKTOP_SESSION=gshdesktop`), and `deskchoose` runs each
+program in its own kind of session only. desksession and mate-session read the same autostart folders: every
+autostart entry of ours is `deskchoose --gsh ...`, and install.sh puts user copies of MATE's own entries that ours
+replace (mate-settings-daemon, mate-screensaver, mate-power-manager, the volume and network icons, MATE's password
+box) in `~/.config/autostart` as `deskchoose --mate ...`. desksession starts the window manager (deskwm) and the file
+manager (caja without its desktop) itself; mate-session's own settings are not changed.
 
 ## A keyboard shortcut
 
@@ -79,8 +75,8 @@ The installed programs are copies. After changing anything in the clone, run `./
 ```
 
 stops the programs, removes them, the autostart entries, the session components, the D-Bus service file and the
-icon, and puts back what it changed of MATE's session (the copies of MATE's entries go, mate-session's window
-manager, file manager and panel are as before). It prints the `sudo rm` for the two login screen files. Log in
+icon, and puts back what it changed of MATE's session (the copies of MATE's entries go; a copy of your own that
+was there before comes back). It prints the `sudo rm` for the two login screen files. Log in
 again and MATE is as it was.
 
 The image file `~/.gshdesktop/<user>desk.image` (the saved [desktop segment](Desktop-Segment), for example your

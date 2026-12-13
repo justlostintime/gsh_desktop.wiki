@@ -8,8 +8,8 @@ deskwm [--replace] [segment]   run it; --replace takes over from the window mana
 deskwm -q [segment]            stop it: every window is given back as it is
 ```
 
-In the **gsh desktop** session it starts at login as the session's window manager (through `deskwmstart`); in the
-**MATE** session marco does. See [Installation](Installation#two-desktops-at-login).
+In the **gsh desktop** session [desksession](desksession) starts it at login as the session's window manager; in
+the **MATE** session marco does. See [Installation](Installation#two-desktops-at-login).
 
 ## Windows
 
@@ -57,7 +57,7 @@ run-command keys. Not done: shading, renaming a workspace.
 
 ## In the session
 
-Started by the session manager ([desksession](desksession) or mate-session) as its window manager, deskwm registers
+Started by the session manager ([desksession](desksession), or mate-session) as its window manager, deskwm registers
 with it over D-Bus, so the rest of the session starts at once (without it mate-session waited 30 seconds), and it
 lets logging out go on.
 

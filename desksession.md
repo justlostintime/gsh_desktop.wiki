@@ -3,8 +3,8 @@
 The session manager of the gsh desktop, in place of MATE's `mate-session`. The login screen starts it, it starts the
 session's programs, and the session lasts as long as it runs: when it ends, the login screen comes back.
 
-While it is being tried it has its own choice at the login screen, **gsh desktop (desksession)**; **gsh desktop**
-stays on mate-session (see [Installation](Installation#two-desktops-at-login)).
+The login screen's **gsh desktop** starts it; **MATE** stays on mate-session (see
+[Installation](Installation#two-desktops-at-login)).
 
 ```
 desksession          run the session (the login screen starts it)
@@ -18,7 +18,7 @@ It starts the programs in mate-session's phases, one after the other:
 | Phase | What starts | Waits |
 |---|---|---|
 | Initialization | the keyring, accessibility | for those that say they register, at most 10 s |
-| WindowManager | the window manager ([deskwm](deskwm), through `deskwmstart`) | until it has registered, at most 10 s |
+| WindowManager | the window manager ([deskwm](deskwm)) | until it has registered, at most 10 s |
 | Panel | (MATE's panel, in the MATE session only) | |
 | Desktop | the file manager (caja, without its desktop) | until it has registered, at most 10 s |
 | Application | everything else: ours, blueman, the polkit password agent, mintupdate... | |

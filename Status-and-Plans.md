@@ -1,7 +1,7 @@
 # Status and plans
 
-**In development.** X11; desktops at login: gsh desktop (ours only), MATE, and gsh desktop (desksession) while
-its own session manager is tried.
+**In development.** X11; two desktops at login: gsh desktop (ours only, on its own session manager desksession) and
+MATE (as it was, on mate-session).
 
 ## Working
 
@@ -10,9 +10,9 @@ its own session manager is tried.
   menu, close, move, size, minimize, maximize, the switchers, workspaces, show desktop, Alt+F1/F2, the terminal, the
   screenshots) tried by the user.
 - [desksession](desksession): tested on a private D-Bus (phases, entries left out, delays, restarts, registration,
-  inhibitors, logout asked, told and stopped, a refusal, a forced logout); two real logins (everything up in about
-  5 seconds, no mate-session) and a logout from the menu. Restart, Shut Down and the power button's box under it
-  not tried yet.
+  inhibitors, logout asked, told and stopped, a refusal, a forced logout); the gsh desktop's session manager since
+  2026-12-13: logins (everything up in about 5 seconds, no mate-session) and logouts from the menu. Restart, Shut
+  Down and the power button's box under it not tried yet.
 - [deskpolkit](deskpolkit): the password box, the session's polkit agent from login; Synaptic's password asked and
   accepted, a withdrawn request and Cancel tried. A wrong password's second try not yet tried.
 - Two desktops at login: each tested; the gsh desktop is up about 5 seconds after login, with only our programs;
@@ -67,7 +67,7 @@ its own session manager is tried.
 - Done in the gsh desktop: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network
   icon, power manager, settings daemon (what is not done is listed on the [desksettings](desksettings#not-done)
   page), window manager and password box (polkit agent). MATE stays as a second desktop at login.
-- Next, toward a desktop that installs without MATE: [desksession](desksession) as the gsh desktop's session
-  manager once it is proven (written, being tried), and perhaps its own settings schemas.
+- Done too: the session manager ([desksession](desksession)); MATE's session is MATE's own again.
+- Next, toward a desktop that installs without MATE: perhaps its own settings schemas.
 
 Dark colours stay the default for every part.
