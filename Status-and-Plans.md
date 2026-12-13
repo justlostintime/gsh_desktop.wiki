@@ -63,8 +63,8 @@ MATE (as it was, on mate-session).
   notification. [deskprefs](deskprefs), the gsh Settings window: the Drives page tried by the user; a change
   there reaches the running plugin (Open ticked, the stick plugged in: it opened). All 17 pages (2026-12-13):
   each opened on the live desktop and checked against the settings before and after (opening a page changes
-  nothing); changes on the other pages, the Shortcuts page's key capture and the menu's Settings row not yet tried
-  by the user. The Displays page is the former deskdisplay (tested with four screens).
+  nothing); the Shortcuts page's key capture, the menu's Settings row, a screen's own background and the colour
+  pop-up tried by the user. The Displays page is the former deskdisplay (tested with four screens).
 
 ## Plans
 
