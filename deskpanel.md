@@ -58,7 +58,7 @@ The show desktop button asks the window manager to show the desktop (`_NET_SHOWI
 
 The gsh logo opens [deskmenu](deskmenu), the applications menu, a program of its own that waits in the background:
 the panel tells it where the logo is and on which side the panel lies, and it opens beside it. A right click on the
-logo opens its Menu Settings window. When deskmenu does not run, the panel starts it.
+logo opens the [gsh Settings](deskprefs) window's Menu page. When deskmenu does not run, the panel starts it.
 
 ## Network
 
@@ -174,8 +174,8 @@ Right click an empty part of the panel (between the window buttons, a gap, or th
 | **Position** | Top, Bottom, Left, Right: only the sides of that screen at the edge of the whole desktop |
 | **Size** | 24, 28, 32, 40 or 48 pixels across |
 | **Background** | *Desktop colour mode* (dark, light or system, as the [colour mode](Colour-Mode) is), *System theme* (always your own GTK theme), *Colour…* (any colour you pick) |
-| **Screensaver Settings…** | the [screensaver](deskscreen)'s settings window |
-| **Displays…** | the [Displays window](deskdisplay): the screens' layout |
+| **Screensaver Settings…** | the [gsh Settings](deskprefs) window's Screensaver page |
+| **Displays…** | the [gsh Settings](deskprefs#displays) window's Displays page: the screens' layout |
 | **Desktop Colour Mode** | Dark, Light, System: the [colour mode](Colour-Mode) of the whole desktop, as `desklist -m` sets it |
 
 Each list leaves out what is set already. A choice of screen, position, size or background is saved in the settings

@@ -22,7 +22,7 @@ commands for it (below). The screensaver locks with xsecurelock and the composit
 yourself: `sudo apt install xsecurelock picom`.
 
 
-- the programs `deskwm`, `desksession`, `deskpolkit`, `deskchoose` (for the notification service), `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskdisplay`, `deskprefs` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- the programs `deskwm`, `desksession`, `deskpolkit`, `deskchoose` (for the notification service), `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskprefs` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
 - seven autostart entries into `~/.config/autostart`: the [settings daemon](desksettings) starts 1 second after login, deskd 2 seconds after, the
   [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login, the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it. And five entries of the gsh desktop's own for
@@ -32,11 +32,12 @@ yourself: `sudo apt install xsecurelock picom`.
   the gsh desktop only.
 - the D-Bus service file `org.freedesktop.Notifications.service` into `~/.local/share/dbus-1/services`: D-Bus
   starts [desknotify](desknotify) with the first notification in the gsh desktop, MATE's notification daemon in MATE.
-- the menu entries Screensaver and Displays (under Preferences), and the session's window manager component, into
+- the menu entries Screensaver, Displays (pages of gsh Settings) and gsh Settings (under Preferences), and the session's window manager component, into
   `~/.local/share/applications`.
 - the portal settings `gsh-portals.conf` (which programs answer file dialogs, settings and secrets for the desktop
   name `GSH`: the same as MATE's) into `~/.config/xdg-desktop-portal`.
-- desksettings' plugins into `~/.local/share/gsh-desktop/desksettings`.
+- desksettings' plugins into `~/.local/share/gsh-desktop/desksettings`, the gsh Settings window's pages into
+  `~/.local/share/gsh-desktop/deskprefs`. An old `deskdisplay` in `~/.local/bin` is removed (now a page).
 - the gsh logo as the icon `gsh-desktop`, into `~/.local/share/icons/hicolor/scalable/apps`.
 
 ## Two desktops at login

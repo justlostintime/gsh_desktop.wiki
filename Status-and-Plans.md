@@ -27,7 +27,7 @@ MATE (as it was, on mate-session).
 - [Settings](Settings) in `~/.gshdesktop/config`, shared values in the segment.
 - [deskmenu](deskmenu): the applications menu in its own windows: categories opened by hovering, a regular
   expression search, session buttons; a right click on a program: start, add to desktop, pin to the panel, edit its
-  entry; Menu Settings for its sizes.
+  entry; a Settings row above the session buttons.
 - [deskpanel](deskpanel): the gsh logo for the applications menu, launcher button, show
   desktop, pinned programs, window buttons, workspaces, system tray (D-Bus status icons and the X11 tray), clock; a
   dock on any outer side of any screen, its size and background chosen from its right-click menu. It covers
@@ -59,11 +59,12 @@ MATE (as it was, on mate-session).
   Ctrl+Alt+Space). The media-keys plugin does the volume, player and program keys (tested: volume, mute, Play/Pause
   on a player, the Calculator key). The xrdb plugin gives old X programs the colour mode's colours or a theme's
   (tested: dark at the takeover, light and back).
-- [deskdisplay](deskdisplay): the Displays window for any number of screens; tested here with four: the layout
-  read with each monitor's name; opened and closed by the user.
 - desksettings' automount plugin: a USB stick mounted at a restart and when plugged in, opened, ejected from the
   notification. [deskprefs](deskprefs), the gsh Settings window: the Drives page tried by the user; a change
-  there reaches the running plugin (Open ticked, the stick plugged in: it opened).
+  there reaches the running plugin (Open ticked, the stick plugged in: it opened). All 17 pages (2026-12-13):
+  each opened on the live desktop and checked against the settings before and after (opening a page changes
+  nothing); changes on the other pages, the Shortcuts page's key capture and the menu's Settings row not yet tried
+  by the user. The Displays page is the former deskdisplay (tested with four screens).
 
 ## Plans
 

@@ -24,8 +24,7 @@ everywhere.
 | [desknotify](desknotify) | The notification pop-ups, dark, in a corner of the primary screen. D-Bus starts it with the first notification. |
 | [deskpolkit](deskpolkit) | The password box: when a program needs the administrator (updates, Synaptic, pkexec, printers, disks), it asks for your password. Replaces MATE's polkit agent. |
 | [desksettings](desksettings) | The settings daemon: plugins (gsh scripts) for each area: the theme, fonts and cursor every program reads, the screen layout, kept for each set of screens, the keyboard, the mouse, your own shortcuts, the media keys, old X programs' colours, the clipboard manager, the low disk space warning and mounting drives when they are plugged in. In place of mate-settings-daemon. |
-| [deskdisplay](deskdisplay) | The Displays window: drag the screens into place (any number), resolution, refresh rate, rotation, primary; Apply goes back by itself unless kept. |
-| [deskprefs](deskprefs) | The gsh Settings window: the desktop's own settings, page by page; first the drives plugged in. |
+| [deskprefs](deskprefs) | The gsh Settings window: every setting of the desktop, page by page (drives, appearance, windows, mouse, keyboard, shortcuts, sound, default programs, startup programs, panel, menu, desktop icons, notifications, screensaver, power, displays, system). |
 | [deskscreen](deskscreen) | The screensaver: blank, a dim clock or a slideshow when idle, and the lock (with xsecurelock). Replaces mate-screensaver. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
 
@@ -42,7 +41,6 @@ script can read.
 - [desklist](desklist), [Colour mode](Colour-Mode)
 - [deskpanel](deskpanel)
 - [desklaunch](desklaunch)
-- [deskdisplay](deskdisplay)
 - [deskprefs](deskprefs)
 - [desknotify](desknotify)
 - [deskpolkit](deskpolkit)

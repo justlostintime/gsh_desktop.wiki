@@ -21,7 +21,8 @@ It follows MATE's background settings (`org.mate.background`), and changes as so
 - the picture (`picture-filename`), placed as `picture-options` says: `zoom` (fills the screen, cut to fit),
   `scaled` (all of the picture), `stretched`, `centered`, `wallpaper` (tiled) or `spanned` (one picture across all
   screens); each screen gets its own copy except with `spanned`
-- MATE's *Appearance* settings change them: *Change the Background…* in the desktop's menu opens that page.
+- The [gsh Settings](deskprefs) window's Appearance page (or MATE's own) changes them: *Change the Background…* in
+  the desktop's menu opens that page.
 
 Gradients (`color-shading-type`) are not drawn yet: the first colour fills the background.
 
@@ -87,7 +88,8 @@ caja had, where they are on a screen and free.
 - **Icon Size**: Small (32), Normal (48), Large (64), Extra Large (96). Each icon keeps its column and row, the
   grid grows or shrinks with the icons
 - **Drop Files Action**: *Move Them Here* (default) or *Copy Them Here*, for files dropped from other programs
-- **Change the Background…**: MATE's appearance settings, at the background page
+- **Change the Background…**: the [gsh Settings](deskprefs) window's Appearance page
+- **Displays…**: its [Displays](deskprefs#displays) page, the screens' layout
 
 Menus and dialogs follow the desktop's [colour mode](Colour-Mode): dark by default. The icon names are light with a
 shadow, so they read on any background.

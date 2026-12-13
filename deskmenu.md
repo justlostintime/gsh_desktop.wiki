@@ -8,7 +8,7 @@ second window beside it.
 deskmenu --hidden [segment]   start it in the background (at login, 5 seconds after the session)
 deskmenu [segment]            open it at the pointer, or close it when it is open
 deskmenu --at x,y,w,h,side    open it beside a button on a panel at that side (top, bottom, left, right)
-deskmenu --settings           the Menu Settings window
+deskmenu --settings           the gsh Settings window's Menu page
 deskmenu --power              the Power box, as the power button opens it
 deskmenu -q [segment]         stop it
 ```
@@ -33,7 +33,8 @@ fails the panel and its tray icons are not taken with it.
 | Enter | starts the chosen program, or goes into the chosen category |
 | Escape | clears the search; with nothing typed, closes the menu |
 | click anywhere else | closes the menu |
-| right click the gsh logo | Menu Settings (below) |
+| **Settings** (above the session buttons) | the [gsh Settings](deskprefs) window |
+| right click the gsh logo | its Menu page (below) |
 
 The programs window opens level with the menu's top and is as tall as the menu; a longer list scrolls. The menu is
 at least 560 pixels tall (a setting), so a long category has room.
@@ -94,19 +95,21 @@ go-ahead button of Gambas's `Message.Question` unreadable.
 The computer's power button (through [deskd](deskd)) opens a dark box: "The power button was pressed. What should
 brian-GT-R-PRO do?" with **Shut Down**, **Restart**, **Suspend**, **Log Out** and **Cancel**. Nothing happens until
 you choose, and the choice is not asked again. Cancel has the focus, so Enter does no harm; Esc cancels too. A
-session button left out in Menu Settings is left out here too, but Shut Down is always there. Pressing the button
+session button left out on the Menu page is left out here too, but Shut Down is always there. Pressing the button
 again while the box is open brings the same box to the front.
 
 ## Menu Settings
 
-A right click on the gsh logo (or on the session buttons, or `deskmenu --settings`) opens the Menu Settings window:
+**Settings**, a row with a gear between the categories and the session buttons, opens the
+[gsh Settings](deskprefs) window. A right click on the gsh logo (or on the session buttons, or `deskmenu --settings`)
+opens its **Menu** page:
 
 - **How the menu looks:** its height (at least) and width, the programs window's width, the icon size (the rows
-  follow it), how long the pointer rests on a category before it opens.
+  follow it), how long the pointer rests on a category before it opens; **Back to the defaults**.
 - **Session buttons:** a tick for each, untick one and the menu no longer shows it (e.g. Restart and Shut Down on a
-  computer used through remote access). The lock before a suspend is in the [screensaver's settings](deskscreen).
+  computer used through remote access). The lock before a suspend is on the Screensaver page.
 
-Each change is saved at once and shows the next time the menu opens. **Defaults** puts the look back.
+Each change is saved at once and shows the next time the menu opens (the menu reads its file again at each open).
 
 ## Settings
 

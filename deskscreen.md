@@ -5,7 +5,7 @@ moves. It also locks the screen, with the help of **xsecurelock**, a small locke
 
 ```
 deskscreen [segment]             run it (at login, 3 seconds after the session starts)
-deskscreen --settings [segment]  the Screensaver Settings window
+deskscreen --settings [segment]  the gsh Settings window's Screensaver page
 deskscreen --activate [segment]  start the screensaver now (a preview)
 deskscreen --lock [segment]      lock the screen now
 deskscreen -q [segment]          stop it (a locked screen stays locked)
@@ -61,8 +61,9 @@ deskscreen shows its preview and its settings but does not lock.
 
 ## Screensaver Settings
 
-Open it from the panel's right-click menu (**Screensaver Settings…**), from **Preferences → Screensaver** in the
-menu, or with `deskscreen --settings`. Every change is saved at once.
+The **Screensaver** page of the [gsh Settings](deskprefs) window: from the panel's right-click menu
+(**Screensaver Settings…**), from **Preferences → Screensaver** in the menu, or with `deskscreen --settings`. Every
+change is saved at once, and deskscreen reads it again at once (the page sends it `SIGUSR2`).
 
 - **Show**: Nothing, Blank, A dim clock, A slideshow; the pictures' folder (Choose…) and how long each picture stays.
 - **When**: the idle minutes before it starts (0: never); the minutes before the displays turn off (0: never);

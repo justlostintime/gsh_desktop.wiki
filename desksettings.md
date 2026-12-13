@@ -125,7 +125,7 @@ When it took over here, the two were identical: 41 settings.
 ## display
 
 The display plugin keeps the screen layout: which screens are on, their resolution, refresh rate, place, rotation,
-mirroring and the primary one. Arrange the screens once, in [deskdisplay](deskdisplay), arandr or with `xrandr`,
+mirroring and the primary one. Arrange the screens once, in the [Displays page](deskprefs#displays) of gsh Settings, arandr or with `xrandr`,
 and the plugin keeps that layout for those screens.
 
 - **Remembering is automatic.** It watches the X server's screen events (RandR). When the layout changes while the
