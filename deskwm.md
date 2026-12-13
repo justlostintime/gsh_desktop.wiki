@@ -13,13 +13,33 @@ the **MATE** session marco does. See [Installation](Installation#two-desktops-at
 
 ## Windows
 
-- A title bar with the icon, the title, and minimize, maximize and close; borders to size the window by.
+- A title bar with the title, and minimize, maximize and close; borders to size the window by.
 - Drag the title bar to move, the borders and corners to size; Alt+drag anywhere in a window moves it, Alt+right drag
   sizes it (MATE's mouse modifier setting). A click focuses and raises; a double click on the title does what MATE's setting says (maximize, as set here).
 - Dialogs stay above their window, the [panel](deskpanel) on top, the [desktop](deskicons) at the bottom.
 - Maximized windows keep clear of the panel's strip. Any number of screens, followed as they are plugged in or out.
 - Programs that draw their own title bar (GTK headerbars) move and size through the standard hints.
-- The colours follow the desktop's [colour mode](Colour-Mode).
+- The title bar's look is the window theme's (below).
+
+## The window theme
+
+The title bars look the way the window theme says: the theme marco is set to (`org.mate.Marco.general theme`, the
+**Window frames** choice on the [gsh Settings](deskprefs) window's Appearance page). A change is followed at once:
+every frame is drawn again.
+
+- **Colours:** the title bar's and the title's colours for active and inactive windows, and the line along the top,
+  from the theme's GTK colours (`wm_bg`, `wm_bg_unfocused`, `wm_title`, `wm_unfocused_title`, `wm_highlight` in its
+  `gtk-3.0/gtk.css`), the colours marco's themes use.
+- **Buttons:** the pictures the theme's `metacity-1` file draws for close, maximize (unmaximize on a maximized window)
+  and minimize: for active and inactive windows, normal, under the pointer and pressed. A theme whose buttons are
+  drawn otherwise (lines, coloured pictures) gives its `xfwm4` pictures instead (`close-active.png`...,
+  `maximize-toggled-*` for a maximized window). The buttons are as wide as the pictures and a small margin.
+- **Title:** centred when the theme centres it (metacity's title position, or xfwm4's `title_alignment`), else at
+  the left; cut with an ellipsis before the buttons.
+- What a theme does not give is the desktop's own: the [colour mode](Colour-Mode)'s colours, buttons drawn as lines
+  with a coloured box under the pointer.
+
+Rounded corners, gradients and pictures across the title bar are not drawn: the title bar is one colour.
 
 ## Snapping to the screen's edges
 
