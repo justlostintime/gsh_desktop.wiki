@@ -24,6 +24,20 @@ It follows MATE's background settings (`org.mate.background`), and changes as so
 - The [gsh Settings](deskprefs) window's Appearance page (or MATE's own) changes them: *Change the Background…* in
   the desktop's menu opens that page.
 
+### A picture for each screen
+
+Any screen can show a picture of its own in place of MATE's. They are kept by the screen's connector (the panel
+follows a connector the same way) in `~/.gshdesktop/config/deskicons.conf`:
+
+| Key | |
+|---|---|
+| `Picture/<connector>` | the picture's file, or `none`: only the background colour on that screen |
+| `Placed/<connector>` | how it is placed: `stretched` (the default), `zoom`, `scaled`, `centered`, `wallpaper` |
+
+A screen without one shows MATE's picture (with `spanned`, its part of it). The colour is one for all screens. On
+the Appearance page pick the screen in **For**, then its **Picture**: *As all screens*, *None: a colour*, its own
+picture, or *Choose a picture…*. deskicons draws the change at once (the page sends it `SIGUSR2`).
+
 Gradients (`color-shading-type`) are not drawn yet: the first colour fills the background.
 
 ## The icons

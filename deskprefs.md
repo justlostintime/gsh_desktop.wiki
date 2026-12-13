@@ -14,7 +14,8 @@ deskprefs --check NAME...         compile pages and print their errors, without 
 Opened by **Settings** at the bottom of the [applications menu](deskmenu), by **gsh Settings** under Preferences,
 and by the other programs at their page: the [panel](deskpanel)'s Displays and Sound Settings, the
 [desktop](deskicons)'s Change the Background and Displays, the menu's right click (Menu), the screensaver's
-`--settings`. It is dark by default and follows the [colour mode](Colour-Mode).
+`--settings`. It is dark by default and follows the [colour mode](Colour-Mode). Colours (the background, the panel's
+own colour) are chosen in a pop-up under their box, with a light frame so it stands out on the dark page.
 
 ## The pages
 
@@ -32,7 +33,7 @@ file's date changed, deskmenu each time it opens.
 | Page | |
 |---|---|
 | **Drives** | mount drives when they are plugged in (and open them in the default file manager); mount those already plugged in at login (and open them). Every partition that can be mounted is, each announced by a notification with Open and Eject. The [automount plugin](desksettings#automount)'s settings |
-| **Appearance** | the colour mode (dark, light, system), the programs' theme, window frames, icons, the pointer and its size; the fonts (programs, documents, fixed width, window titles) and their smoothing, subpixel order, hinting, DPI; the desktop background: picture, how it is placed, colour |
+| **Appearance** | the colour mode (dark, light, system), the programs' theme, window frames, icons, the pointer and its size; the fonts (programs, documents, fixed width, window titles) and their smoothing, subpixel order, hinting, DPI; the desktop background: **For** all screens or one screen (a picture of [its own](deskicons#a-picture-for-each-screen)), **Picture** (None: a colour, the picture, Choose a picture…), how it is placed (a first picture is stretched), the background colour when there is no picture |
 | **Windows** | the number of workspaces, the title bar's double click, the key held to move windows with the mouse, resizing with the right button |
 | **Mouse and Touchpad** | left-handed, speed, acceleration, middle click, double click time, drag threshold; the touchpad's section only when there is one (tap to click, scrolling, disable while typing) |
 | **Keyboard** | key repeat (delay, rate, a box to try it), key click, the bell, Num Lock as it was; the layouts (add, remove, order), the key that switches them, the keyboard model |
