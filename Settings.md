@@ -5,7 +5,7 @@ Every part of the gsh desktop keeps its settings in its own file in `~/.gshdeskt
 
 | File | Settings |
 |---|---|
-| `desktop.conf` | the desktop's: `Desktop/Mode`, the [colour mode](Colour-Mode); `Keep/Programs`, the programs [deskd](deskd) keeps running; `Power/SuspendKey`, `Power/HibernateKey`, what [those keys](deskd#the-power-keys) do |
+| `desktop.conf` | the desktop's: `Desktop/Mode`, the [colour mode](Colour-Mode); `Keep/Programs`, the programs [deskd](deskd) keeps running; `Power/SuspendKey`, `Power/HibernateKey`, what [those keys](deskd#the-power-keys) do; `Log/Level`, how much [every program logs](#logs) |
 | `desklaunch.conf` | the [launcher](desklaunch)'s: where it opens, pinned programs, use counts |
 | `deskicons.conf` | the [desktop](deskicons)'s: icon size, each icon's place |
 | `desknotify.conf` | the [notification pop-ups](desknotify)': how long they stay, which corner |
@@ -26,6 +26,23 @@ Counts={"geany.desktop":3}
 [Window]
 Position=[250,180]
 ```
+
+## Logs
+
+Every program's log is in `~/.gshdesktop`: `deskd.log`, `deskwm.log`, `desksession.log`, `desksettings.log` (its
+plugins too), `deskpolkit.log`, `deskpanel.log`. One switch sets how much all of them write, `Log/Level` in
+`desktop.conf`. Each program reads it again when the file changes, so no restart is needed:
+
+```
+[Log]
+Level="errors"
+```
+
+| Level | Written |
+|---|---|
+| `off` | nothing; [deskd](deskd)'s own output, and Gambas's messages when a program dies, go nowhere |
+| `errors` (the default) | only problems: errors, failures, crashes, [the keeper](deskd)'s restarts |
+| `all` | everything: each window taken, each key used, each program started, each screen change. For finding a problem; it writes a lot |
 
 ## Settings and the segment
 

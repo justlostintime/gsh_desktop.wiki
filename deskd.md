@@ -27,6 +27,8 @@ deskd keeps the desktop's files in `~/.gshdesktop`:
 | `config/` | the [settings](Settings): deskd keeps the colour mode in `config/desktop.conf` |
 
 The log keeps when deskd started and stopped, every failure and every handler error; with `-v` the events too.
+How much it writes follows `Log/Level` in `config/desktop.conf`, the switch for [every log](Settings#logs): at
+`errors` (the default) only the failures, at `off` nothing (and its output goes nowhere).
 Started at login, without a terminal, all of deskd's output goes there, Gambas's own error messages included, so a
 problem leaves a trace. When deskd starts, a log over 1 MB is moved to `deskd.log.1`. Another segment has its own
 log, `deskd-<segment>.log`. `deskd -l` prints the path:

@@ -187,7 +187,13 @@ or a colour of its own.
   (`xrandr --output <connector> --primary`), where new windows, dialogs and programs that ask for the primary
   screen go; the panel sets it again each time it starts, after MATE has applied its own display settings (MATE's
   `~/.config/monitors.xml` is not changed). Without a choice, or when that screen is unplugged, the panel is on
-  whichever screen is primary.
+  whichever screen is primary. The screen is a connector, not a monitor: with the cables swapped, the panel goes to
+  the monitor now on that connector.
+- **When the screens change** (a layout set, a screen plugged in or out, cables swapped), the panel looks again once
+  they have held for 10 seconds. Other places or sizes, or its own screen now another one: it places itself again,
+  and says so in `~/.gshdesktop/deskpanel.log` (with the layouts before and after; see [Logs](Settings#logs)). The
+  same screens in another order, as after a monitor woke up: only which one is which is read again. A sleeping
+  monitor that drops off and comes back every few seconds (some DisplayPort and HDMI monitors do) no longer moves it.
 - **The pointer at login.** When the panel starts after you log in, it puts the mouse pointer in the middle of its
   screen, the primary one. Once a login only: a marker in `$XDG_RUNTIME_DIR` (emptied at logout) keeps a restart
   of the panel from moving it.
