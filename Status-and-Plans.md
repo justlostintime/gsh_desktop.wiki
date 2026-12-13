@@ -13,6 +13,8 @@ its own session manager is tried.
   inhibitors, logout asked, told and stopped, a refusal, a forced logout); two real logins (everything up in about
   5 seconds, no mate-session) and a logout from the menu. Restart, Shut Down and the power button's box under it
   not tried yet.
+- [deskpolkit](deskpolkit): the password box, the session's polkit agent from login; Synaptic's password asked and
+  accepted, a withdrawn request and Cancel tried. A wrong password's second try not yet tried.
 - Two desktops at login: each tested; the gsh desktop is up about 5 seconds after login, with only our programs;
   the saved screen layout is set before the desktop draws.
 
@@ -64,9 +66,8 @@ its own session manager is tried.
 
 - Done in the gsh desktop: MATE's panel, desktop (caja's), volume icon, notification daemon, screensaver, network
   icon, power manager, settings daemon (what is not done is listed on the [desksettings](desksettings#not-done)
-  page) and window manager. MATE stays as a second desktop at login.
+  page), window manager and password box (polkit agent). MATE stays as a second desktop at login.
 - Next, toward a desktop that installs without MATE: [desksession](desksession) as the gsh desktop's session
-  manager once it is proven (written, being tried), a password box for administrator actions (polkit), and perhaps
-  its own settings schemas.
+  manager once it is proven (written, being tried), and perhaps its own settings schemas.
 
 Dark colours stay the default for every part.

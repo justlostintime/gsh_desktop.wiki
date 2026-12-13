@@ -59,7 +59,7 @@ shows a dot. Log out, pick "gsh desktop" in the session list, log in.
 How it works: the login manager names the session (`DESKTOP_SESSION=gshdesktop`, or `gshdesktop-session`), and `deskchoose` runs each program
 in its own kind of session only. Every autostart entry of ours is `deskchoose --gsh ...`; install.sh puts user
 copies of MATE's own entries that ours replace (mate-settings-daemon, mate-screensaver, mate-power-manager, the
-volume and network icons, mate-panel) in `~/.config/autostart` as `deskchoose --mate ...`; and the session's window
+volume and network icons, MATE's password box, mate-panel) in `~/.config/autostart` as `deskchoose --mate ...`; and the session's window
 manager (`deskwmstart`: deskwm or marco) and file manager (caja with or without its desktop) choose by session the
 same way. What install.sh changes in MATE's settings is kept in `~/.gshdesktop/*.before-gsh`.
 
