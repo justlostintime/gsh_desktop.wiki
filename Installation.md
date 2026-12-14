@@ -29,8 +29,8 @@ Then build the package and install it:
 ```
 git clone https://github.com/justlostintime/gsh_desktop.git
 cd gsh_desktop
-./build-deb.sh 0.1.2
-sudo apt install ./gsh-desktop_0.1.2_all.deb
+./build-deb.sh
+sudo apt install ./gsh-desktop_$(cat VERSION)_all.deb
 ```
 
 apt installs gsh, Gambas and its components, picom, xsecurelock, glxinfo (mesa-utils), the tools the desktop runs and
