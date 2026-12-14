@@ -61,9 +61,9 @@ commands for it (below). The screensaver locks with xsecurelock and the composit
 yourself: `sudo apt install xsecurelock picom mesa-utils`.
 
 
-- the programs `deskwm`, `desksession`, `deskpolkit`, `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskprefs` and `deskwin` into `~/.local/bin` (it warns when that is not in your `PATH`)
-- eight autostart entries into `~/.config/autostart`: the [settings daemon](desksettings) and the [notification pop-ups](desknotify) start 1 second after login, deskd 2 seconds after, the
-  [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login, the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login. The [window list](desklist) is
+- the programs `deskwm`, `desksession`, `deskpolkit`, `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskprefs`, `deskwin` and `gsh_assets` into `~/.local/bin` (it warns when that is not in your `PATH`)
+- nine autostart entries into `~/.config/autostart`: the [settings daemon](desksettings) and the [notification pop-ups](desknotify) start 1 second after login, deskd 2 seconds after, the
+  [desktop](deskicons) and the [screensaver](deskscreen) 3 seconds after login, the [panel](deskpanel) 4 seconds after login, the [launcher](desklaunch) and the [applications menu](deskmenu) hidden 5 seconds after login, the icon of [gsh_assets](gsh_assets) 6 seconds after login. The [window list](desklist) is
   installed but not started: the panel's window list button opens it. And five entries of the gsh desktop's own for
   programs the system starts for other desktops only: the keyring (three), the on-screen keyboard and the screen
   reader. And the compositor, picom (`picom --backend glx --vsync`: windows and videos drawn without tearing; no
