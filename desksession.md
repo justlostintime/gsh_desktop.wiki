@@ -13,7 +13,12 @@ desksession --help
 
 ## The start
 
-It starts the programs in mate-session's phases, one after the other:
+First it starts the [start-up screen](deskstart), which compiles the shared library the parts use (once, at a first
+login), and waits until it says the library is ready (or ends, or 5 minutes pass). Before that it makes the X name
+`_NET_SUPPORTED`: on a brand-new X server no window manager has made it yet, gb.gtk3 reads it, and GTK ends the
+program on that X error.
+
+Then it starts the programs in mate-session's phases, one after the other:
 
 | Phase | What starts | Waits |
 |---|---|---|

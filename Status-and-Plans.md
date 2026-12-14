@@ -74,7 +74,9 @@ MATE (as it was, on mate-session).
   saving, the dark colours) tried by the user.
 - The panel no longer lists itself: deskwm keeps a dock's state when it takes it again, and deskd leaves docks and
   the desktop out of the window list (confirmed by the user).
-- The gsh logo background at a first login: written, not yet seen at a real first login.
+- The gsh logo background at a first login: seen at a first login in a fresh Linux Mint 22.3 VM.
+- [deskstart](deskstart), the start-up screen (2026-12-14): seen at a first login in the VM with empty caches: the
+  library compiled in 26 s, all parts up 33 s after the login (before: over 2 minutes of blank screen).
 
 ## Plans
 

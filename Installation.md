@@ -1,8 +1,10 @@
 # Installation
 
-> ⚠️ **The first login takes a few minutes: please be patient.** The screen can stay blank for up to 3 minutes
-> (longer on a slow computer) while Gambas compiles every part of the desktop, once. Nothing has crashed: leave it
-> alone until the panel appears. Later logins take a few seconds; after an upgrade the changed parts compile again.
+> ⚠️ **The first login takes longer: please be patient.** Gambas compiles the desktop's shared library and every
+> part once, about half a minute (33 s in a 2-processor VM; longer on a slow computer). The
+> [start-up screen](deskstart) shows it: the gsh logo, a note that this is the first start, and an icon for each
+> part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
+> logins take a few seconds; after an upgrade the changed parts compile again.
 
 ## What it needs
 
@@ -55,12 +57,15 @@ MATE's settings schemas (the desktop keeps its settings in MATE's keys; MATE its
 Log out and choose "gsh desktop". `sudo apt remove gsh-desktop` removes it. Tested on a fresh Linux Mint 22.3 MATE
 in a virtual machine.
 
-> ⚠️ **The first login takes a few minutes: please be patient.** The screen can stay blank for up to 3 minutes
-> (longer on a slow computer) while Gambas compiles every part of the desktop, once. Nothing has crashed: leave it
-> alone until the panel appears. Later logins take a few seconds; after an upgrade the changed parts compile again.
+> ⚠️ **The first login takes longer: please be patient.** Gambas compiles the desktop's shared library and every
+> part once, about half a minute (33 s in a 2-processor VM; longer on a slow computer). The
+> [start-up screen](deskstart) shows it: the gsh logo, a note that this is the first start, and an icon for each
+> part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
+> logins take a few seconds; after an upgrade the changed parts compile again.
 
-Why: Gambas compiles each program and the libraries it uses (into `~/.cache/gambas3`), all of them at once, the
-first time they run: about 2 minutes on a virtual machine with 2 processors.
+Why: Gambas compiles each program and the libraries it uses (into `~/.cache/gambas3`) the first time they run.
+The parts share one big library (shmmem); [deskstart](deskstart) compiles it once before the parts start (26 s on
+a virtual machine with 2 processors), so they do not all compile it at the same time (that took over 2 minutes).
 
 Use the package or install.sh, not both: a copy in `~/.local/bin` comes first in your PATH. Before installing the
 package on a computer that has install.sh's copy, run `./install.sh --uninstall` (your settings in `~/.gshdesktop`

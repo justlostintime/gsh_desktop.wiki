@@ -1,0 +1,32 @@
+# deskstart, the start-up screen
+
+The screen you see while the gsh desktop starts. [desksession](desksession) starts it before any other part.
+
+```
+deskstart --parts deskwm,deskd,...   (desksession starts it so)
+deskstart --demo                     show it, pretending the parts come to life; starts nothing
+deskstart -h
+```
+
+## What it does
+
+1. **Prepares the shared library.** Every part uses one big library (shmmem, the desktop's shared memory). Gambas
+   compiles it to fast machine code the first time it is used, and keeps the result in `~/.cache/gambas3/gb.jit`.
+   deskstart compiles it once, then tells desksession to go on ("ready" on its output). Without this, every part
+   compiled it at the same time at a first login: over 2 minutes of blank screen on a 2-processor VM, now 26 s.
+   Later logins find it compiled: a moment.
+2. **Shows each part coming to life.** A row of icons, one for each part desksession starts (window manager,
+   settings, notifications, password box, deskd, desktop, screensaver, panel, menu, launcher, gsh_assets): grey
+   while the part starts, bright once its pid file appears.
+
+The screen covers the primary screen: dark, the gsh logo, "Starting the gsh desktop", a spinner while the library
+compiles. At a first start a note says that this compiles every part once and can take a few minutes, and that
+nothing has crashed. It appears only when the start takes more than a second, closes when every part is up, and a
+click hides it (the desktop still starts). After 10 minutes it gives up and a notification names the parts missing.
+
+## Notes
+
+- The compile options cannot be lowered to save time: Gambas puts them in the cached file's name, so the parts,
+  which use the default options, would not find it and would compile it again (tried: `-O1` would compile in 22 s
+  instead of 33 s, but every part then compiled again).
+- Log: `~/.gshdesktop/deskstart.log`, problems only.
