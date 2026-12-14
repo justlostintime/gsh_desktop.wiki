@@ -1,6 +1,6 @@
 # deskpanel, the panel
 
-A dark bar along a side of a screen (the top unless you move it), with everything to start and switch programs, from
+A dark bar along a side of a screen (the bottom unless you move it), with everything to start and switch programs, from
 left to right:
 
 | Part | Click | Right click |
@@ -215,7 +215,7 @@ In `~/.gshdesktop/config/deskpanel.conf` (see [Settings](Settings)), all optiona
 | Key | Default | |
 |---|---|---|
 | `Panel/Screen` | the primary screen | the screen it is on, by its connector (`HDMI-A-1`, `DisplayPort-0`, as `xrandr --listmonitors` names them) |
-| `Panel/Position` | `"top"` | `top`, `bottom`, `left` or `right` |
+| `Panel/Position` | `"bottom"` | `top`, `bottom`, `left` or `right` |
 | `Panel/Height` | `32` | its size across in pixels: the height at the top or bottom, the width at a side |
 | `Panel/Background` | `-1` | `-1` the colour mode's background, `-2` the system theme's, or a colour (an integer, `&HRRGGBB`) |
 | `Clock/Format` | `"ddd d mmm  hh:nn"` | the clock along the top or bottom, as Gambas `Format()` writes dates |
