@@ -44,6 +44,10 @@ MATE's settings schemas (the desktop keeps its settings in MATE's keys; MATE its
 Log out and choose "gsh desktop". `sudo apt remove gsh-desktop` removes it. Tested on a fresh Linux Mint 22.3 MATE
 in a virtual machine.
 
+The first login takes longer: Gambas compiles each program and the libraries it uses (into `~/.cache/gambas3`), all
+of them at once, and the screen stays blank until that is done: about 2 minutes on a virtual machine with 2
+processors. Later logins take a few seconds.
+
 Use the package or install.sh, not both: a copy in `~/.local/bin` comes first in your PATH. Before installing the
 package on a computer that has install.sh's copy, run `./install.sh --uninstall` (your settings in `~/.gshdesktop`
 stay).
