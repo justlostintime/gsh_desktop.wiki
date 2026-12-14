@@ -70,6 +70,11 @@ MATE (as it was, on mate-session).
   the gsh desktop logs in and works. Found there and fixed: picom on software OpenGL (the VM) made everything slow
   (now XRender there), and icons in folders the programs did not search (Mint-Y's `legacy/24`: they now read each
   theme's own folder list). No Bluetooth icon in a VM without a Bluetooth adapter (blueman shows none).
+- [gsh_assets](gsh_assets) (2026-12-13): the icon, the list and the editor (changing, closing with and without
+  saving, the dark colours) tried by the user.
+- The panel no longer lists itself: deskwm keeps a dock's state when it takes it again, and deskd leaves docks and
+  the desktop out of the window list (confirmed by the user).
+- The gsh logo background at a first login: written, not yet seen at a real first login.
 
 ## Plans
 

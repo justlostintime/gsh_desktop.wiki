@@ -17,6 +17,7 @@
 - [deskscreen](deskscreen)
 - [desksettings](desksettings)
 - [deskwin](deskwin)
+- [gsh_assets](gsh_assets)
 - [Settings](Settings)
 - [The desktop segment](Desktop-Segment)
 - [Status and plans](Status-and-Plans)

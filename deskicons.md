@@ -24,6 +24,14 @@ It follows MATE's background settings (`org.mate.background`), and changes as so
 - The [gsh Settings](deskprefs) window's Appearance page (or MATE's own) changes them: *Change the Background…* in
   the desktop's menu opens that page.
 
+### The gsh logo
+
+In place of MATE's picture, every screen can show the gsh logo, 3 inches wide (measured from the monitor's own
+size; at most four fifths of the screen), in its middle, on the background colour. A new user sees it: at a first
+login (`~/.gshdesktop/config/deskicons.conf` does not exist yet) deskicons writes `Picture/Default="gsh"` there.
+On the Appearance page it is **The gsh logo (3 inches, on the colour)** in the Picture list; for all screens,
+picking *None* or a picture turns it off again. MATE's own setting is not touched.
+
 ### A picture for each screen
 
 Any screen can show a picture of its own in place of MATE's. They are kept by the screen's connector (the panel
@@ -31,7 +39,8 @@ follows a connector the same way) in `~/.gshdesktop/config/deskicons.conf`:
 
 | Key | |
 |---|---|
-| `Picture/<connector>` | the picture's file, or `none`: only the background colour on that screen |
+| `Picture/Default` | `gsh`: the gsh logo on every screen without its own picture, in place of MATE's |
+| `Picture/<connector>` | the picture's file, `gsh`: the gsh logo, or `none`: only the background colour on that screen |
 | `Placed/<connector>` | how it is placed: `stretched` (the default), `zoom`, `scaled`, `centered`, `wallpaper` |
 
 A screen without one shows MATE's picture (with `spanned`, its part of it). The colour is one for all screens. On

@@ -27,6 +27,7 @@ everywhere.
 | [deskprefs](deskprefs) | The gsh Settings window: every setting of the desktop, page by page (drives, appearance, windows, mouse, keyboard, shortcuts, sound, default programs, startup programs, panel, menu, desktop icons, notifications, screensaver, power, displays, system). |
 | [deskscreen](deskscreen) | The screensaver: blank, a dim clock or a slideshow when idle, and the lock (with xsecurelock). Replaces mate-screensaver. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
+| [gsh_assets](gsh_assets) | The parts of the desktop from an icon in the panel's tray: every program, Settings page and plugin, opened in an editor, saved as your own copy. |
 
 They share their state through [the desktop segment](Desktop-Segment), a shared memory segment that any Gambas
 script can read.
@@ -47,6 +48,7 @@ script can read.
 - [deskscreen](deskscreen)
 - [desksettings](desksettings)
 - [deskwin](deskwin)
+- [gsh_assets](gsh_assets)
 - [Settings](Settings)
 - [The desktop segment](Desktop-Segment): writing your own desktop programs
 - [Status and plans](Status-and-Plans)
