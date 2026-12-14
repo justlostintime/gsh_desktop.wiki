@@ -41,7 +41,7 @@ MATE (as it was, on mate-session).
 - deskpanel's sound button: volume, mute, the output; follows every change. Replaces MATE's volume icon (in the gsh desktop).
 - [deskicons](deskicons): the desktop in place of caja's: background, icons kept clear of the panel, select, open,
   move, trash, rename, new folder or document, icon size, edit and new launchers, files dropped from other programs.
-- [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started by D-Bus; tested with
+- [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started at login (kept by deskd); tested with
   notify-send and direct D-Bus calls (markup, actions, critical, replace, close, expiry, focus kept).
 - [deskscreen](deskscreen): the screensaver (nothing, blank, a dim clock, a slideshow) on every screen, the lock
   through xsecurelock, the D-Bus screensaver names; tested: clock and slideshow on four screens, the settings window.
@@ -65,6 +65,11 @@ MATE (as it was, on mate-session).
   each opened on the live desktop and checked against the settings before and after (opening a page changes
   nothing); the Shortcuts page's key capture, the menu's Settings row, a screen's own background and the colour
   pop-up tried by the user. The Displays page is the former deskdisplay (tested with four screens).
+- The Debian package (`build-deb.sh`, 2026-12-13): installed with apt on a fresh Linux Mint 22.3 MATE in a virtual
+  machine, gsh from its PPA and Gambas 3.22 from the openSUSE build service; every program and page compiles there,
+  the gsh desktop logs in and works. Found there and fixed: picom on software OpenGL (the VM) made everything slow
+  (now XRender there), and icons in folders the programs did not search (Mint-Y's `legacy/24`: they now read each
+  theme's own folder list). No Bluetooth icon in a VM without a Bluetooth adapter (blueman shows none).
 
 ## Plans
 

@@ -5,20 +5,18 @@ The notification pop-ups of the gsh desktop. Programs show notifications through
 name and shows each notification as a small dark pop-up in a corner of the primary screen.
 
 ```
-desknotify [segment]      run it (D-Bus normally does this for you)
+desknotify [segment]      run it (its startup entry does this at login)
 desknotify -q [segment]   stop it
 ```
 
 ## How it starts
 
-There is no autostart entry. `install.sh` puts `org.freedesktop.Notifications.service` into
-`~/.local/share/dbus-1/services`. D-Bus looks there before the system's folders, so when a program sends the
-first notification, D-Bus starts desknotify instead of MATE's `mate-notification-daemon`. The program's
-notification waits until desknotify is ready, so none is lost.
+Its startup entry (`gsh-desknotify.desktop`, the gsh desktop only) starts it 1 second into the login, before any
+program sends a notification, so it holds the name `org.freedesktop.Notifications` and D-Bus never starts MATE's
+`mate-notification-daemon`. [deskd](deskd)'s keeper starts it again if it ends without being stopped. In the MATE
+session nothing changes: D-Bus starts MATE's own daemon with the first notification, from the system's service file.
 
-Only one program can own the name. If another daemon already has it (for example MATE's, started before the
-service file was installed), desknotify says which program has it and ends. Log out and in, or stop the other
-daemon, and the next notification starts desknotify.
+Only one program can own the name. If another daemon already has it, desknotify says which program has it and ends.
 
 ## The pop-ups
 
