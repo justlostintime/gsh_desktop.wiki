@@ -2,6 +2,10 @@
 
 > **In development.** Programs, options and variables may still change.
 
+> ⚠️ **The first login takes a few minutes: please be patient.** The screen can stay blank for up to 3 minutes
+> (longer on a slow computer) while Gambas compiles every part of the desktop, once. Nothing has crashed: leave it
+> alone until the panel appears. Later logins take a few seconds; after an upgrade the changed parts compile again.
+
 gsh_desktop is a Linux desktop scripted with [gsh](https://github.com/justlostintime/gsh), the Gambas shell. Every
 part is a small Gambas script that you can read, change and run again without building anything.
 

@@ -1,5 +1,9 @@
 # Installation
 
+> ⚠️ **The first login takes a few minutes: please be patient.** The screen can stay blank for up to 3 minutes
+> (longer on a slow computer) while Gambas compiles every part of the desktop, once. Nothing has crashed: leave it
+> alone until the panel appears. Later logins take a few seconds; after an upgrade the changed parts compile again.
+
 ## What it needs
 
 - [gsh](https://github.com/justlostintime/gsh) 1.8.5, package revision 16 or later. Its packages bring the shmmem
@@ -51,9 +55,12 @@ MATE's settings schemas (the desktop keeps its settings in MATE's keys; MATE its
 Log out and choose "gsh desktop". `sudo apt remove gsh-desktop` removes it. Tested on a fresh Linux Mint 22.3 MATE
 in a virtual machine.
 
-The first login takes longer: Gambas compiles each program and the libraries it uses (into `~/.cache/gambas3`), all
-of them at once, and the screen stays blank until that is done: about 2 minutes on a virtual machine with 2
-processors. Later logins take a few seconds.
+> ⚠️ **The first login takes a few minutes: please be patient.** The screen can stay blank for up to 3 minutes
+> (longer on a slow computer) while Gambas compiles every part of the desktop, once. Nothing has crashed: leave it
+> alone until the panel appears. Later logins take a few seconds; after an upgrade the changed parts compile again.
+
+Why: Gambas compiles each program and the libraries it uses (into `~/.cache/gambas3`), all of them at once, the
+first time they run: about 2 minutes on a virtual machine with 2 processors.
 
 Use the package or install.sh, not both: a copy in `~/.local/bin` comes first in your PATH. Before installing the
 package on a computer that has install.sh's copy, run `./install.sh --uninstall` (your settings in `~/.gshdesktop`
