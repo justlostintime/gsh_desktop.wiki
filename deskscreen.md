@@ -1,7 +1,8 @@
 # deskscreen, the screensaver
 
 When the computer has been idle for a while, deskscreen covers every screen until a key is pressed or the mouse
-moves. It also locks the screen, with the help of **xsecurelock**, a small locker made for exactly this.
+moves. It also locks the screen, with the login screen's own lock (LightDM), or with **xsecurelock** where there is
+no LightDM.
 
 ```
 deskscreen [segment]             run it (at login, 3 seconds after the session starts)
@@ -31,8 +32,16 @@ It does not start:
 
 ## Locking
 
-deskscreen draws, it does not lock. The lock is xsecurelock's: deskscreen starts it on its own, so the screen stays
-locked even if deskscreen ends or crashes. Type your password to unlock; the time and date show on the lock screen.
+deskscreen draws, it does not lock. When you logged in through LightDM (Linux Mint's login screen), the lock is
+LightDM's (`dm-tool lock`): the login screen comes up on a console of its own, and you unlock by logging in again
+as yourself, which takes you back to your desktop as you left it. Nothing of your session can show over it: not the
+compositor, not a window that opens while you are away. deskscreen knows the screen is locked while your session is
+not the one on the screen (logind).
+
+Without LightDM the lock is xsecurelock's: deskscreen starts it on its own, so the screen stays locked even if
+deskscreen ends or crashes; the time and date show on its lock screen. A compositor such as picom can draw over
+xsecurelock; xsecurelock then shows "INCOMPATIBLE COMPOSITOR, PLEASE FIX!" across the screen instead of the lock.
+GDM and SDDM (GNOME's and KDE's login screens) have no such lock yet; using theirs is planned.
 
 The screen locks:
 
@@ -44,11 +53,8 @@ The screen locks:
 - when the screensaver starts, if you turn that on, at once or after it has run for some minutes;
 - when a program asks through D-Bus (`org.freedesktop.ScreenSaver.Lock`, `org.mate.ScreenSaver.Lock`).
 
-xsecurelock is not installed with Linux Mint. Install it once:
-
-```
-sudo apt install xsecurelock
-```
+xsecurelock comes with the package; with install.sh, install it once (`sudo apt install xsecurelock`): it is the lock
+where there is no LightDM.
 
 ## In place of mate-screensaver
 
@@ -56,8 +62,8 @@ deskscreen answers on the session D-Bus as `org.freedesktop.ScreenSaver` and `or
 Inhibit, UnInhibit, GetActive, SetActive, GetActiveTime, SimulateUserActivity, the ActiveChanged signal), so
 programs that talk to MATE's screensaver talk to it.
 
-Only one screensaver can own those names: mate-screensaver runs only in the MATE session. Without xsecurelock,
-deskscreen shows its preview and its settings but does not lock.
+Only one screensaver can own those names: mate-screensaver runs only in the MATE session. With neither LightDM nor
+xsecurelock, deskscreen shows its preview and its settings but does not lock.
 
 ## Screensaver Settings
 

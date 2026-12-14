@@ -24,7 +24,14 @@ echo "deb http://download.opensuse.org/repositories/home:/gambas:/master/xUbuntu
 sudo apt update
 ```
 
-Then build the package and install it:
+Then install it from gsh's PPA (apt keeps it up to date from then on):
+
+```
+sudo apt install gsh-desktop
+```
+
+The same package is attached to each [release](https://github.com/justlostintime/gsh_desktop/releases)
+(`sudo apt install ./gsh-desktop_<version>_all.deb` after downloading it). Or build it from the source:
 
 ```
 git clone https://github.com/justlostintime/gsh_desktop.git
@@ -61,8 +68,8 @@ cd gsh_desktop
 ```
 
 `install.sh` installs for your user; only the login screen's choice needs root, and install.sh prints the two
-commands for it (below). The screensaver locks with xsecurelock and the compositor is picom, which you install once
-yourself: `sudo apt install xsecurelock picom mesa-utils`.
+commands for it (below). The screensaver locks with the login screen (LightDM) or else xsecurelock, and the
+compositor is picom: install them once yourself: `sudo apt install xsecurelock picom mesa-utils`.
 
 
 - the programs `deskwm`, `desksession`, `deskpolkit`, `deskd`, `deskicons`, `deskpanel`, `deskmenu`, `desklaunch`, `desklist`, `desknotify`, `deskscreen`, `desksettings`, `deskprefs`, `deskwin` and `gsh_assets` into `~/.local/bin` (it warns when that is not in your `PATH`)

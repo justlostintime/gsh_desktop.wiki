@@ -44,7 +44,7 @@ MATE (as it was, on mate-session).
 - [desknotify](desknotify): the notification pop-ups in place of MATE's daemon, started at login (kept by deskd); tested with
   notify-send and direct D-Bus calls (markup, actions, critical, replace, close, expiry, focus kept).
 - [deskscreen](deskscreen): the screensaver (nothing, blank, a dim clock, a slideshow) on every screen, the lock
-  through xsecurelock, the D-Bus screensaver names; tested: clock and slideshow on four screens, the settings window.
+  (LightDM's login screen, else xsecurelock), the D-Bus screensaver names; tested: clock and slideshow on four screens, the settings window.
   Locks before every sleep. Replaces mate-screensaver.
 - [deskd](deskd#the-power-keys) handles the power button (a Power box: shut down, restart, suspend, log out, cancel;
   confirmed with the real button) and the suspend and hibernate keys. Replaces mate-power-manager.
