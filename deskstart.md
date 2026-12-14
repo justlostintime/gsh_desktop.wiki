@@ -24,6 +24,24 @@ compiles. At a first start a note says that this compiles every part once and ca
 nothing has crashed. It appears only when the start takes more than a second, closes when every part is up, and a
 click hides it (the desktop still starts). After 10 minutes it gives up and a notification names the parts missing.
 
+## desksplash, the first picture
+
+gsh itself needs some seconds to compile its own parts the first time, before it can run any gsh script (desksession
+included): about 10 s of black screen in a 2-processor VM. So the login screen runs `deskgo`, a shell script that
+starts **desksplash** and then becomes desksession. desksplash is a small Gambas program, already compiled, run by
+`gbr3` with nothing to compile: the gsh logo and "Starting the gsh desktop" over the primary screen, within a moment
+of the login. deskstart ends it once its own screen is up (same logo, same place); it also ends by itself when the
+panel is up, after 5 minutes, or on a click.
+
+- It is compiled at install time for the Gambas installed there: the package's install script into
+  `/usr/share/gsh-desktop/desksplash.gambas`, install.sh into `~/.local/share/gsh-desktop/desksplash.gambas`. Both use
+  Gambas's `gbc3` and `gba3` (gambas3-dev-tools). Without it the desktop starts the same, the screen black until
+  deskstart's.
+- It draws with plain Xlib and Xft, not GTK: on a brand-new X server GTK ends a program on an X error (it reads
+  `_NET_SUPPORTED`, a name no window manager has made yet). desksplash makes that name and keeps its connection, so
+  the GTK programs after it start.
+- It and deskstart follow the screens' size: the saved screen layout is set at login, and the screen may grow.
+
 ## Notes
 
 - The compile options cannot be lowered to save time: Gambas puts them in the cached file's name, so the parts,

@@ -1,9 +1,9 @@
 # Installation
 
 > ⚠️ **The first login takes longer: please be patient.** Gambas compiles the desktop's shared library and every
-> part once, about half a minute (33 s in a 2-processor VM; longer on a slow computer). The
-> [start-up screen](deskstart) shows it: the gsh logo, a note that this is the first start, and an icon for each
-> part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
+> part once, about half a minute (40 s in a 2-processor VM; longer on a slow computer). The gsh logo shows within a
+> moment of the login, then the [start-up screen](deskstart): a note that this is the first start, and an icon for
+> each part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
 > logins take a few seconds; after an upgrade the changed parts compile again.
 
 ## What it needs
@@ -58,9 +58,9 @@ Log out and choose "gsh desktop". `sudo apt remove gsh-desktop` removes it. Test
 in a virtual machine.
 
 > ⚠️ **The first login takes longer: please be patient.** Gambas compiles the desktop's shared library and every
-> part once, about half a minute (33 s in a 2-processor VM; longer on a slow computer). The
-> [start-up screen](deskstart) shows it: the gsh logo, a note that this is the first start, and an icon for each
-> part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
+> part once, about half a minute (40 s in a 2-processor VM; longer on a slow computer). The gsh logo shows within a
+> moment of the login, then the [start-up screen](deskstart): a note that this is the first start, and an icon for
+> each part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
 > logins take a few seconds; after an upgrade the changed parts compile again.
 
 Why: Gambas compiles each program and the libraries it uses (into `~/.cache/gambas3`) the first time they run.

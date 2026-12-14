@@ -3,9 +3,9 @@
 > **In development.** Programs, options and variables may still change.
 
 > ⚠️ **The first login takes longer: please be patient.** Gambas compiles the desktop's shared library and every
-> part once, about half a minute (33 s in a 2-processor VM; longer on a slow computer). The
-> [start-up screen](deskstart) shows it: the gsh logo, a note that this is the first start, and an icon for each
-> part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
+> part once, about half a minute (40 s in a 2-processor VM; longer on a slow computer). The gsh logo shows within a
+> moment of the login, then the [start-up screen](deskstart): a note that this is the first start, and an icon for
+> each part that lights up as the part comes to life. Nothing has crashed: leave it alone until the panel appears. Later
 > logins take a few seconds; after an upgrade the changed parts compile again.
 
 gsh_desktop is a Linux desktop scripted with [gsh](https://github.com/justlostintime/gsh), the Gambas shell. Every
@@ -32,7 +32,7 @@ everywhere.
 | [desksettings](desksettings) | The settings daemon: plugins (gsh scripts) for each area: the theme, fonts and cursor every program reads, the screen layout, kept for each set of screens, the keyboard, the mouse, your own shortcuts, the media keys, old X programs' colours, the clipboard manager, the low disk space warning and mounting drives when they are plugged in. In place of mate-settings-daemon. |
 | [deskprefs](deskprefs) | The gsh Settings window: every setting of the desktop, page by page (drives, appearance, windows, mouse, keyboard, shortcuts, sound, default programs, startup programs, panel, menu, desktop icons, notifications, screensaver, power, displays, system). |
 | [deskscreen](deskscreen) | The screensaver: blank, a dim clock or a slideshow when idle, and the lock (the login screen's, or xsecurelock). Replaces mate-screensaver. |
-| [deskstart](deskstart) | The start-up screen: compiles the shared library once at a first login, then shows each part coming to life (an icon per part, grey, then bright). |
+| [deskstart](deskstart) | The start-up screen (with desksplash, the first picture at login, and deskgo, the login screen's command): compiles the shared library once at a first login, then shows each part coming to life (an icon per part, grey, then bright). |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
 | [gsh_assets](gsh_assets) | The parts of the desktop from an icon in the panel's tray: every program, Settings page and plugin, opened in an editor, saved as your own copy. |
 

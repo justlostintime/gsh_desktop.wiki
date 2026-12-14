@@ -13,6 +13,9 @@ desksession --help
 
 ## The start
 
+The login screen runs `deskgo`, which shows the first picture ([desksplash](deskstart#desksplash-the-first-picture))
+and then becomes desksession.
+
 First it starts the [start-up screen](deskstart), which compiles the shared library the parts use (once, at a first
 login), and waits until it says the library is ready (or ends, or 5 minutes pass). Before that it makes the X name
 `_NET_SUPPORTED`: on a brand-new X server no window manager has made it yet, gb.gtk3 reads it, and GTK ends the

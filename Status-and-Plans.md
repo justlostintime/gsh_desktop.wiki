@@ -77,6 +77,8 @@ MATE (as it was, on mate-session).
 - The gsh logo background at a first login: seen at a first login in a fresh Linux Mint 22.3 VM.
 - [deskstart](deskstart), the start-up screen (2026-12-14): seen at a first login in the VM with empty caches: the
   library compiled in 26 s, all parts up 33 s after the login (before: over 2 minutes of blank screen).
+- [desksplash](deskstart#desksplash-the-first-picture) (0.1.7, 2026-12-14): the logo within a moment of the login in the
+  VM (before: 10 s of black screen while gsh compiled itself), all parts up 40 s after the login.
 
 ## Plans
 
