@@ -79,6 +79,9 @@ MATE (as it was, on mate-session).
   library compiled in 26 s, all parts up 33 s after the login (before: over 2 minutes of blank screen).
 - [desksplash](deskstart#desksplash-the-first-picture) (0.1.7, 2026-12-14): the logo within a moment of the login in the
   VM (before: 10 s of black screen while gsh compiled itself), all parts up 40 s after the login.
+- 0.1.8.5 (2026-12-16): the panel's pinned buttons no longer flash while a window title changes, Delete works on
+  selected desktop icons, and [gsh_assets](gsh_assets) has a version column, a right-click menu, Help from the
+  files' help comments and a revert that offers to save your copy first (all tried by the user).
 
 ## Plans
 
