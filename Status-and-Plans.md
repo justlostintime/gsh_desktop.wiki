@@ -85,6 +85,8 @@ MATE (as it was, on mate-session).
 - 0.1.8.6 (2026-12-20): [deskwm](deskwm) opens a window where the program asked (dialogs were always centred on
   their main window; tried by the user), and minimized Qt programs come back from the panel (they minimized
   themselves again; tried by the user).
+- 0.1.8.7 (2026-12-20): [deskwm](deskwm): a panel counts as the screen's edge for full screen and the halves, and
+  dragged windows stay within reach of a panel at any side (tried by the user).
 
 ## Plans
 

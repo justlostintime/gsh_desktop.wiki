@@ -21,6 +21,10 @@ the **MATE** session marco does. See [Installation](Installation#two-desktops-at
   else in the middle of the screen with the pointer.
 - Minimized windows, and windows on another workspace, are unmapped as ICCCM says; a restore shows the window first and
   then tells it it is no longer minimized, as marco does (Qt programs, Gambas Qt programs among them, follow that order).
+- A panel counts as the screen's edge: dragging a window to a top panel makes it full screen as soon as the pointer
+  reaches the panel, a left or right panel gives that half. A dragged window may go under a panel but never out of
+  reach: its title bar stays below a top panel and above a bottom one, and at least 64 pixels stay out from under a
+  left or right panel; edges with no panel stay open, so windows move freely between screens.
 - Maximized windows keep clear of the panel's strip. Any number of screens, followed as they are plugged in or out.
 - Programs that draw their own title bar (GTK headerbars) move and size through the standard hints.
 - The title bar's look is the window theme's (below).
