@@ -87,6 +87,8 @@ MATE (as it was, on mate-session).
   themselves again; tried by the user).
 - 0.1.8.7 (2026-12-20): [deskwm](deskwm): a panel counts as the screen's edge for full screen and the halves, and
   dragged windows stay within reach of a panel at any side (tried by the user).
+- 0.1.8.8 (2026-12-20): the desktop forms behind the [start-up screen](deskstart) instead of flashing through it
+  (tried by the user at a login in the VM: much better).
 
 ## Plans
 

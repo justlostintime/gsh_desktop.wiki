@@ -24,6 +24,11 @@ compiles. At a first start a note says that this compiles every part once and ca
 nothing has crashed. It appears only when the start takes more than a second, closes when every part is up, and a
 click hides it (the desktop still starts). After 10 minutes it gives up and a notification names the parts missing.
 
+The desktop forms behind it: while it shows, its window is named in the root window's `_GSH_STARTSCREEN`, and
+[deskwm](deskwm) keeps that window above every window it stacks (the desktop, the panel, new windows); it also puts
+itself on top again every 50 ms, for any window the window manager does not stack (0.1.8.8; before, it did so once a
+second and the desktop flashed through it).
+
 ## desksplash, the first picture
 
 gsh itself needs some seconds to compile its own parts the first time, before it can run any gsh script (desksession
