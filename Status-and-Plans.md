@@ -91,6 +91,9 @@ MATE (as it was, on mate-session).
   (tried by the user at a login in the VM: much better).
 - 0.1.8.9 (2026-12-20): desksplash sets the saved screen layout before it shows anything: the start-up screen no
   longer changes size at login (tried by the user at a login in the VM: much smoother).
+- 0.1.8.10 (2026-12-20): the [Startup Programs](deskprefs#startup-programs) page edits every startup setting (menu
+  on each name, edit window with help on each field, greyed entries for other desktops, Add a Program… with a
+  program picker); tried by the user in the VM.
 
 ## Plans
 

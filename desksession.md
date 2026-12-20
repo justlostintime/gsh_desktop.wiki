@@ -50,7 +50,7 @@ the same programs: the keyring (passwords, SSH keys, certificates), the on-scree
 `Session/Skip`, startup entries never started, names with commas, is `nm-applet.desktop,picom.desktop` by default:
 nm-applet's entry is for every desktop but KDE and GNOME, and the [panel](deskpanel)'s network button does its work;
 picom's own entry is for every desktop, and `gsh-compositor.desktop` starts picom with the desktop's options. The
-[gsh Settings](deskprefs#startup-programs) window's Startup Programs page ticks entries on and off.
+[gsh Settings](deskprefs#startup-programs) window's Startup Programs page ticks entries on and off, and edits their startup settings.
 
 Each runs in your home folder with `DESKTOP_AUTOSTART_ID`, so it can register. An entry's delay
 (`X-MATE-Autostart-Delay`) starts it that much later. One marked `X-MATE-AutoRestart` is started again when it ends,

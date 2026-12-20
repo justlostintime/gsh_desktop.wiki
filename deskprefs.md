@@ -65,11 +65,49 @@ which deskwm and desksettings follow at once.
 
 ## Startup Programs
 
-A tick box for each startup entry the gsh desktop would start at login, besides the desktop itself. Unticked, its
-file name goes in [desksession](desksession)'s `Session/Skip` (default `nm-applet.desktop,picom.desktop`: the
-panel's network button does nm-applet's work, and the desktop starts picom with its own options). **Add a
-program** copies a program's menu entry to `~/.config/autostart`; **Remove** (a second click) deletes such a copy
-of your own. A change counts from the next login.
+A tick box for each startup entry the gsh desktop would start at login, besides the desktop itself: the quick
+start/stop. Unticked, its file name goes in [desksession](desksession)'s `Session/Skip` (default
+`nm-applet.desktop,picom.desktop`: the panel's network button does nm-applet's work, and the desktop starts picom
+with its own options). After the name, in grey, its settings that are not the usual ones ("after 5 s", "panel
+phase", "restarted"). A change counts from the next login.
+
+A click on a name opens its menu (only what applies):
+
+| Item | |
+|---|---|
+| **Allow** / **Disable** | the same as the tick box |
+| **Edit…** | the edit window below |
+| **Undo My Changes** | for a system entry you edited: your copy in `~/.config/autostart` is deleted, the entry's own settings count again |
+| **Remove…** | asks first. Your own entry (none of that name elsewhere) is deleted; a system entry gets your copy with `Hidden=true`: no desktop starts it (delete that copy to get it back) |
+
+The edit window has every setting desksession reads; each field explains itself, with an example, when the pointer
+rests on it:
+
+| Field | Key | |
+|---|---|---|
+| **Name**, **Command**, **Comment** | `Name`, `Exec`, `Comment` | the command must not be empty; a changed name or comment drops its translations |
+| **Start delay** | `X-MATE-Autostart-Delay`, `X-GNOME-Autostart-Delay` | seconds after its phase begins |
+| **Phase** | `X-MATE-Autostart-Phase`, `X-GNOME-Autostart-Phase` | Initialization, Window Manager, Panel, Desktop, Application (most programs) |
+| **Start it again if it ends** | `X-MATE-AutoRestart`, `X-GNOME-AutoRestart` | for programs that must always run |
+| **Wait for it to tell the session it has started** | `X-MATE-Autostart-Notify`, `X-GNOME-Autostart-Notify` | the next phase waits for it, at most 10 s |
+| **Start only if** | `AutostartCondition` (and its X-MATE-/X-GNOME- names) | `GSettings schema key` (that setting is true), `if-exists file` / `unless-exists file` (in `~/.config`); empty: always |
+| **Installed program** | `TryExec` | started only if this program is installed, e.g. `picom` |
+| **Only in desktops** | `OnlyShowIn` | e.g. `GSH;MATE;` (this desktop is GSH) |
+| **Not in desktops** | `NotShowIn` | e.g. `KDE;GNOME;` |
+
+Saving writes only what changed, as your copy in `~/.config/autostart` (which overrides the system's entry of the same
+name); the other keys of the entry stay. The startup keys are written under both their names, so MATE reads the same.
+
+Entries for other desktops only, or whose installed program is missing, are shown greyed at the end of the list with
+the reason ("only in MATE", "picom not installed"), tick box off, and can still be edited or removed. Removed
+(hidden) entries and ones turned off in MATE's own startup settings are not listed.
+
+**Add a Program…** at the top opens the same window, empty. **Select…** beside the command opens a list of the
+installed programs with their icons and a filter box (every word typed must match the name, comment or command; Enter
+picks the first): a picked program fills the command (without its `%U`-style codes), name, comment and its other
+startup settings, and is saved as a copy of its own entry (icon and translations kept). **Browse Files…** there picks
+any program or script, starting in `/usr/bin`. A command can also be typed. The new entry gets a file name no
+startup folder has yet (the program's own, or one made from the name).
 
 ## Displays
 
