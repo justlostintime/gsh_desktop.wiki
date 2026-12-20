@@ -51,7 +51,8 @@ Rounded corners, gradients and pictures across the title bar are not drawn: the 
 
 ## Snapping to the screen's edges
 
-Drag a window by its title bar until the pointer touches an edge of the screen:
+Drag a window by its title bar until the pointer touches an edge of the screen (where the [panel](deskpanel) is, the
+panel counts as the edge: touching the panel is enough):
 
 | Edge | Let go there |
 |---|---|
