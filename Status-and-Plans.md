@@ -96,6 +96,8 @@ MATE (as it was, on mate-session).
   program picker); tried by the user in the VM.
 - 0.1.8.11 (2026-12-20): [gsh Settings](deskprefs) ends when its window closes (a closed Settings window's program
   kept running, unseen, until logout); tested in the VM.
+- 0.1.8.12 (2026-12-20): the desktop's first background is the gsh logo in [full colour](deskicons) (the original
+  picture, not the traced copy with few colours); seen in the VM, liked by the user.
 
 ## Plans
 

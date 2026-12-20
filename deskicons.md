@@ -27,7 +27,8 @@ It follows MATE's background settings (`org.mate.background`), and changes as so
 ### The gsh logo
 
 In place of MATE's picture, every screen can show the gsh logo, 3 inches wide (measured from the monitor's own
-size; at most four fifths of the screen), in its middle, on the background colour. A new user sees it: at a first
+size; at most four fifths of the screen), in its middle, on the background colour, in full colour (the picture
+`/usr/share/gsh-desktop/gsh-desktop.png`, its rounded corners clear). A new user sees it: at a first
 login (`~/.gshdesktop/config/deskicons.conf` does not exist yet) deskicons writes `Picture/Default="gsh"` there.
 On the Appearance page it is **The gsh logo (3 inches, on the colour)** in the Picture list; for all screens,
 picking *None* or a picture turns it off again. MATE's own setting is not touched.
