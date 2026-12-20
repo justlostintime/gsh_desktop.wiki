@@ -17,6 +17,10 @@ the **MATE** session marco does. See [Installation](Installation#two-desktops-at
 - Drag the title bar to move, the borders and corners to size; Alt+drag anywhere in a window moves it, Alt+right drag
   sizes it (MATE's mouse modifier setting). A click focuses and raises; a double click on the title does what MATE's setting says (maximize, as set here).
 - Dialogs stay above their window, the [panel](deskpanel) on top, the [desktop](deskicons) at the bottom.
+- A new window opens where the program asked (a dialog too), else centred over the window it belongs to (a dialog),
+  else in the middle of the screen with the pointer.
+- Minimized windows, and windows on another workspace, are unmapped as ICCCM says; a restore shows the window first and
+  then tells it it is no longer minimized, as marco does (Qt programs, Gambas Qt programs among them, follow that order).
 - Maximized windows keep clear of the panel's strip. Any number of screens, followed as they are plugged in or out.
 - Programs that draw their own title bar (GTK headerbars) move and size through the standard hints.
 - The title bar's look is the window theme's (below).

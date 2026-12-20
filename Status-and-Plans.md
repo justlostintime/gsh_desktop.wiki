@@ -82,6 +82,9 @@ MATE (as it was, on mate-session).
 - 0.1.8.5 (2026-12-16): the panel's pinned buttons no longer flash while a window title changes, Delete works on
   selected desktop icons, and [gsh_assets](gsh_assets) has a version column, a right-click menu, Help from the
   files' help comments and a revert that offers to save your copy first (all tried by the user).
+- 0.1.8.6 (2026-12-20): [deskwm](deskwm) opens a window where the program asked (dialogs were always centred on
+  their main window), and minimized Qt programs come back from the panel (they minimized themselves again); both
+  tried by the user in a VM.
 
 ## Plans
 
