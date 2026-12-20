@@ -45,7 +45,11 @@ panel is up, after 5 minutes, or on a click.
 - It draws with plain Xlib and Xft, not GTK: on a brand-new X server GTK ends a program on an X error (it reads
   `_NET_SUPPORTED`, a name no window manager has made yet). desksplash makes that name and keeps its connection, so
   the GTK programs after it start.
-- It and deskstart follow the screens' size: the saved screen layout is set at login, and the screen may grow.
+- Before it shows anything it sets the screen layout the [display plugin](desksettings) saved for the screens
+  connected, while the screen is still black (since 0.1.8.9): set later by the plugin, it made the start-up screen
+  change size in front of the user (in a VM: from the login screen's 1280x800 to the saved 1920x1080). It finds the
+  saved file the same way as the plugin; nothing saved, or the display plugin not in desksettings' list: the screens
+  stay as they are. It and deskstart still follow the screens' size if it changes later.
 
 ## Notes
 

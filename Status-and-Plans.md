@@ -89,6 +89,8 @@ MATE (as it was, on mate-session).
   dragged windows stay within reach of a panel at any side (tried by the user).
 - 0.1.8.8 (2026-12-20): the desktop forms behind the [start-up screen](deskstart) instead of flashing through it
   (tried by the user at a login in the VM: much better).
+- 0.1.8.9 (2026-12-20): desksplash sets the saved screen layout before it shows anything: the start-up screen no
+  longer changes size at login (tried by the user at a login in the VM: much smoother).
 
 ## Plans
 
