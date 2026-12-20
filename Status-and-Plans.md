@@ -94,6 +94,8 @@ MATE (as it was, on mate-session).
 - 0.1.8.10 (2026-12-20): the [Startup Programs](deskprefs#startup-programs) page edits every startup setting (menu
   on each name, edit window with help on each field, greyed entries for other desktops, Add a Program… with a
   program picker); tried by the user in the VM.
+- 0.1.8.11 (2026-12-20): [gsh Settings](deskprefs) ends when its window closes (a closed Settings window's program
+  kept running, unseen, until logout); tested in the VM.
 
 ## Plans
 
