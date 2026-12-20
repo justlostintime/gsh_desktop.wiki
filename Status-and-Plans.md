@@ -98,6 +98,9 @@ MATE (as it was, on mate-session).
   kept running, unseen, until logout); tested in the VM.
 - 0.1.8.12 (2026-12-20): the desktop's first background is the gsh logo in [full colour](deskicons) (the original
   picture, not the traced copy with few colours); seen in the VM, liked by the user.
+- 0.1.8.13 (2026-12-20): the gsh logo itself is a fine colour trace of the original picture, so the panel, menu,
+  start-up picture and login badge are in full colour too; the extra picture of 0.1.8.12 dropped (package ~550 KB
+  again); confirmed by the user in the VM.
 
 ## Plans
 
