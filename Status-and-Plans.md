@@ -84,7 +84,7 @@ MATE (as it was, on mate-session).
   files' help comments and a revert that offers to save your copy first (all tried by the user).
 - 0.1.8.6 (2026-12-20): [deskwm](deskwm) opens a window where the program asked (dialogs were always centred on
   their main window; tried by the user), and minimized Qt programs come back from the panel (they minimized
-  themselves again; tested in a VM).
+  themselves again; tried by the user).
 
 ## Plans
 
