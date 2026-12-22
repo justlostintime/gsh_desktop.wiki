@@ -161,6 +161,9 @@ tray up and hands each icon back, so the programs wait for the next tray; left i
 panel's window and its program may end (IBus does). After an icon docked, the panel gives IBus its own engine
 again, so it shows the language and not a plain keyboard.
 
+The panel never waits for an icon's program. When one hangs, its icon stays and does nothing until the program answers
+again; the rest of the panel works on. (Before 0.1.8.17 a click on such an icon stopped the whole panel for 50 seconds.)
+
 If IBus's icon is gone anyway (its tray program ended), start it again: `/usr/libexec/ibus-ui-gtk3 &`, then
 `ibus engine xkb:us::eng` (your engine, as `ibus engine` prints it) to show the language.
 

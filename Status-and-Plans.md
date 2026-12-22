@@ -109,6 +109,8 @@ MATE (as it was, on mate-session).
 - 0.1.8.16 (2026-12-22): the [desktop toys](desktoys): clock, shrimp, system monitor, temperatures and drives, network
   info, calendar, music player, weather and sticky notes, on a new page of [gsh Settings](deskprefs); tried by the user
   in the VM, the music player on a real computer too; the start at login tested in the VM.
+- 0.1.8.17 (2026-12-22): [deskpanel](deskpanel#the-system-tray): a tray icon whose program hangs no longer stops the
+  panel when it is clicked; found on the user's desktop, tested in the VM.
 
 ## Plans
 
