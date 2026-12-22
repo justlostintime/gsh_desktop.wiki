@@ -84,7 +84,7 @@ caja had, where they are on a screen and free.
 | drag onto **Trash** | moves them to the trash |
 | drag onto a folder or **Home** | moves the files into it |
 | drag onto another program's window (a file manager, an editor…) | drops the files there; that program copies, moves or links them (Dolphin asks; caja copies, or moves with Shift). Computer, Home, Network and Trash only move on the desktop |
-| drop files from another program (a file manager, a browser's link…) | puts them into the Desktop folder, their icons where dropped: moved, or copied (the *Drop Files Action* setting); Ctrl copies, Ctrl+Shift links. Dropped onto Trash or a folder, they go there |
+| drop files from another program (a file manager, a browser's link…) | puts them into the Desktop folder, their icons where dropped: moved, or copied (the *Drop Files Action* setting); held until the drop, Ctrl copies, Shift moves, Ctrl+Shift links. Dropped onto Trash or a folder, they go there |
 | Delete | moves the selected icons to the trash |
 | F2 | renames the selected icon |
 | Ctrl + A | selects all |

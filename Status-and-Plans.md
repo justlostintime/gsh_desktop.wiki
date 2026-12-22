@@ -104,6 +104,8 @@ MATE (as it was, on mate-session).
 - 0.1.8.14 (2026-12-21): [deskicons](deskicons): icons can be dragged onto other programs' windows, files dropped from
   a file manager arrive on the desktop again, and a file of the same name is never overwritten without asking (Keep
   Both, Replace, Skip); the copy setting of Drop Files Action works; tested with Dolphin and caja, confirmed by the user.
+- 0.1.8.15 (2026-12-21): [deskicons](deskicons): the keys held while dropping files on the desktop work: Ctrl copies,
+  Shift moves, Ctrl+Shift links (before, Ctrl moved them); tested with Dolphin and caja, confirmed by the user.
 
 ## Plans
 
