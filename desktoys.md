@@ -88,8 +88,42 @@ toy installed it does not run. Problems are in `~/.gshdesktop/desktoys.log`, the
 
 ## Your own toy
 
-A toy is one gsh script, `<name>-toy`, in `~/.gshdesktop/toys/`; a copy of one of ours there is used in its place. A
-small one:
+A toy is one gsh script whose file name ends in `-toy`. To add your own, save it as `~/.gshdesktop/toys/<name>-toy`,
+open the Desktop Toys page in Settings and click Install. The easiest start is a copy of `clock-toy` under a new name.
+
+### Where toys are found
+
+There is no built-in list: these folders are searched for files ending in `-toy`, in this order:
+
+1. `~/.gshdesktop/toys`: your own toys, or your changed copies
+2. `share/desktoys` next to the program, when it is run from the source folder
+3. `~/.local/share/gsh-desktop/desktoys`
+4. `/usr/share/gsh-desktop/desktoys`: the ones from the package
+
+If two folders have a toy with the same name, the first one found is used. So you can copy `clock-toy` into your own
+folder and change it, and an upgrade does not overwrite your version.
+
+### What the Settings page shows
+
+The page reads the comments at the top of the file, without running the toy. The toy's name comes from its file name
+(`system-monitor-toy` is shown as System monitor), the first line describes it, and each `toy-option:` line is a
+setting. From the clock:
+
+```
+'' clock: a clock with hands or digits, with the date if you like.
+' toy-option: Size | number | 200 | Width | 100, 600, pixels
+' toy-option: Seconds | tick | yes | Show the seconds
+```
+
+That makes a number box for the width and a tick box for the seconds.
+
+### Which toys run
+
+A file in one of the folders only puts the toy in the list. Install adds its name to `Toys/Installed` in
+`~/.gshdesktop/config/desktoys.conf`, and `desktoys` starts one process for each name there. Remove takes the name out
+again and leaves the file alone.
+
+### A small toy
 
 ```
 '' hello: says hello.
@@ -115,5 +149,4 @@ Public Sub Draw(iW As Integer, iH As Integer)
 End
 ```
 
-The first line is what the Settings page says of it, the `toy-option:` lines are its settings there. All a toy can do and
-ask for is in the header of `desktoys`.
+All a toy can do and ask for is in the header of `desktoys`.
