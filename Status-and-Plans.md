@@ -106,6 +106,9 @@ MATE (as it was, on mate-session).
   Both, Replace, Skip); the copy setting of Drop Files Action works; tested with Dolphin and caja, confirmed by the user.
 - 0.1.8.15 (2026-12-21): [deskicons](deskicons): the keys held while dropping files on the desktop work: Ctrl copies,
   Shift moves, Ctrl+Shift links (before, Ctrl moved them); tested with Dolphin and caja, confirmed by the user.
+- 0.1.8.16 (2026-12-22): the [desktop toys](desktoys): clock, shrimp, system monitor, temperatures and drives, network
+  info, calendar, music player, weather and sticky notes, on a new page of [gsh Settings](deskprefs); tried by the user
+  in the VM, the music player on a real computer too; the start at login tested in the VM.
 
 ## Plans
 

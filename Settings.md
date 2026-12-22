@@ -13,6 +13,7 @@ Every part of the gsh desktop keeps its settings in its own file in `~/.gshdeskt
 | `desksettings.conf` | the [settings daemon](desksettings)'s: `Plugins/Active`, and each plugin's own section, such as `xrdb/Theme` (the [X resources' colours](desksettings#xrdb)) and `automount/Mount` (the [drives](desksettings#automount), set in [gsh Settings](deskprefs)) |
 | `display/` | the screen layouts the [display plugin](desksettings#display) saved, one xrandr script for each set of screens |
 | `deskscreen.conf` | the [screensaver](deskscreen)'s: what it shows, the pictures, when, the lock |
+| `desktoys.conf` | the [desktop toys](desktoys)': which are installed, each one's place and settings |
 | `deskpanel.conf` | the [panel](deskpanel)'s: screen, position, size, background, clock format |
 
 The files are plain text and can be edited by hand while the program does not run:

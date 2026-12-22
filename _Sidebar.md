@@ -17,6 +17,7 @@
 - [deskscreen](deskscreen)
 - [desksettings](desksettings)
 - [deskstart](deskstart)
+- [desktoys](desktoys)
 - [deskwin](deskwin)
 - [gsh_assets](gsh_assets)
 - [Settings](Settings)

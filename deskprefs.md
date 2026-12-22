@@ -44,6 +44,7 @@ file's date changed, deskmenu each time it opens.
 | **Panel** | its screen (a connector), side (only sides at the desktop's outer edge), size, background (colour mode, system theme, a colour), the clock's format (presets, with seconds if wanted, or your own) |
 | **Menu** | the menu's height (at least) and width, the programs window's width, icon size, how long the pointer rests on a category before it opens, Back to the defaults; the session buttons shown |
 | **Desktop Icons** | the icon size, what dropping files does (move or copy; Ctrl+Shift links) |
+| **Desktop Toys** | the [toys](desktoys) there are: Install, Remove, and each one's settings in a window of its own |
 | **Notifications** | the corner, how long a message stays, a test message |
 | **Screensaver** | what it shows (nothing, black, a dim clock, a slideshow of a folder), after how long, the displays off, not over full screen windows; lock when it starts (after a delay), lock before the computer sleeps; Preview, Lock Now. The [screensaver](deskscreen)'s settings |
 | **Power** | what the suspend and hibernate keys do (suspend, hibernate, ask, nothing); the power button always asks. The lid is logind's |

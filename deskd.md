@@ -97,7 +97,7 @@ Every restart is written to the log (`deskd -l`), for example
 A restarted program's output goes to the same log, so the next time it dies its last messages are there too.
 
 The list is `Keep/Programs` in `~/.gshdesktop/config/desktop.conf`, names with commas, by default
-`desksettings,deskpolkit,deskicons,deskpanel,deskmenu,desklaunch,deskscreen`. An empty list keeps nothing.
+`desksettings,deskpolkit,desknotify,deskicons,deskpanel,deskmenu,desklaunch,deskscreen,desktoys`. An empty list keeps nothing.
 
 The [panel](deskpanel) keeps deskd the same way, so neither stays down for long.
 

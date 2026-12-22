@@ -30,9 +30,10 @@ everywhere.
 | [desknotify](desknotify) | The notification pop-ups, dark, in a corner of the primary screen. D-Bus starts it with the first notification. |
 | [deskpolkit](deskpolkit) | The password box: when a program needs the administrator (updates, Synaptic, pkexec, printers, disks), it asks for your password. Replaces MATE's polkit agent. |
 | [desksettings](desksettings) | The settings daemon: plugins (gsh scripts) for each area: the theme, fonts and cursor every program reads, the screen layout, kept for each set of screens, the keyboard, the mouse, your own shortcuts, the media keys, old X programs' colours, the clipboard manager, the low disk space warning and mounting drives when they are plugged in. In place of mate-settings-daemon. |
-| [deskprefs](deskprefs) | The gsh Settings window: every setting of the desktop, page by page (drives, appearance, windows, mouse, keyboard, shortcuts, sound, default programs, startup programs, panel, menu, desktop icons, notifications, screensaver, power, displays, system). |
+| [deskprefs](deskprefs) | The gsh Settings window: every setting of the desktop, page by page (drives, appearance, windows, mouse, keyboard, shortcuts, sound, default programs, startup programs, panel, menu, desktop icons, desktop toys, notifications, screensaver, power, displays, system). |
 | [deskscreen](deskscreen) | The screensaver: blank, a dim clock or a slideshow when idle, and the lock (the login screen's, or xsecurelock). Replaces mate-screensaver. |
 | [deskstart](deskstart) | The start-up screen (with desksplash, the first picture at login, and deskgo, the login screen's command): compiles the shared library once at a first login, then shows each part coming to life (an icon per part, grey, then bright). |
+| [desktoys](desktoys) | The desktop toys: a clock, a music player, the weather, sticky notes, dials for the computer, the network and temperatures, a calendar and a shrimp. Installed one by one in gsh Settings. |
 | [deskwin](deskwin) | Window actions from the command line: activate, minimize, maximize, move, close, workspaces. |
 | [gsh_assets](gsh_assets) | The parts of the desktop from an icon in the panel's tray: every program, Settings page and plugin, opened in an editor, saved as your own copy. |
 
@@ -55,6 +56,7 @@ script can read.
 - [deskscreen](deskscreen)
 - [desksettings](desksettings)
 - [deskstart](deskstart)
+- [desktoys](desktoys)
 - [deskwin](deskwin)
 - [gsh_assets](gsh_assets)
 - [Settings](Settings)
