@@ -83,12 +83,24 @@ caja had, where they are on a screen and free.
 | drag icons | moves them to where they are dropped, snapped to the grid; an icon already there stays, the dropped one takes the nearest free place |
 | drag onto **Trash** | moves them to the trash |
 | drag onto a folder or **Home** | moves the files into it |
+| drag onto another program's window (a file manager, an editor…) | drops the files there; that program copies, moves or links them (Dolphin asks; caja copies, or moves with Shift). Computer, Home, Network and Trash only move on the desktop |
 | drop files from another program (a file manager, a browser's link…) | puts them into the Desktop folder, their icons where dropped: moved, or copied (the *Drop Files Action* setting); Ctrl copies, Ctrl+Shift links. Dropped onto Trash or a folder, they go there |
 | Delete | moves the selected icons to the trash |
 | F2 | renames the selected icon |
 | Ctrl + A | selects all |
 | Escape | selects none |
 | Ctrl + mouse wheel | makes the icons bigger or smaller |
+
+### A file of that name is already there
+
+Nothing is overwritten: when a file or folder is dropped on the desktop, a folder icon or Home and one of its name is
+there, a box shows the size and date of both and asks:
+
+- **Keep Both** (Enter): the new one gets a free name, `report (2).txt`
+- **Replace**: the old one goes to the trash first, then the new one takes its place
+- **Skip** (Escape): both stay where they are
+
+With several such files, a tick box gives the rest the same answer.
 
 ### Right click on an icon
 
@@ -131,4 +143,4 @@ shadow, so they read on any background.
 
 ## Not yet
 
-Mounted drives on the desktop (caja shows them), dragging files in from other programs, and gradients.
+Mounted drives on the desktop (caja shows them), and gradients.

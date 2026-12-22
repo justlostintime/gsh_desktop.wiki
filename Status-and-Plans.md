@@ -101,6 +101,9 @@ MATE (as it was, on mate-session).
 - 0.1.8.13 (2026-12-20): the gsh logo itself is a fine colour trace of the original picture, so the panel, menu,
   start-up picture and login badge are in full colour too; the extra picture of 0.1.8.12 dropped (package ~550 KB
   again); confirmed by the user in the VM.
+- 0.1.8.14 (2026-12-21): [deskicons](deskicons): icons can be dragged onto other programs' windows, files dropped from
+  a file manager arrive on the desktop again, and a file of the same name is never overwritten without asking (Keep
+  Both, Replace, Skip); the copy setting of Drop Files Action works; tested with Dolphin and caja, confirmed by the user.
 
 ## Plans
 
