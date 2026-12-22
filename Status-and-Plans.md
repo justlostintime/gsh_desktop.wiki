@@ -111,6 +111,9 @@ MATE (as it was, on mate-session).
   in the VM, the music player on a real computer too; the start at login tested in the VM.
 - 0.1.8.17 (2026-12-22): [deskpanel](deskpanel#the-system-tray): a tray icon whose program hangs no longer stops the
   panel when it is clicked; found on the user's desktop, tested in the VM.
+- 0.1.8.18 (2026-12-22): [desksettings](desksettings) sleeps until a key, the clipboard or the screens want it, in place
+  of looking up to 40 times a second (4.5 % of a processor core before, 0.2 % after), and with gsh 1.8.5-17 so do the gsh
+  processes behind each part; tested in the VM.
 
 ## Plans
 
