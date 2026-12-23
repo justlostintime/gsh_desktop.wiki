@@ -11,7 +11,7 @@ are always dark or light if you like, and most can be made as see-through as you
 | Toy | |
 |---|---|
 | **Clock** | hands or digits, seconds, the date, 12 or 24 hours |
-| **Shrimp** | the logo's shrimp swims along the bottom or all over the desktop, blows bubbles and shoots away backwards from the pointer. After three flights it is tired for five seconds: then you can catch it. Bubble noises, if you turn them on |
+| **Shrimp** | the logo's shrimp swims along the bottom or all over the desktop, blows bubbles and shoots away backwards from the pointer. With several screens it can swim across them all (a setting, off at first). After three flights it is tired for five seconds: then you can catch it. Bubble noises, if you turn them on |
 | **System monitor** | dials for the processor, memory, network and disks |
 | **Temperatures and drives** | [below](#temperatures-and-drives) |
 | **Network info** | a dial for each connection: its name, address, router, speed, data in and out; with Wi-Fi the ring is the signal |
@@ -116,6 +116,7 @@ setting. From the clock:
 ```
 
 That makes a number box for the width and a tick box for the seconds.
+A tick line that ends in `| screens` is shown only when there are several screens.
 
 ### Which toys run
 

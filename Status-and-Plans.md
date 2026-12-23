@@ -117,6 +117,8 @@ MATE (as it was, on mate-session).
 - 0.1.8.19 (2026-12-22): the password box ([deskpolkit](deskpolkit)) and the notifications ([desknotify](desknotify)) have
   proper margins, and the password box's list of users follows the colour mode; users had complained of the spacing;
   tested in the VM.
+- 0.1.8.20 (2026-12-22): the shrimp ([desktoys](desktoys)) can swim across all screens, a setting shown only when there
+  are several; tried on a computer with four screens, simulated for hours, the package tested in the VM.
 
 ## Plans
 
