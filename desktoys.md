@@ -86,7 +86,7 @@ it to open the farm:
   and puts it in the applications menu; no administrator is needed. Then there are **Run**, **Remove** and, for a newer
   version, **Update**. **Download** only puts the source in your Downloads folder.
 - **Log In...** is only needed to vote and to find your own programs. The password is kept in the desktop's keyring if
-  you want, never in a file. Accounts are made, and programs published, in the Gambas editor.
+  you want, never in a file. The window's title shows who is logged in. Accounts are made, and programs published, in the Gambas editor.
 
 Anybody can publish on the farm and nobody checks the programs: install what you trust. When a program does not compile
 or needs a part of Gambas that is not installed, nothing is changed and the toy says why. Old ones that need Qt 4 cannot
