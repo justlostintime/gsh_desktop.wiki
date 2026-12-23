@@ -119,6 +119,8 @@ MATE (as it was, on mate-session).
   tested in the VM.
 - 0.1.8.20 (2026-12-22): the shrimp ([desktoys](desktoys)) can swim across all screens, a setting shown only when there
   are several; tried on a computer with four screens, simulated for hours, the package tested in the VM.
+- 0.1.8.21 (2026-12-22): the volume pop-up of [deskpanel](deskpanel) opens with the volume (it opened at 0 until the
+  sound changed); the old and the new panel compared in the VM, the package tested there.
 
 ## Plans
 
