@@ -82,6 +82,7 @@ it to open the farm:
   cannot search for user names, so the first such search may take two or three minutes; what it learns is kept.
 - **Kinds** at the left: Installed, Games, Utilities and so on. **My Programs** has those you published: by the maker's
   name in the Gambas editor's settings, or by your user name when you are logged in. It is there when one of them is known.
+- The list shows how often each program was **downloaded**: this version / all versions together.
 - Click a program to read about it. **Install** gets its source, checks it against the farm's checksum, compiles it here
   and puts it in the applications menu; no administrator is needed. Then there are **Run**, **Remove** and, for a newer
   version, **Update**. **Download** only puts the source in your Downloads folder.
