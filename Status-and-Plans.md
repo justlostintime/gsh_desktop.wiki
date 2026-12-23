@@ -114,6 +114,9 @@ MATE (as it was, on mate-session).
 - 0.1.8.18 (2026-12-22): [desksettings](desksettings) sleeps until a key, the clipboard or the screens want it, in place
   of looking up to 40 times a second (4.5 % of a processor core before, 0.2 % after), and with gsh 1.8.5-17 so do the gsh
   processes behind each part; tested in the VM.
+- 0.1.8.19 (2026-12-22): the password box ([deskpolkit](deskpolkit)) and the notifications ([desknotify](desknotify)) have
+  proper margins, and the password box's list of users follows the colour mode; users had complained of the spacing;
+  tested in the VM.
 
 ## Plans
 
