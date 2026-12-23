@@ -8,7 +8,22 @@ stays small.
 |---|---|---|
 | [Gambas Playground](#gambas-playground) | `gsh-app-playground` | browse, change and run 108 small Gambas programs |
 
-## Install and remove
+## Desktop Software
+
+**Desktop Software**, in the [applications menu](deskmenu) just above Settings, lists these apps and nothing else:
+
+- **Install**, **Update** (when there is a newer version), **Open** and **Remove** for each app. An app comes with
+  everything it needs.
+- **Check for New** asks the package sources for new apps and versions. Without it the list is the one the system
+  already has.
+- Looking and opening need no password. For the rest the [password box](deskpolkit) asks.
+- **Remove** asks first. The app's icons on your desktop (every `.desktop` file there that starts one of its commands)
+  go to the trash; its settings and your files stay.
+
+When apps have a newer version, the menu says how many: "Desktop Software (1 update)". They are ordinary packages, so
+the system's own updates (Update Manager, `apt upgrade`) have them too. The command is `desksoftware`.
+
+## Install and remove in a terminal
 
 ```
 apt search gsh-app-                       # which ones there are
@@ -18,7 +33,7 @@ sudo apt remove gsh-app-playground
 
 The desktop *recommends* the playground: `apt install gsh-desktop` and `apt upgrade` install it too. Once removed, it
 stays away, and the desktop does not need it. Your own files (settings, your copies of the examples) are kept when an
-app is removed. An icon it had on your desktop stays as well: delete it by hand.
+app is removed. Removed in a terminal, it leaves its icon on your desktop: delete it by hand.
 
 ## Gambas Playground
 

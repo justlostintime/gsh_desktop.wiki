@@ -126,6 +126,8 @@ MATE (as it was, on mate-session).
 - 0.1.8.23 (2026-12-23): the first of the [optional apps](Optional-Apps), packages of their own: the
   [Gambas Playground](Optional-Apps#gambas-playground), 108 small Gambas programs to browse, change and run; the
   desktop recommends it, and it can be removed; the examples, the upgrade and the removal tested in the VM.
+- 0.1.8.24 (2026-12-23): [Desktop Software](Optional-Apps#desktop-software) in the main menu: the optional apps to
+  install, update, open and remove, the number of updates in the menu's row; tested in the VM.
 
 ## Plans
 
@@ -133,7 +135,6 @@ MATE (as it was, on mate-session).
   icon, power manager, settings daemon (what is not done is listed on the [desksettings](desksettings#not-done)
   page), window manager and password box (polkit agent). MATE stays as a second desktop at login.
 - Done too: the session manager ([desksession](desksession)); MATE's session is MATE's own again.
-- Next: a page in gsh Settings to install and remove the [optional apps](Optional-Apps).
 - Next, toward a desktop that installs without MATE: perhaps its own settings schemas.
 
 Dark colours stay the default for every part.

@@ -33,6 +33,7 @@ fails the panel and its tray icons are not taken with it.
 | Enter | starts the chosen program, or goes into the chosen category |
 | Escape | clears the search; with nothing typed, closes the menu |
 | click anywhere else | closes the menu |
+| **Desktop Software** (above Settings) | the [optional apps](Optional-Apps#desktop-software), to install or remove; it says how many have an update |
 | **Settings** (above the session buttons) | the [gsh Settings](deskprefs) window |
 | right click the gsh logo | its Menu page (below) |
 
