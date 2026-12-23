@@ -121,6 +121,8 @@ MATE (as it was, on mate-session).
   are several; tried on a computer with four screens, simulated for hours, the package tested in the VM.
 - 0.1.8.21 (2026-12-22): the volume pop-up of [deskpanel](deskpanel) opens with the volume (it opened at 0 until the
   sound changed); the old and the new panel compared in the VM, the package tested there.
+- 0.1.8.22 (2026-12-23): a new toy, [Gambas farm](desktoys#gambas-farm): finds, installs, updates and removes programs of
+  the Gambas software farm; tested in the VM with the real farm and a stand-in server, confirmed by the user.
 
 ## Plans
 

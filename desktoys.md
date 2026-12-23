@@ -19,6 +19,7 @@ are always dark or light if you like, and most can be made as see-through as you
 | **Music player** | [below](#music-player) |
 | **Weather** | [below](#weather) |
 | **Sticky notes** | [below](#sticky-notes) |
+| **Gambas farm** | [below](#gambas-farm) |
 
 ## Music player
 
@@ -70,6 +71,29 @@ Type a town in its settings; for one of several towns of the same name add the s
 click on the dial shows the next four days. The data is by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0, free,
 no account), asked every half hour. Nothing is asked before you type a town; then the service learns your computer's
 address and the town, nothing else.
+
+## Gambas farm
+
+Programs from the [Gambas software farm](https://gambasfarm.org). The dial shows the newest one; its ring turns pink,
+with a number, when programs you installed have a newer version (asked every 6 hours, or not at all: a setting). Click
+it to open the farm:
+
+- **Search** by a program's name or description, its maker's name, or the maker's user name on the farm. The farm itself
+  cannot search for user names, so the first such search may take two or three minutes; what it learns is kept.
+- **Kinds** at the left: Installed, Games, Utilities and so on. **My Programs** has those you published: by the maker's
+  name in the Gambas editor's settings, or by your user name when you are logged in. It is there when one of them is known.
+- Click a program to read about it. **Install** gets its source, checks it against the farm's checksum, compiles it here
+  and puts it in the applications menu; no administrator is needed. Then there are **Run**, **Remove** and, for a newer
+  version, **Update**. **Download** only puts the source in your Downloads folder.
+- **Log In...** is only needed to vote and to find your own programs. The password is kept in the desktop's keyring if
+  you want, never in a file. Accounts are made, and programs published, in the Gambas editor.
+
+Anybody can publish on the farm and nobody checks the programs: install what you trust. When a program does not compile
+or needs a part of Gambas that is not installed, nothing is changed and the toy says why. Old ones that need Qt 4 cannot
+be installed.
+
+The folders are those of the Gambas editor's own farm window (`~/.local/share/gambas3`): what one installs the other
+knows. If you changed a program's source there, Update and Remove put it in the Trash.
 
 ## How it works
 
