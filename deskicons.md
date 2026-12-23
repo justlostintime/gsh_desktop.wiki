@@ -120,6 +120,7 @@ With several such files, a tick box gives the rest the same answer.
   clicked
 - **Open the Desktop Folder**: in the file manager
 - **Open a Terminal Here**: your terminal (`org.mate.applications-terminal exec`), in the Desktop folder
+- **Gambas Playground**: opens it, when this [optional app](Optional-Apps#gambas-playground) is installed
 - **Arrange Icons by Name**: every icon again, column by column, sorted by name
 - **Icon Size**: Small (32), Normal (48), Large (64), Extra Large (96). Each icon keeps its column and row, the
   grid grows or shrinks with the icons

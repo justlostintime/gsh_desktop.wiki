@@ -40,6 +40,8 @@ everywhere.
 They share their state through [the desktop segment](Desktop-Segment), a shared memory segment that any Gambas
 script can read.
 
+More programs, each a package of its own that can be removed: [Optional apps](Optional-Apps).
+
 ## Pages
 
 - [Installation](Installation)
@@ -59,6 +61,7 @@ script can read.
 - [desktoys](desktoys)
 - [deskwin](deskwin)
 - [gsh_assets](gsh_assets)
+- [Optional apps](Optional-Apps): the Gambas Playground
 - [Settings](Settings)
 - [The desktop segment](Desktop-Segment): writing your own desktop programs
 - [Status and plans](Status-and-Plans)

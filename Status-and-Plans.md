@@ -123,6 +123,9 @@ MATE (as it was, on mate-session).
   sound changed); the old and the new panel compared in the VM, the package tested there.
 - 0.1.8.22 (2026-12-23): a new toy, [Gambas farm](desktoys#gambas-farm): finds, installs, updates and removes programs of
   the Gambas software farm; tested in the VM with the real farm and a stand-in server, confirmed by the user.
+- 0.1.8.23 (2026-12-23): the first of the [optional apps](Optional-Apps), packages of their own: the
+  [Gambas Playground](Optional-Apps#gambas-playground), 108 small Gambas programs to browse, change and run; the
+  desktop recommends it, and it can be removed; the examples, the upgrade and the removal tested in the VM.
 
 ## Plans
 
@@ -130,6 +133,7 @@ MATE (as it was, on mate-session).
   icon, power manager, settings daemon (what is not done is listed on the [desksettings](desksettings#not-done)
   page), window manager and password box (polkit agent). MATE stays as a second desktop at login.
 - Done too: the session manager ([desksession](desksession)); MATE's session is MATE's own again.
+- Next: a page in gsh Settings to install and remove the [optional apps](Optional-Apps).
 - Next, toward a desktop that installs without MATE: perhaps its own settings schemas.
 
 Dark colours stay the default for every part.

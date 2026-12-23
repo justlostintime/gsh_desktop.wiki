@@ -20,6 +20,7 @@
 - [desktoys](desktoys)
 - [deskwin](deskwin)
 - [gsh_assets](gsh_assets)
+- [Optional apps](Optional-Apps)
 - [Settings](Settings)
 - [The desktop segment](Desktop-Segment)
 - [Status and plans](Status-and-Plans)
