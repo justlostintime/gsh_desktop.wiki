@@ -128,6 +128,8 @@ MATE (as it was, on mate-session).
   desktop recommends it, and it can be removed; the examples, the upgrade and the removal tested in the VM.
 - 0.1.8.24 (2026-12-23): [Desktop Software](Optional-Apps#desktop-software) in the main menu: the optional apps to
   install, update, open and remove, the number of updates in the menu's row; tested in the VM.
+- 0.1.8.25 (2026-12-25): [deskicons](deskicons): after a file icon had been dragged, all the icons flashed whenever the
+  pointer moved over one; now only the icon under the pointer is redrawn; measured in the VM.
 
 ## Plans
 
